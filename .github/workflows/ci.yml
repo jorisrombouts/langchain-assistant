@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: extractions/setup-just@v3
+      # --locked fails if uv.lock is out of date with pyproject.toml.
+      - run: uv sync --locked
+      # lint -> types -> tests; the retrieval eval gate is added in M3.
+      - run: just check
