@@ -25,3 +25,7 @@ fix:
 eval-retrieval:
     uv run langchain-assistant ingest --only bm25
     uv run python -m evals.run_retrieval_eval --split dev --retriever bm25 --check-baseline evals/baselines/bm25_dev.json
+
+# Answer eval of the gated setup on dev (real API calls, ~$1); local only, not in CI.
+eval:
+    uv run python -m evals.run_answer_eval --gate
