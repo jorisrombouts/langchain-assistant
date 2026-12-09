@@ -3,17 +3,10 @@
 import argparse
 import logging
 
-import chromadb
-
 from langchain_assistant.data import load_corpus
-from langchain_assistant.embedding import OpenAIEmbedder
-from langchain_assistant.ingest import (
-    build_bm25_index,
-    embed_into_collection,
-    index_stamp,
-    open_collection,
-)
+from langchain_assistant.ingest import build_bm25_index, embed_into_collection
 from langchain_assistant.settings import Settings
+from langchain_assistant.wiring import build_embedder, open_vector_collection
 
 
 def ingest(settings: Settings, only: str | None) -> None:
@@ -21,18 +14,8 @@ def ingest(settings: Settings, only: str | None) -> None:
     if only in (None, "bm25"):
         build_bm25_index(chunks, settings.bm25_dir, settings.corpus_revision)
     if only in (None, "embed"):
-        if settings.openai_api_key is None:
-            raise SystemExit("OPENAI_API_KEY is not set; the embedding step needs it.")
-        embedder = OpenAIEmbedder(
-            model=settings.embedding_model,
-            dimension=settings.embedding_dimension,
-            api_key=settings.openai_api_key.get_secret_value(),
-            timeout_s=settings.request_timeout_s,
-            max_retries=settings.max_retries,
-        )
-        client = chromadb.PersistentClient(path=settings.chroma_dir)
-        stamp = index_stamp(embedder, settings.corpus_revision)
-        collection = open_collection(client, settings.index_version, stamp, create=True)
+        embedder = build_embedder(settings)
+        collection = open_vector_collection(settings, embedder, create=True)
         embed_into_collection(chunks, embedder, collection, settings.embedding_batch_tokens)
 
 
