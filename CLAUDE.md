@@ -34,7 +34,7 @@ The repo must be code I can stand behind and walk a reviewer through.
     fake that keeps tests off the network)
   - No Protocol for a reranker, an LLM or a document store, because we would have one
 - **Frameworks stay thin and visible:**
-  - LangGraph for the three-node flow; LangChain only for the chat model classes
+  - LangGraph for the four-node flow; LangChain only for the chat model classes
   - No chains, no LangChain retrievers or vector-store wrappers
   - Chroma, `bm25s` and the OpenAI embeddings client are called directly
 - **Soft size limits:** a function fits on one screen (~40 lines), a module stays near

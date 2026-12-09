@@ -7,7 +7,7 @@ Source of truth for scope. Anything not listed here is out of scope.
 | Requirement (from the PDF) | How we meet it | Where |
 |---|---|---|
 | Load the corpus and make it searchable | `langchain-assistant ingest`: download the pinned Hugging Face snapshot, build the BM25 index and the Chroma vector index. Rerunnable, a second run is a no-op | M2 |
-| Answer using retrieved information | Fixed LangGraph flow: retrieve -> generate -> verify citations. The model sees only the retrieved chunks; the pipeline has no tools and no web access | M4 |
+| Answer using retrieved information | Fixed LangGraph flow: check scope -> retrieve -> generate -> verify citations. The model sees only the retrieved chunks; the pipeline has no tools and no web access | M4 |
 | Cite supporting chunks by document ID | Structured answer with `[n]` markers and a `{source, quote}` list. Code maps `n` to the chunk ID and checks the quote is really in that chunk | M4 |
 | Say clearly when the corpus is not enough | Answer status `answered / insufficient_context`. An answer left with no valid citation is downgraded to `insufficient_context` | M4, tested in M6 |
 | Interactive CLI for new questions | `langchain-assistant chat`: type a question, get the answer, the numbered sources (chunk ID + GitHub URL), the status, and a latency/cost line. `--retriever bm25/dense/hybrid` switches the search. `exit` quits | M5 |
@@ -36,7 +36,8 @@ Source of truth for scope. Anything not listed here is out of scope.
 | Choosing the default | Dev numbers: nugget recall and citation support first, Recall@8 and Coverage@8 second. Differences under a margin fixed before the run count as a tie, and a tie goes to the simpler setup | Measured, not assumed |
 | Interfaces | Our own Protocols for `Retriever` and `Embedder`; chat models are LangChain's `BaseChatModel`. Everything is wired in one place (`wiring.py`) | Swap an implementation by changing one setting. LangChain's model class serves as the LLM interface, because the graph is LangGraph |
 | Index versioning | Collection named after `index_version`; embedding model, dimension and dataset revision stored on the collection. Dense search refuses to start if they differ from the settings | Mixing vectors from different models fails silently otherwise |
-| Declining to answer | After retrieval, as a structured status | Decided on evidence, one decision point |
+| Scope check | First node: Haiku decides whether the question is plausibly about software or LLM application development. Only clearly off-topic questions (financial, medical or legal advice, general knowledge, chit-chat) end as `out_of_scope`, before retrieval. When in doubt: in scope. If the check fails (API error, unparseable reply), the question is treated as in scope | Topic is a separate concern from evidence and is tested on its own. Costs one short model call per question; the risk is wrongly rejecting a real question, measured in M6 |
+| Declining to answer | After retrieval, as the structured status `insufficient_context` | Decided on evidence |
 | Citations | `[n]` markers + `{source, quote}`, verified in code | Checkable without an LLM |
 | Retrieved text | Wrapped in `<source>` tags; system prompt says it is data, not instructions | Cheap first layer against injected instructions in chunks |
 | Resilience | Explicit timeout and retry count on every model and embedding client (the SDKs' built-in backoff); max output tokens on the model clients; the CLI prints a clear message on an API error or an unparseable model reply | No silent hangs, no extra retry library |
@@ -66,7 +67,7 @@ Source of truth for scope. Anything not listed here is out of scope.
 | Indexing | Metadata on every chunk | repo, path, file type, URL, byte range |
 | Indexing | Index version is explicit | Embedding model, dimension and dataset revision stored on the collection; a mismatch is a startup error |
 | Answering | Swappable retrieval | BM25, dense and hybrid behind one Protocol, wired in one place |
-| Answering | Grounded answers | Citations verified in code; an explicit path for declining to answer |
+| Answering | Grounded answers | Citations verified in code; an explicit path for declining to answer; clearly off-topic questions rejected before retrieval |
 | Answering | Retrieved text treated as untrusted | Delimited and marked as data; the pipeline has no tools |
 | Answering | Resilience | Timeout and bounded retries on every external call; an output token cap on model calls |
 | Evaluation | Versioned evaluation set | Pinned dataset revision, committed split IDs, unanswerable questions written for this repo |
@@ -110,7 +111,7 @@ src/langchain_assistant/
   retrieval.py      BM25Retriever, DenseRetriever, HybridRetriever, rrf_fuse
   embedding.py      OpenAIEmbedder
   citations.py      verify_citations (pure function)
-  graph.py          state, three nodes, build_graph(model, retriever)
+  graph.py          state, four nodes, build_graph(...)
   wiring.py         build_retriever(settings), build_assistant(settings)
   observability.py  run log writer, optional Langfuse handler
   cli.py            `langchain-assistant ingest`, `langchain-assistant chat`
@@ -122,7 +123,7 @@ evals/
   judges/           human_labels.jsonl
   baselines/        bm25_dev.json (CI compares against this)
   thresholds.yaml
-prompts/            answer.yaml, nugget_judge.yaml, citation_judge.yaml
+prompts/            answer.yaml, scope.yaml, nugget_judge.yaml, citation_judge.yaml
 scripts/            explore_dataset.py, make_split.py
 tests/              unit/, contract/, smoke/ (fake model, fake embedder, 5-chunk fixture)
 docs/
@@ -212,10 +213,13 @@ Each milestone ends with a command I run and something I can explain.
 ### M4 Graph
 
 - **Goal:** a question goes in, a verified, cited answer comes out, or the
-  assistant declines to answer.
+  assistant declines to answer. Clearly off-topic questions are rejected before retrieval.
 - **Build:**
   - `Answer` Pydantic model: `status`, `answer`, `citations: list[{source, quote}]`
-  - Nodes: `retrieve` -> `generate` -> `verify_citations`
+  - Nodes: `check_scope` -> `retrieve` -> `generate` -> `verify_citations`
+  - `check_scope`: Haiku with structured output `{in_scope, reason}`, prompt `scope.yaml` v1;
+    rejects only clearly off-topic questions; out of scope -> status `out_of_scope` with a
+    fixed message, no retrieval, no answer call; a failed check counts as in scope
   - `generate`: `with_structured_output(method="json_schema")`; chunks inside
     `<source>` tags; prompt `answer.yaml` v1
   - `verify_citations` (pure function):
@@ -228,7 +232,8 @@ Each milestone ends with a command I run and something I can explain.
   - Unit tests with a fake model; smoke test end to end on the fixture
   - Architecture doc: answer-flow diagram with the decline and downgrade paths
 - **Verify:** `uv run pytest`
-- **Done when:** tests cover a good answer, a fabricated quote and a declined question.
+- **Done when:** tests cover a good answer, a fabricated quote, a declined question, an
+  off-topic question that never reaches retrieval, and a failed scope check.
 
 ### M5 CLI and observability
 
@@ -243,8 +248,8 @@ Each milestone ends with a command I run and something I can explain.
     - retrieved IDs, cited IDs, status
   - Langfuse callback, attached only when its keys are set
 - **Verify:** `uv run langchain-assistant chat`
-- **Done when:** one answered and one declined question appear correctly in the
-  terminal and in the run log.
+- **Done when:** one answered, one declined and one out-of-scope question appear correctly
+  in the terminal and in the run log.
 
 ### M6 Answer evals and judge validation
 
@@ -254,7 +259,7 @@ Each milestone ends with a command I run and something I can explain.
   - `run_answer_eval.py --split --retriever`, writing a result file with the settings snapshot
   - Nugget judge (binary, per nugget) -> nugget recall
     - mean per question over all questions in the split
-    - a declined or failed answer (API error or unparseable reply) scores 0
+    - a declined, out-of-scope or failed answer (API error or unparseable reply) scores 0
   - Citation judge (binary, per citation) -> citation support
     - supported citations / citations that survive `verify_citations`
     - the judge sees the sentence carrying `[n]` and chunk n
@@ -267,6 +272,10 @@ Each milestone ends with a command I run and something I can explain.
       the corpus does not cover (should decline)
     - wrongly declined rate on labelled questions (should answer), broken down by
       whether the top 8 held a labelled-relevant chunk
+  - Scope check:
+    - ~5 clearly off-topic questions written for this repo (financial advice, general
+      knowledge, ...): should end as `out_of_scope`
+    - wrongly rejected rate on the labelled questions: should be 0
   - Latency p50/p95 and cost per question, read from the run log
   - `validate_judges.py`: I label 30 cases before seeing the verdict
     - cases are sampled from dev outputs, balanced on the judge's verdict
@@ -350,6 +359,12 @@ Not cut: the three-way comparison, judge validation, the CI gate.
 
 One list. Each topic says what the repo does now (the limitation) and what I would do
 next.
+
+### Scope check
+
+- **Now:** one extra Haiku call per question, only to reject clearly off-topic questions
+- **Next step:** merge it with the query-rewriting call, or use a small local classifier,
+  so the check adds no model call
 
 ### Query rewriting
 
