@@ -7,10 +7,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "datasets>=5.2.0",
     "langchain-anthropic>=1.9.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "pyyaml>=6.0.4",
+    "tiktoken>=0.14.0",
 ]
 
 [project.scripts]
@@ -43,7 +45,7 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.ty.src]
-include = ["src", "tests", "scripts"]
+include = ["src", "tests", "scripts", "evals"]
 
 [tool.ty.rules]
 # Strict on everything: unresolved or possibly-unbound names are errors, not warnings.
@@ -53,4 +55,6 @@ possibly-missing-import = "error"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Repo root on the path so tests can import `evals`, which is not part of the installed package.
+pythonpath = ["."]
 addopts = "-q"
