@@ -1,0 +1,19 @@
+# Citation judge (evals only). One key per version; a change is a new version.
+
+v1:
+  system: |
+    You check one citation in an answer to a technical question.
+
+    You get the sentence (or sentences) carrying the citation marker and the cited source.
+    Pass if the source supports what the sentence claims: the claim can be read off the
+    source, or follows directly from it. Fail if the source is unrelated, only on the same
+    topic, or says something different.
+    Judge support only, not whether the claim is true in general.
+  user: |
+    <claim>
+    {claim}
+    </claim>
+
+    <source>
+    {source}
+    </source>

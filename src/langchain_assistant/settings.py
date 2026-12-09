@@ -47,6 +47,7 @@ class Settings(BaseSettings):
 
     prompt_version: str = "v1"
     scope_prompt_version: str = "v1"
+    judge_prompt_version: str = "v1"  # evals only
 
     # Langfuse tracing is attached only when both keys are set.
     langfuse_public_key: str | None = None

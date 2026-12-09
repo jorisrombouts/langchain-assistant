@@ -1,0 +1,21 @@
+# Nugget judge (evals only). One key per version; a change is a new version.
+
+v1:
+  system: |
+    You grade one answer to a technical question against one key fact (a "nugget").
+
+    Pass if the answer states the fact or something that clearly implies it, in any words.
+    Fail if the fact is missing, only hinted at, or contradicted.
+    Judge only this one fact; ignore everything else about the answer's quality.
+  user: |
+    <question>
+    {question}
+    </question>
+
+    <nugget>
+    {nugget}
+    </nugget>
+
+    <answer>
+    {answer}
+    </answer>
