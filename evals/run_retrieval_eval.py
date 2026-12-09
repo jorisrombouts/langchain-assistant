@@ -7,13 +7,13 @@ Gate: add `--check-baseline evals/baselines/bm25_dev.json` (exit 1 on a drop).
 import argparse
 import json
 import statistics
-import subprocess
 import sys
 from pathlib import Path
 from typing import Literal
 
 from evals.metrics import coverage_at_k, ndcg_at_k, recall_at_k, reciprocal_rank
 from evals.queries import Query, load_split
+from langchain_assistant.observability import git_sha
 from langchain_assistant.settings import Settings
 from langchain_assistant.wiring import build_retriever
 
@@ -39,11 +39,6 @@ def score_query(ranked: list[str], query: Query) -> dict[str, float]:
         "mrr@50": reciprocal_rank(ranked[:50], relevant),
         "ndcg@10": ndcg_at_k(ranked, relevant, 10),
     }
-
-
-def git_sha() -> str:
-    result = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
-    return result.stdout.strip() or "unknown"
 
 
 def check_baseline(means: dict[str, float], baseline_path: Path) -> bool:

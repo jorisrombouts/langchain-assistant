@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     prompt_version: str = "v1"
     scope_prompt_version: str = "v1"
 
+    # Langfuse tracing is attached only when both keys are set.
+    langfuse_public_key: str | None = None
+    langfuse_secret_key: SecretStr | None = None
+    langfuse_host: str = "https://cloud.langfuse.com"
+
     data_dir: Path = Path("data")
 
     @property
@@ -57,6 +62,25 @@ class Settings(BaseSettings):
     @property
     def chroma_dir(self) -> Path:
         return self.data_dir / "chroma"
+
+    @property
+    def run_log_path(self) -> Path:
+        return self.data_dir / "run_log.jsonl"
+
+
+# USD per 1M tokens (input, output), standard tier, read 2026-12-09 from
+# platform.claude.com/docs/en/about-claude/pricing (Haiku, prompts up to 100k tokens) and
+# developers.openai.com/api/docs/pricing (OpenAI, short context).
+PRICES_PER_MILLION: dict[str, tuple[float, float]] = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "gpt-6.2-sol": (2.00, 10.00),
+    "text-embedding-3-small": (0.02, 0.0),
+}
+
+
+def cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
+    input_price, output_price = PRICES_PER_MILLION[model]
+    return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
 
 
 # shortcut: prompts are read from the repo checkout; a packaged release would ship them as
