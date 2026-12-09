@@ -16,7 +16,8 @@ The revisions live in `Settings`. The assignment's link to the queries has a typ
 - 49,514 rows but 49,505 unique chunk IDs. Two IDs are repeated, both in `openai-python/src/openai/resources/chat/completions.py`:
   - `..._0_9898`: 6 copies, with different texts
   - `..._9900_11415`: 5 copies, all identical
-  - Both appear only as non-relevant labels, so they cannot change any relevance-based metric. How ingest handles them is an open M2 decision.
+  - Both appear only as non-relevant labels, so they cannot change any relevance-based metric.
+  - Ingest keeps the first row per ID and logs the 9 dropped rows, so the indexes hold 49,505 chunks.
 - Chunk ID = `repo/path_startbyte_endbyte`. Each row also has `metadata.url` (GitHub), `start_byte` and `end_byte`.
 
 | Repo | Chunks |
