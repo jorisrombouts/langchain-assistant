@@ -1,9 +1,10 @@
-"""Typed settings read from environment variables and `.env`; the one place configuration lives."""
+"""Typed settings read from environment variables and `.env`, and the versioned prompt loader."""
 
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+import yaml
+from pydantic import BaseModel, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -44,6 +45,9 @@ class Settings(BaseSettings):
     # Chunks the answer model sees per question (~1,000 tokens each).
     retrieval_k: int = Field(default=8, gt=0)
 
+    prompt_version: str = "v1"
+    scope_prompt_version: str = "v1"
+
     data_dir: Path = Path("data")
 
     @property
@@ -53,3 +57,23 @@ class Settings(BaseSettings):
     @property
     def chroma_dir(self) -> Path:
         return self.data_dir / "chroma"
+
+
+# shortcut: prompts are read from the repo checkout; a packaged release would ship them as
+# package data and read them with importlib.resources.
+PROMPTS_DIR = Path(__file__).parents[2] / "prompts"
+
+
+class Prompt(BaseModel):
+    name: str
+    version: str
+    system: str
+    user: str
+
+
+def load_prompt(name: str, version: str) -> Prompt:
+    """One version of `prompts/<name>.yaml`; fails loudly if the version does not exist."""
+    versions = yaml.safe_load((PROMPTS_DIR / f"{name}.yaml").read_text())
+    if version not in versions:
+        raise ValueError(f"Prompt {name!r} has no version {version!r}; found {sorted(versions)}")
+    return Prompt(name=name, version=version, **versions[version])

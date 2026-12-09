@@ -5,6 +5,10 @@ import math
 import re
 from collections.abc import Sequence
 
+from langchain_core.messages import BaseMessage
+from langchain_core.runnables import RunnableLambda
+from pydantic import BaseModel
+
 
 class FakeEmbedder:
     """Hashed bag of words: texts that share words get similar vectors. Records every call."""
@@ -28,3 +32,22 @@ class FakeEmbedder:
             vector[bucket] += 1.0
         norm = math.sqrt(sum(value * value for value in vector)) or 1.0
         return [value / norm for value in vector]
+
+
+class FakeStructuredModel:
+    """Stands in for a chat model after `.with_structured_output(...)`.
+
+    Returns a fixed reply (or raises it, if it is an exception) and keeps the messages it was
+    sent, so tests can read the prompt and check whether it was called at all.
+    """
+
+    def __init__(self, reply: BaseModel | Exception) -> None:
+        self.reply = reply
+        self.received: list[list[BaseMessage]] = []
+        self.runnable = RunnableLambda(self._reply)
+
+    def _reply(self, messages: list[BaseMessage]) -> BaseModel:
+        self.received.append(messages)
+        if isinstance(self.reply, Exception):
+            raise self.reply
+        return self.reply

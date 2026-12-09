@@ -1,4 +1,4 @@
-"""The Answer model and verify_citations: checks every citation against its chunk, in code."""
+"""Answer models and verify_citations: checks every citation against its chunk, in code."""
 
 import re
 from typing import Literal
@@ -17,17 +17,21 @@ class Citation(BaseModel):
 
 
 class Answer(BaseModel):
+    """What the answer model must return. It cannot choose `out_of_scope`; check_scope does."""
+
     status: Literal["answered", "insufficient_context"]
     answer: str = Field(description="The answer, with [n] markers after the claims they support.")
     citations: list[Citation]
 
 
-class VerifiedAnswer(BaseModel):
-    """The answer after the citation check, plus what the check changed."""
+class AssistantAnswer(BaseModel):
+    """What the user sees, plus what the citation check changed."""
 
-    answer: Answer
-    dropped_citations: int
-    downgraded: bool
+    status: Literal["answered", "insufficient_context", "out_of_scope"]
+    answer: str
+    citations: list[Citation]
+    dropped_citations: int = 0
+    downgraded: bool = False
 
 
 def normalise(text: str) -> str:
@@ -43,20 +47,24 @@ def is_supported(citation: Citation, chunks: list[RetrievedChunk]) -> bool:
     return bool(quote) and quote in normalise(chunks[citation.source - 1].text)
 
 
-def verify_citations(raw: Answer, chunks: list[RetrievedChunk]) -> VerifiedAnswer:
+def verify_citations(raw: Answer, chunks: list[RetrievedChunk]) -> AssistantAnswer:
     """Keep only checkable citations; an answer left without any becomes a decline.
 
     `chunks[n - 1]` is <source n> in the prompt.
     """
     if raw.status == "insufficient_context":
-        declined = raw.model_copy(update={"citations": []})
-        return VerifiedAnswer(answer=declined, dropped_citations=0, downgraded=False)
+        return AssistantAnswer(status="insufficient_context", answer=raw.answer, citations=[])
 
     valid = [citation for citation in raw.citations if is_supported(citation, chunks)]
     dropped = len(raw.citations) - len(valid)
     if not valid:
-        downgraded = Answer(status="insufficient_context", answer=DECLINE_MESSAGE, citations=[])
-        return VerifiedAnswer(answer=downgraded, dropped_citations=dropped, downgraded=True)
+        return AssistantAnswer(
+            status="insufficient_context",
+            answer=DECLINE_MESSAGE,
+            citations=[],
+            dropped_citations=dropped,
+            downgraded=True,
+        )
 
     valid_sources = {citation.source for citation in valid}
     # A marker survives only if its source number still has a valid citation.
@@ -64,5 +72,6 @@ def verify_citations(raw: Answer, chunks: list[RetrievedChunk]) -> VerifiedAnswe
         lambda match: match.group(0) if int(match.group(1)) in valid_sources else "",
         raw.answer,
     )
-    answer = Answer(status="answered", answer=text, citations=valid)
-    return VerifiedAnswer(answer=answer, dropped_citations=dropped, downgraded=False)
+    return AssistantAnswer(
+        status="answered", answer=text, citations=valid, dropped_citations=dropped
+    )

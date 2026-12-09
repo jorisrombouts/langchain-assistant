@@ -3,6 +3,7 @@
 from langchain_assistant.citations import (
     DECLINE_MESSAGE,
     Answer,
+    AssistantAnswer,
     Citation,
     verify_citations,
 )
@@ -26,8 +27,7 @@ def test_a_good_answer_passes_unchanged() -> None:
 
     result = verify_citations(raw, CHUNKS)
 
-    assert result.answer == raw
-    assert (result.dropped_citations, result.downgraded) == (0, False)
+    assert result == AssistantAnswer(status="answered", answer=raw.answer, citations=raw.citations)
 
 
 def test_a_fabricated_quote_is_dropped_with_its_marker() -> None:
@@ -42,8 +42,8 @@ def test_a_fabricated_quote_is_dropped_with_its_marker() -> None:
 
     result = verify_citations(raw, CHUNKS)
 
-    assert result.answer.answer == "Use JSONLoader [1]. Pass strict=True."
-    assert result.answer.citations == [Citation(source=1, quote="Use JSONLoader")]
+    assert result.answer == "Use JSONLoader [1]. Pass strict=True."
+    assert result.citations == [Citation(source=1, quote="Use JSONLoader")]
     assert result.dropped_citations == 1
 
 
@@ -54,7 +54,7 @@ def test_an_unknown_source_number_is_dropped() -> None:
         citations=[Citation(source=1, quote="JSONLoader"), Citation(source=7, quote="x")],
     )
 
-    assert verify_citations(raw, CHUNKS).answer.answer == "Use JSONLoader [1]."
+    assert verify_citations(raw, CHUNKS).answer == "Use JSONLoader [1]."
 
 
 def test_an_answer_with_no_valid_citation_is_downgraded() -> None:
@@ -66,10 +66,13 @@ def test_an_answer_with_no_valid_citation_is_downgraded() -> None:
 
     result = verify_citations(raw, CHUNKS)
 
-    assert result.answer == Answer(
-        status="insufficient_context", answer=DECLINE_MESSAGE, citations=[]
+    assert result == AssistantAnswer(
+        status="insufficient_context",
+        answer=DECLINE_MESSAGE,
+        citations=[],
+        dropped_citations=1,
+        downgraded=True,
     )
-    assert (result.dropped_citations, result.downgraded) == (1, True)
 
 
 def test_a_declined_question_stays_declined_without_citations() -> None:
@@ -81,7 +84,8 @@ def test_a_declined_question_stays_declined_without_citations() -> None:
 
     result = verify_citations(raw, CHUNKS)
 
-    assert result.answer.status == "insufficient_context"
-    assert result.answer.answer == "The sources do not cover LangSmith pricing."
-    assert result.answer.citations == []
-    assert result.downgraded is False
+    assert result == AssistantAnswer(
+        status="insufficient_context",
+        answer="The sources do not cover LangSmith pricing.",
+        citations=[],
+    )
