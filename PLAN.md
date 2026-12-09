@@ -119,7 +119,7 @@ evals/
   queries.py        Query and Nugget models + loading (evaluation data only)
   metrics.py        Recall@k, Coverage@k, MRR, nDCG@10 (pure functions)
   run_retrieval_eval.py   run_answer_eval.py   validate_judges.py
-  datasets/         dev_ids.txt, test_ids.txt, unanswerable.jsonl
+  datasets/         dev_ids.txt, test_ids.txt, unanswerable.jsonl, off_topic.jsonl
   judges/           human_labels.jsonl
   baselines/        bm25_dev.json (CI compares against this)
   thresholds.yaml
