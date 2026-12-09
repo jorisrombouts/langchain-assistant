@@ -25,4 +25,12 @@ class Settings(BaseSettings):
     max_retries: int = Field(default=3, ge=0)
     max_output_tokens: int = Field(default=2048, gt=0)
 
+    # Pinned Hugging Face snapshots: the labels are tied to these exact chunk IDs, and the
+    # vectors can always be rebuilt from the same source.
+    corpus_dataset: str = "freshstack/corpus-oct-2024"
+    corpus_revision: str = "069f66dc323e163b48b10d08408d282733d4393b"
+    queries_dataset: str = "freshstack/queries-oct-2024"
+    queries_revision: str = "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630"
+    dataset_config: str = "langchain"
+
     data_dir: Path = Path("data")
