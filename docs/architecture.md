@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M0. Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M1. Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview
@@ -45,6 +45,9 @@ Read top to bottom. Only rows without *(planned)* exist today.
 | 7 | `citations.py`, `graph.py` *(planned, M4)* | Citation check, three-node LangGraph flow |
 | 8 | `wiring.py` *(planned, M4)* | Builds retriever and assistant from `Settings` |
 | 9 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
-| 10 | `evals/` *(planned, M1, M3, M6)* | Queries, metrics, eval scripts; the only code that reads queries |
+| 10 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
+| 11 | `evals/` metrics and eval scripts *(planned, M3, M6)* | Retrieval metrics, answer evals, judges |
 
-`scripts/check_models.py` is a one-off manual check (M0), not part of the package.
+`evals/` and `scripts/` sit outside the installed package; run scripts from the repo root as
+modules (`uv run python -m scripts.<name>`). `scripts/` holds one-off tools: `check_models`
+(M0 manual model check), `make_split` and `explore_dataset` (M1).
