@@ -28,7 +28,8 @@ def test_bm25_build_then_rerun_is_a_no_op(tmp_path: Path) -> None:
 
     assert build_bm25_index(chunks, tmp_path, corpus_revision="rev1") is True
     assert build_bm25_index(chunks, tmp_path, corpus_revision="rev1") is False
-    assert json.loads((tmp_path / "chunk_ids.json").read_text()) == [c.chunk_id for c in chunks]
+    records = [json.loads(line) for line in (tmp_path / "corpus.jsonl").read_text().splitlines()]
+    assert [record["chunk_id"] for record in records] == [c.chunk_id for c in chunks]
 
 
 def test_bm25_rebuilds_when_the_corpus_revision_changes(tmp_path: Path) -> None:

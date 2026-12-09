@@ -1,6 +1,7 @@
 """Typed settings read from environment variables and `.env`; the one place configuration lives."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -38,6 +39,10 @@ class Settings(BaseSettings):
     queries_dataset: str = "freshstack/queries-oct-2024"
     queries_revision: str = "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630"
     dataset_config: str = "langchain"
+
+    retriever: Literal["bm25", "dense", "hybrid"] = "bm25"
+    # Chunks the answer model sees per question (~1,000 tokens each).
+    retrieval_k: int = Field(default=8, gt=0)
 
     data_dir: Path = Path("data")
 

@@ -30,6 +30,7 @@ def tokenize(text: str) -> list[str]:
 def build_bm25_index(chunks: list[Chunk], index_dir: Path, corpus_revision: str) -> bool:
     """Build and save the BM25 index. Returns False, doing nothing, if the saved one matches."""
     manifest = {
+        "format": 2,  # 2: chunk records saved next to the index
         "corpus_revision": corpus_revision,
         "tokenizer": TOKEN_PATTERN.pattern,
         "n_chunks": len(chunks),
@@ -39,11 +40,13 @@ def build_bm25_index(chunks: list[Chunk], index_dir: Path, corpus_revision: str)
         logger.info("BM25 index up to date in %s, nothing to do", index_dir)
         return False
 
+    manifest_path.unlink(missing_ok=True)
     index = bm25s.BM25()
     index.index([tokenize(chunk.text) for chunk in chunks], show_progress=False)
-    index.save(str(index_dir), show_progress=False)
-    # bm25s returns row numbers; this file maps them back to chunk IDs.
-    (index_dir / "chunk_ids.json").write_text(json.dumps([c.chunk_id for c in chunks]))
+    # The records travel with the index, so search can return text and URL without the
+    # Hugging Face snapshot; bm25s row numbers are positions in this list.
+    records = [{"chunk_id": c.chunk_id, "text": c.text, "url": c.url} for c in chunks]
+    index.save(str(index_dir), corpus=records, show_progress=False)
     # Written last: a build that crashed halfway has no manifest and is rebuilt.
     manifest_path.write_text(json.dumps(manifest, indent=2))
     logger.info("BM25 index built over %d chunks in %s", len(chunks), index_dir)
