@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M2. Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M3 (BM25 part; dense and hybrid follow when the embeddings are done). Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview
@@ -14,7 +14,7 @@ flowchart LR
         Load --> BM25Build[Build BM25 index]
         Load --> Skip[Skip IDs already<br/>in the collection]
         Skip --> Embed[Embed with OpenAI<br/>batched by tokens]
-        BM25Build --> BM25Idx[(BM25 index + manifest<br/>data/bm25/)]
+        BM25Build --> BM25Idx[(BM25 index + chunk records<br/>+ manifest, data/bm25/)]
         Embed --> Chroma[(Chroma collection<br/>stamped: model, dimension, revision<br/>data/chroma/)]
     end
 
@@ -39,16 +39,18 @@ Read top to bottom. Only rows without *(planned)* exist today.
 |---|---|---|
 | 1 | `src/langchain_assistant/settings.py` | Typed `Settings`, read from env and `.env` |
 | 2 | `src/langchain_assistant/cli.py` | `langchain-assistant` entry point |
-| 3 | `src/langchain_assistant/interfaces.py` | `Embedder` Protocol; `Retriever` and `RetrievedChunk` follow in M3 |
+| 3 | `src/langchain_assistant/interfaces.py` | `Retriever` and `Embedder` Protocols, `RetrievedChunk` |
 | 4 | `src/langchain_assistant/data.py` | `Chunk` model, corpus loading from the pinned snapshot, duplicate IDs dropped (first wins) |
 | 5 | `src/langchain_assistant/embedding.py` | `OpenAIEmbedder`: token-exact truncation, SDK timeout and retries |
 | 6 | `src/langchain_assistant/ingest.py` | BM25 build (no-op when the manifest matches), collection stamp check, resumable embedding job |
-| 7 | `retrieval.py` *(planned, M3)* | BM25, dense and hybrid retrievers |
+| 7 | `src/langchain_assistant/retrieval.py` | `BM25Retriever` (dense and hybrid *planned*, M3) |
 | 8 | `citations.py`, `graph.py` *(planned, M4)* | Citation check, three-node LangGraph flow |
-| 9 | `wiring.py` *(planned, M4)* | Builds retriever and assistant from `Settings` |
+| 9 | `src/langchain_assistant/wiring.py` | `build_retriever(settings)`; `build_assistant` *planned*, M4 |
 | 10 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
 | 11 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
-| 12 | `evals/` metrics and eval scripts *(planned, M3, M6)* | Retrieval metrics, answer evals, judges |
+| 12 | `evals/metrics.py` | Recall@k, Coverage@k, MRR, nDCG@10 as pure functions |
+| 13 | `evals/run_retrieval_eval.py` | Scores one retriever on a split, writes `results/`, optional baseline gate |
+| 14 | `evals/` answer evals and judges *(planned, M6)* | Nugget and citation judges, judge validation |
 
 `evals/` and `scripts/` sit outside the installed package; run scripts from the repo root as
 modules (`uv run python -m scripts.<name>`). `scripts/` holds one-off tools: `check_models`
