@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M4. Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M5. Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview
@@ -18,7 +18,7 @@ flowchart LR
         Embed --> Chroma[(Chroma collection<br/>stamped: model, dimension, revision<br/>data/chroma/)]
     end
 
-    subgraph Question["Question path: graph (M4); chat CLI and run log planned, M5"]
+    subgraph Question["Question path: langchain-assistant chat [--retriever bm25|dense|hybrid]"]
         CLI[CLI] --> Graph[LangGraph flow]
         Graph --> Scope[check_scope<br/>Claude Haiku]
         Scope -->|in scope| Retrieve[retrieve]
@@ -26,7 +26,8 @@ flowchart LR
         Retrieve --> Generate[generate<br/>Claude Haiku]
         Generate --> Verify[verify_citations]
         Verify --> Out[Answer + sources, or<br/>insufficient_context / out_of_scope]
-        Graph --> RunLog[(JSONL run log)]
+        Graph --> RunLog[(JSONL run log<br/>data/run_log.jsonl)]
+        Graph -.->|only when keys are set| Langfuse[(Langfuse)]
     end
 
     BM25Idx --> Retrieve
@@ -72,7 +73,7 @@ Read top to bottom. Only rows without *(planned)* exist today.
 | # | Module | Job |
 |---|---|---|
 | 1 | `src/langchain_assistant/settings.py` | Typed `Settings`, read from env and `.env`; `load_prompt` for `prompts/*.yaml` |
-| 2 | `src/langchain_assistant/cli.py` | `langchain-assistant` entry point |
+| 2 | `src/langchain_assistant/cli.py` | `langchain-assistant ingest` and `chat`; `render` prints answer, status, sources, cost line |
 | 3 | `src/langchain_assistant/interfaces.py` | `Retriever` and `Embedder` Protocols, `RetrievedChunk` |
 | 4 | `src/langchain_assistant/data.py` | `Chunk` model, corpus loading from the pinned snapshot, duplicate IDs dropped (first wins) |
 | 5 | `src/langchain_assistant/embedding.py` | `OpenAIEmbedder`: token-exact truncation, SDK timeout and retries |
@@ -81,7 +82,7 @@ Read top to bottom. Only rows without *(planned)* exist today.
 | 8 | `src/langchain_assistant/citations.py` | `Answer` (model output), `AssistantAnswer` (what the user sees), `verify_citations` |
 | 9 | `src/langchain_assistant/graph.py` | Four-node LangGraph flow with the scope check, prompt messages with `<source>` tags |
 | 10 | `src/langchain_assistant/wiring.py` | `build_embedder`, `open_vector_collection` (stamp check), `build_retriever`, `build_chat_model`, `build_assistant` |
-| 11 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
+| 11 | `src/langchain_assistant/observability.py` | `run_question` (per-node timing, expected errors caught), `RunRecord`, run log, optional Langfuse |
 | 12 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
 | 13 | `evals/metrics.py` | Recall@k, Coverage@k, MRR, nDCG@10 as pure functions |
 | 14 | `evals/run_retrieval_eval.py` | Scores one retriever on a split, writes `results/`, optional baseline gate |
