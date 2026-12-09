@@ -1,5 +1,4 @@
 # Thin wrappers around `uv run`; each recipe shows the exact command it runs.
-# Eval recipes are added with their scripts in M3 and M6.
 
 default: check
 
@@ -20,3 +19,9 @@ test:
 fix:
     uv run ruff check --fix .
     uv run ruff format .
+
+# Retrieval gate (no API keys): build the BM25 index if needed, score BM25 on dev, and exit 1
+# if Recall@8 or Coverage@8 fell below evals/baselines/bm25_dev.json.
+eval-retrieval:
+    uv run langchain-assistant ingest --only bm25
+    uv run python -m evals.run_retrieval_eval --split dev --retriever bm25 --check-baseline evals/baselines/bm25_dev.json

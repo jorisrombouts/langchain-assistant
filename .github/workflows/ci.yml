@@ -16,5 +16,7 @@ jobs:
       - uses: extractions/setup-just@v3
       # --locked fails if uv.lock is out of date with pyproject.toml.
       - run: uv sync --locked
-      # lint -> types -> tests; the retrieval eval gate is added in M3.
+      # lint -> types -> tests
       - run: just check
+      # Retrieval gate: downloads the public corpus snapshot and builds BM25; needs no secrets.
+      - run: just eval-retrieval

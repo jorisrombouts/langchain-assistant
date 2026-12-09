@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "retriever": "bm25",
+  "query_form": "title_body",
+  "n_queries": 50,
+  "git_sha": "436244a",
+  "mean": {
+    "recall@8": 0.12053188489446096,
+    "coverage@8": 0.37133333333333335,
+    "coverage@20": 0.47833333333333333,
+    "recall@50": 0.25688491601929736,
+    "mrr@50": 0.3645201269318916,
+    "ndcg@10": 0.1705126184208348
+  },
+  "source": "results/retrieval_dev_bm25_title_body.json"
+}
