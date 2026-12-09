@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M3 (BM25 part; dense and hybrid follow when the embeddings are done). Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M3. Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview
@@ -31,6 +31,19 @@ flowchart LR
     Chroma --> Retrieve
 ```
 
+## Retrieval variants
+
+One `Retriever` Protocol, three implementations; `Settings.retriever` picks one in `wiring.py`.
+
+```mermaid
+flowchart LR
+    Q[Question] --> BM25[BM25Retriever<br/>keyword match]
+    Q --> Dense[DenseRetriever<br/>embed query, nearest vectors]
+    BM25 -->|top 50| RRF[rrf_fuse<br/>sum of 1 / 60 + rank]
+    Dense -->|top 50| RRF
+    RRF --> Hybrid[HybridRetriever<br/>top k]
+```
+
 ## Module map and reading order
 
 Read top to bottom. Only rows without *(planned)* exist today.
@@ -43,9 +56,9 @@ Read top to bottom. Only rows without *(planned)* exist today.
 | 4 | `src/langchain_assistant/data.py` | `Chunk` model, corpus loading from the pinned snapshot, duplicate IDs dropped (first wins) |
 | 5 | `src/langchain_assistant/embedding.py` | `OpenAIEmbedder`: token-exact truncation, SDK timeout and retries |
 | 6 | `src/langchain_assistant/ingest.py` | BM25 build (no-op when the manifest matches), collection stamp check, resumable embedding job |
-| 7 | `src/langchain_assistant/retrieval.py` | `BM25Retriever` (dense and hybrid *planned*, M3) |
+| 7 | `src/langchain_assistant/retrieval.py` | `BM25Retriever`, `DenseRetriever`, `HybridRetriever` and `rrf_fuse` |
 | 8 | `citations.py`, `graph.py` *(planned, M4)* | Citation check, three-node LangGraph flow |
-| 9 | `src/langchain_assistant/wiring.py` | `build_retriever(settings)`; `build_assistant` *planned*, M4 |
+| 9 | `src/langchain_assistant/wiring.py` | `build_embedder`, `open_vector_collection` (stamp check), `build_retriever`; `build_assistant` *planned*, M4 |
 | 10 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
 | 11 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
 | 12 | `evals/metrics.py` | Recall@k, Coverage@k, MRR, nDCG@10 as pure functions |
