@@ -6,7 +6,8 @@ No tools, no loops; the only branch is the early exit for clearly off-topic ques
 import logging
 from typing import Any, TypedDict
 
-from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_core.exceptions import OutputParserException
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import Runnable
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -31,14 +32,32 @@ class ScopeCheck(BaseModel):
     reason: str = Field(description="One short sentence explaining the decision.")
 
 
+class TokenUsage(BaseModel):
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
 class AssistantState(TypedDict, total=False):
     """What flows through the graph; each node fills in its own keys."""
 
     question: str
     scope: ScopeCheck
+    scope_usage: TokenUsage
     chunks: list[RetrievedChunk]
     raw_answer: Answer
+    generate_usage: TokenUsage
     result: AssistantAnswer
+
+
+def parse_reply[T: BaseModel](reply: dict[str, Any], schema: type[T]) -> tuple[T, TokenUsage]:
+    """Unpack `with_structured_output(..., include_raw=True)`: the parsed object and its usage."""
+    if reply["parsing_error"] is not None or reply["parsed"] is None:
+        error = reply["parsing_error"]
+        raise OutputParserException(f"Unparseable {schema.__name__} reply: {error}")
+    raw: AIMessage = reply["raw"]
+    usage = raw.usage_metadata or {"input_tokens": 0, "output_tokens": 0}
+    tokens = TokenUsage(input_tokens=usage["input_tokens"], output_tokens=usage["output_tokens"])
+    return schema.model_validate(reply["parsed"]), tokens
 
 
 def format_sources(chunks: list[RetrievedChunk]) -> str:
@@ -63,7 +82,7 @@ def build_graph(
     scope_prompt: Prompt,
     k: int,
 ) -> CompiledStateGraph:
-    """Both models are chat models after `.with_structured_output(...)`.
+    """Both models are chat models after `.with_structured_output(..., include_raw=True)`.
 
     Invoke with {"question": ...}; the answer to show is in state["result"].
     """
@@ -71,14 +90,15 @@ def build_graph(
     def check_scope(state: AssistantState) -> AssistantState:
         messages = build_messages(scope_prompt, question=state["question"])
         try:
-            scope = ScopeCheck.model_validate(scope_model.invoke(messages))
+            scope, usage = parse_reply(scope_model.invoke(messages), ScopeCheck)
         except Exception as error:  # fail open: a broken guard must not refuse real questions
             logger.warning("Scope check failed, treating as in scope: %s", error)
             scope = ScopeCheck(in_scope=True, reason=f"scope check failed: {error}")
+            usage = TokenUsage()
         if scope.in_scope:
-            return {"scope": scope}
+            return {"scope": scope, "scope_usage": usage}
         result = AssistantAnswer(status="out_of_scope", answer=OUT_OF_SCOPE_MESSAGE, citations=[])
-        return {"scope": scope, "result": result}
+        return {"scope": scope, "scope_usage": usage, "result": result}
 
     def after_scope(state: AssistantState) -> str:
         """Name of the next node: retrieval, or the end for an off-topic question."""
@@ -90,7 +110,8 @@ def build_graph(
     def generate(state: AssistantState) -> AssistantState:
         sources = format_sources(state["chunks"])
         messages = build_messages(answer_prompt, sources=sources, question=state["question"])
-        return {"raw_answer": Answer.model_validate(answer_model.invoke(messages))}
+        raw_answer, usage = parse_reply(answer_model.invoke(messages), Answer)
+        return {"raw_answer": raw_answer, "generate_usage": usage}
 
     def verify(state: AssistantState) -> AssistantState:
         return {"result": verify_citations(state["raw_answer"], state["chunks"])}

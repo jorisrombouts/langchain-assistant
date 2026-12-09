@@ -1,9 +1,13 @@
 """Builds the configured parts from Settings. The one place implementations are chosen."""
 
+from typing import Any
+
 import chromadb
 from chromadb.api.models.Collection import Collection
 from langchain_anthropic import ChatAnthropic
+from langchain_core.runnables import Runnable
 from langgraph.graph.state import CompiledStateGraph
+from pydantic import BaseModel
 
 from langchain_assistant.citations import Answer
 from langchain_assistant.embedding import OpenAIEmbedder
@@ -56,11 +60,16 @@ def build_chat_model(settings: Settings) -> ChatAnthropic:
     )
 
 
+def structured(model: ChatAnthropic, schema: type[BaseModel]) -> Runnable[Any, Any]:
+    """include_raw keeps the AIMessage next to the parsed object, for its token usage."""
+    return model.with_structured_output(schema, method="json_schema", include_raw=True)
+
+
 def build_assistant(settings: Settings) -> CompiledStateGraph:
     model = build_chat_model(settings)
     return build_graph(
-        answer_model=model.with_structured_output(Answer, method="json_schema"),
-        scope_model=model.with_structured_output(ScopeCheck, method="json_schema"),
+        answer_model=structured(model, Answer),
+        scope_model=structured(model, ScopeCheck),
         retriever=build_retriever(settings),
         answer_prompt=load_prompt("answer", settings.prompt_version),
         scope_prompt=load_prompt("scope", settings.scope_prompt_version),

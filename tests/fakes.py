@@ -4,8 +4,10 @@ import hashlib
 import math
 import re
 from collections.abc import Sequence
+from typing import Any
 
-from langchain_core.messages import BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.messages.ai import UsageMetadata
 from langchain_core.runnables import RunnableLambda
 from pydantic import BaseModel
 
@@ -46,8 +48,11 @@ class FakeStructuredModel:
         self.received: list[list[BaseMessage]] = []
         self.runnable = RunnableLambda(self._reply)
 
-    def _reply(self, messages: list[BaseMessage]) -> BaseModel:
+    def _reply(self, messages: list[BaseMessage]) -> dict[str, Any]:
         self.received.append(messages)
         if isinstance(self.reply, Exception):
             raise self.reply
-        return self.reply
+        usage = UsageMetadata(input_tokens=100, output_tokens=20, total_tokens=120)
+        # The shape `.with_structured_output(..., include_raw=True)` returns.
+        raw = AIMessage(content="", usage_metadata=usage)
+        return {"raw": raw, "parsed": self.reply, "parsing_error": None}
