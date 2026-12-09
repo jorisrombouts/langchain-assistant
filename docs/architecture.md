@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M3. Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M4. Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview
@@ -18,12 +18,14 @@ flowchart LR
         Embed --> Chroma[(Chroma collection<br/>stamped: model, dimension, revision<br/>data/chroma/)]
     end
 
-    subgraph Question["Question path: langchain-assistant chat (planned, M4-M5)"]
+    subgraph Question["Question path: graph (M4); chat CLI and run log planned, M5"]
         CLI[CLI] --> Graph[LangGraph flow]
-        Graph --> Retrieve[retrieve]
+        Graph --> Scope[check_scope<br/>Claude Haiku]
+        Scope -->|in scope| Retrieve[retrieve]
+        Scope -->|clearly off-topic| Out
         Retrieve --> Generate[generate<br/>Claude Haiku]
         Generate --> Verify[verify_citations]
-        Verify --> Out[Answer + sources<br/>or insufficient_context]
+        Verify --> Out[Answer + sources, or<br/>insufficient_context / out_of_scope]
         Graph --> RunLog[(JSONL run log)]
     end
 
@@ -44,26 +46,46 @@ flowchart LR
     RRF --> Hybrid[HybridRetriever<br/>top k]
 ```
 
+## Answer flow
+
+`build_graph` in `graph.py`: four nodes, no tools, no loops. The only branch is the early exit
+for clearly off-topic questions. The answer model sees only the retrieved chunks, numbered
+inside `<source>` tags.
+
+```mermaid
+flowchart TD
+    Q[question] --> S{check_scope<br/>Haiku: in_scope, reason}
+    S -->|clearly off-topic| O[out_of_scope<br/>fixed message, no retrieval]
+    S -->|in scope, or the check failed| R[retrieve<br/>top k chunks]
+    R --> G[generate<br/>Haiku, structured output<br/>status, answer with n markers, citations]
+    G --> V{verify_citations}
+    V -->|model said insufficient_context| D1[insufficient_context<br/>model's reason, no citations]
+    V -->|drop citations with unknown n<br/>or a quote not in chunk n| C{any valid<br/>citation left?}
+    C -->|no| D2[insufficient_context, downgraded<br/>fixed message]
+    C -->|yes| A[answered<br/>markers of dropped citations removed]
+```
+
 ## Module map and reading order
 
 Read top to bottom. Only rows without *(planned)* exist today.
 
 | # | Module | Job |
 |---|---|---|
-| 1 | `src/langchain_assistant/settings.py` | Typed `Settings`, read from env and `.env` |
+| 1 | `src/langchain_assistant/settings.py` | Typed `Settings`, read from env and `.env`; `load_prompt` for `prompts/*.yaml` |
 | 2 | `src/langchain_assistant/cli.py` | `langchain-assistant` entry point |
 | 3 | `src/langchain_assistant/interfaces.py` | `Retriever` and `Embedder` Protocols, `RetrievedChunk` |
 | 4 | `src/langchain_assistant/data.py` | `Chunk` model, corpus loading from the pinned snapshot, duplicate IDs dropped (first wins) |
 | 5 | `src/langchain_assistant/embedding.py` | `OpenAIEmbedder`: token-exact truncation, SDK timeout and retries |
 | 6 | `src/langchain_assistant/ingest.py` | BM25 build (no-op when the manifest matches), collection stamp check, resumable embedding job |
 | 7 | `src/langchain_assistant/retrieval.py` | `BM25Retriever`, `DenseRetriever`, `HybridRetriever` and `rrf_fuse` |
-| 8 | `citations.py`, `graph.py` *(planned, M4)* | Citation check, three-node LangGraph flow |
-| 9 | `src/langchain_assistant/wiring.py` | `build_embedder`, `open_vector_collection` (stamp check), `build_retriever`; `build_assistant` *planned*, M4 |
-| 10 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
-| 11 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
-| 12 | `evals/metrics.py` | Recall@k, Coverage@k, MRR, nDCG@10 as pure functions |
-| 13 | `evals/run_retrieval_eval.py` | Scores one retriever on a split, writes `results/`, optional baseline gate |
-| 14 | `evals/` answer evals and judges *(planned, M6)* | Nugget and citation judges, judge validation |
+| 8 | `src/langchain_assistant/citations.py` | `Answer` (model output), `AssistantAnswer` (what the user sees), `verify_citations` |
+| 9 | `src/langchain_assistant/graph.py` | Four-node LangGraph flow with the scope check, prompt messages with `<source>` tags |
+| 10 | `src/langchain_assistant/wiring.py` | `build_embedder`, `open_vector_collection` (stamp check), `build_retriever`, `build_chat_model`, `build_assistant` |
+| 11 | `observability.py` *(planned, M5)* | Run log, optional Langfuse |
+| 12 | `evals/queries.py` | `Query`/`Nugget` models, query loading, dev/test split; the only code that reads queries |
+| 13 | `evals/metrics.py` | Recall@k, Coverage@k, MRR, nDCG@10 as pure functions |
+| 14 | `evals/run_retrieval_eval.py` | Scores one retriever on a split, writes `results/`, optional baseline gate |
+| 15 | `evals/` answer evals and judges *(planned, M6)* | Nugget and citation judges, judge validation |
 
 `evals/` and `scripts/` sit outside the installed package; run scripts from the repo root as
 modules (`uv run python -m scripts.<name>`). `scripts/` holds one-off tools: `check_models`
