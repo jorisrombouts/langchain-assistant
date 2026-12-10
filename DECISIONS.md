@@ -30,7 +30,6 @@ change how to read the reported numbers.
 | Judge | The LLM that grades answers agrees with a human on 20 of 30 checks (0.67, bar 0.80); it was stricter every time it disagreed | Nugget recall and citation support are lower bounds | More labels; tune the judge on a separate label set |
 | Single runs | Answers are not deterministic and each setup ran once, on 203 offline questions; pooled relevance labels | About ±0.04 noise on nugget recall at 50 questions; retrieval scores are lower bounds | Repeat runs; online evals on sampled traces; feedback into the eval set |
 | Output length | Replies are capped at 2,048 tokens; a longer reply is cut off and cannot be parsed | 11 of 153 test answers (7%) fail and score 0 | Raise the limit or shorten citation quotes |
-| Scope check | One extra Haiku call per question | Adds 1-3 s latency | Merge with query rewriting, or a small local classifier |
 | Query rewriting | Long questions with pasted code are searched as-is | | Rewrite into a short query; keep only if dev retrieval improves |
 | Retrieval | Top 8 straight to the model; no reranker; no metadata filters | | Cross-encoder over the top 30-50; filter by repo or language |
 | Chunking | Fixed by the dataset (about 1,000 tokens); labels tie to chunk IDs | | Contextual chunk enrichment, only if the eval shows a gain |
