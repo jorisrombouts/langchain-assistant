@@ -1,0 +1,212 @@
+[
+  {
+    "kind": "nugget",
+    "case_id": "78366661/78366661_3",
+    "human": false,
+    "judge": false,
+    "reason": "The answer only discusses MongoDB index names and does not suggest Astra DB or mention its automatic vector index creation."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "77544292/77544292_0",
+    "human": false,
+    "judge": false,
+    "reason": "The answer does not mention using TextLoader to read a file or splitting its text into documents."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "77507520/77507520_0",
+    "human": true,
+    "judge": true,
+    "reason": "The answer identifies `llama_index` as the incorrect import path for `LangchainEmbedding` and gives `llama_index.embeddings.langchain` as the correct path."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "78102745/78102745_0",
+    "human": true,
+    "judge": true,
+    "reason": "The final sentence explicitly identifies `page_content` in the CSVLoader documents as the text that gets embedded."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76800148/76800148_0",
+    "human": true,
+    "judge": true,
+    "reason": "The answer states that GPT-4 adds prose to SQLDatabaseChain\u2019s generated query and that executing this prose as SQL causes the query to fail."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76501723/76501723_1",
+    "human": true,
+    "judge": true,
+    "reason": "The answer states that the loader creates a separate document for each string-valued property rather than one per object."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "78503869/78503869_1",
+    "human": true,
+    "judge": false,
+    "reason": "The answer recommends `RunnablePassthrough.assign` but does not identify `RunnableParallel` objects as the mechanism for managing variable flow."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "78366661/78366661_0",
+    "human": true,
+    "judge": true,
+    "reason": "Confirming that `vector_index` matches an existing Atlas Vector Search index covers both index existence and naming."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76554411/76554411_0",
+    "human": true,
+    "judge": true,
+    "reason": "The answer explicitly identifies the missing `{context}` variable in the custom prompt template as the cause of the error."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76451997/76451997_1",
+    "human": true,
+    "judge": true,
+    "reason": "It states that `max_tokens_limit` enforces a cap on retrieved content included in the prompt, clearly implying automatic trimming before the prompt is sent to OpenAI."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76185221/76185221_0",
+    "human": true,
+    "judge": false,
+    "reason": "The answer says Docx2txtLoader expects a file path but does not say that TextLoader expects a file path string rather than raw text."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "78145421/78145421_0",
+    "human": true,
+    "judge": true,
+    "reason": "It says the model can answer the same request in different forms even with temperature set to zero, implying nondeterminism."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76941870/76941870_3",
+    "human": false,
+    "judge": false,
+    "reason": "The answer identifies memory\u2019s single-input constraint but does not establish how the chain can accept both `text_one` and `text_two` without error."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "76421734/76421734_1",
+    "human": true,
+    "judge": true,
+    "reason": "The answer explicitly says to change VectorParams from size=2000 to size=1536 to match the embedding dimension and fix the mismatch."
+  },
+  {
+    "kind": "nugget",
+    "case_id": "75952371/75952371_0",
+    "human": true,
+    "judge": false,
+    "reason": "The answer gives an example using `model` and never identifies `modelName` as the option to use instead."
+  },
+  {
+    "kind": "citation",
+    "case_id": "75979420/[6]",
+    "human": true,
+    "judge": false,
+    "reason": "The MPS fallback supports `device=0`, but `device=-1` can retain the model\u2019s existing device instead of mapping to CPU."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77089465/[2]",
+    "human": true,
+    "judge": false,
+    "reason": "The example uses the prompt text as a key, but `model_kwargs` could supply `inputs`, and the source does not document a 422 error."
+  },
+  {
+    "kind": "citation",
+    "case_id": "78102745/[2]",
+    "human": true,
+    "judge": true,
+    "reason": "With `content_columns` left at its default, the loader yields one document per row, stores col2 through col5 only in metadata, and formats every remaining column as a `column: value` line in `page_content`."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76941870/[4]",
+    "human": true,
+    "judge": true,
+    "reason": "The tests expect `save_context` to raise `ValueError` for two non-memory keys and show that the value supplied under `input_key=\"bar\"` appears in conversation history."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77782167/[1]",
+    "human": true,
+    "judge": true,
+    "reason": "The notebook shows `%pip install -qU langchain langchain_openai` in one cell and `from langchain_openai import ChatOpenAI` in the next."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76554411/[8]",
+    "human": true,
+    "judge": true,
+    "reason": "Section 3.2.2 shows a RetrievalQA prompt template containing both `{context}` and `Question: {question}`."
+  },
+  {
+    "kind": "citation",
+    "case_id": "75952371/[3]",
+    "human": true,
+    "judge": true,
+    "reason": "The source calls `new ChatOpenAI` with `model: \"gpt-3.5-turbo\"` and `temperature: 0`, matching the claim."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77683730/[3]",
+    "human": true,
+    "judge": true,
+    "reason": "The docstring for `test_undefined_deprecation_schedule` explicitly says the test is expected to fail until a deprecation schedule is defined."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76633836/[3]",
+    "human": true,
+    "judge": true,
+    "reason": "The tests show both cited outputs: pieces merge at size 9, but separator-free words remain intact at size 1, which explains why a separator-free 26-character string would stay whole."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76779817/[2]",
+    "human": true,
+    "judge": false,
+    "reason": "The four tasks are listed, but only `from_model_id` checks `pipeline.task`; no such check is shown for directly supplied pipelines."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77570745/[2]",
+    "human": true,
+    "judge": true,
+    "reason": "The tests round-trip individual messages with `load(JSON.stringify(message), config)` and `importMap.messages`; the `Promise.all` example directly applies that pattern to an array."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76407803/[1]",
+    "human": true,
+    "judge": true,
+    "reason": "The parser formats each schema entry using its name, description, and string-valued type, but passes only the top-level field names to the JSON checker."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77507520/[7]",
+    "human": true,
+    "judge": true,
+    "reason": "The v0.10.0 guide confirms separate installs for integrations and changed imports, shows `Settings.embed_model` and `Settings.chunk_size` replacing `ServiceContext` configuration, and gives the exact legacy import shown."
+  },
+  {
+    "kind": "citation",
+    "case_id": "77352103/[6]",
+    "human": true,
+    "judge": true,
+    "reason": "`BaseRetrievalQA` defines `async def _acall`, which awaits `self._aget_docs(...)` and then awaits `self.combine_documents_chain.arun(...)` on the retrieved documents."
+  },
+  {
+    "kind": "citation",
+    "case_id": "76111075/[1]",
+    "human": true,
+    "judge": false,
+    "reason": "The example confirms the default URL and both LangChain imports, but it does not establish that `chromadb` must also be installed."
+  }
+]
