@@ -1,6 +1,6 @@
 # Architecture
 
-Status: M6. Boxes marked *(planned)* do not exist yet; this file is updated in each
+Status: M7. Boxes marked *(planned)* do not exist yet; this file is updated in each
 milestone that changes the structure.
 
 ## System overview

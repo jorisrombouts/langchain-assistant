@@ -449,11 +449,3 @@ next.
   - Clarifying questions: when a question is too vague to search well, ask the user
     before answering
   - Conversation memory: keep earlier turns so follow-up questions work
-
-## 9. Open items for me
-
-- Put `ANTHROPIC_API_KEY` and `OPENAI_API_KEY` in `.env`; check the OpenAI rate-limit tier.
-- Write the out-of-corpus questions (Claude can draft, I choose).
-- Fix the tie margin and the judge-agreement threshold before the M6 runs.
-- Label the 30 judge cases in M6.
-- Confirm the repo name before the first push.
