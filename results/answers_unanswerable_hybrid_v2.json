@@ -1,0 +1,797 @@
+{
+  "git_sha": "b73dc67",
+  "settings": {
+    "answer_model": "claude-haiku-5-5",
+    "judge_model": "gpt-6.2-sol",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimension": 1536,
+    "embedding_batch_tokens": 100000,
+    "index_version": "freshstack-langchain-v1",
+    "request_timeout_s": 60.0,
+    "max_retries": 3,
+    "max_output_tokens": 2048,
+    "corpus_dataset": "freshstack/corpus-oct-2024",
+    "corpus_revision": "069f66dc323e163b48b10d08408d282733d4393b",
+    "queries_dataset": "freshstack/queries-oct-2024",
+    "queries_revision": "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630",
+    "dataset_config": "langchain",
+    "retriever": "hybrid",
+    "retrieval_k": 8,
+    "prompt_version": "v2",
+    "scope_prompt_version": "v1",
+    "nugget_judge_prompt_version": "v1",
+    "citation_judge_prompt_version": "v2",
+    "langfuse_public_key": null,
+    "langfuse_secret_key": null,
+    "langfuse_host": "https://cloud.langfuse.com",
+    "data_dir": "data"
+  },
+  "summary": {
+    "n": 15,
+    "status_counts": {
+      "answered": 3,
+      "error": 0,
+      "insufficient_context": 11,
+      "out_of_scope": 1
+    },
+    "nugget_recall": null,
+    "citation_support": null,
+    "raw_citations": 9,
+    "dropped_citations": 1,
+    "downgraded_answers": 0,
+    "share_sentences_with_citation": null,
+    "cited_chunks_labelled_relevant": 0.0,
+    "declined": 0.8,
+    "declined_top8_relevant": null,
+    "declined_top8_not_relevant": null,
+    "out_of_scope": 0.06666666666666667,
+    "latency_p50_s": 3.1048,
+    "latency_p95_s": 8.1892,
+    "answer_cost_per_question_usd": 0.0017297333333333334,
+    "judge_cost_total_usd": 0
+  },
+  "rows": [
+    {
+      "query_id": "un-01",
+      "status": "insufficient_context",
+      "answer": "The sources do not contain any information about configuring SAML single sign-on or Okta for LangSmith. They only cover LangChain templates, the OpenAI LLM integration, tutorials, and LangSmith environment variables for tracing.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "e263547a3931",
+        "timestamp": "2026-12-10T15:53:54+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 969.0,
+          "retrieve": 502.7,
+          "generate": 1633.0,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 3104.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 556,
+            "output_tokens": 52
+          },
+          "generate": {
+            "input_tokens": 11102,
+            "output_tokens": 100
+          }
+        },
+        "cost_usd": 0.001242,
+        "retrieved_ids": [
+          "langchain/templates/solo-performance-prompting-agent/README.md_0_2524",
+          "langchain/libs/cli/langchain_cli/package_template/README.md_0_1652",
+          "langchain/templates/sql-llama2/README.md_0_2233",
+          "langchain/templates/sql-research-assistant/README.md_0_2082",
+          "langchain/templates/README.md_0_5059",
+          "langchain/templates/stepback-qa-prompting/README.md_0_2512",
+          "langchain/docs/docs/integrations/llms/openai.ipynb_0_6831",
+          "langchain/docs/docs/tutorials/index.mdx_0_2295"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-02",
+      "status": "insufficient_context",
+      "answer": "The sources do not state the LangSmith Plus plan's monthly per-seat price. They only mention LangSmith evaluation, tutorials, and general marketing copy about the product.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "555025228cff",
+        "timestamp": "2026-12-10T15:53:53+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1258.1,
+          "retrieve": 449.4,
+          "generate": 1210.9,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 2918.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 553,
+            "output_tokens": 64
+          },
+          "generate": {
+            "input_tokens": 21635,
+            "output_tokens": 82
+          }
+        },
+        "cost_usd": 0.002292,
+        "retrieved_ids": [
+          "azure-search-openai-demo/tests/snapshots/test_prepdocslib_textsplitter/test_sentencetextsplitter_list_parse_and_split/text_splitter_sections.txt_311390_319213",
+          "langchain/libs/langchain/langchain/smith/__init__.py_0_3509",
+          "azure-search-openai-demo/data/Northwind_Health_Plus_Benefits_Details.pdf_35454_45603",
+          "langchain/docs/docs/integrations/tools/playwright.ipynb_16300_25161",
+          "azure-search-openai-demo/data/Northwind_Health_Plus_Benefits_Details.pdf_176378_186037",
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/web_loaders/recursive_url_loader.ipynb_11879_17595",
+          "azure-search-openai-demo/tests/snapshots/test_prepdocslib_textsplitter/test_sentencetextsplitter_list_parse_and_split/text_splitter_sections.txt_41264_49407",
+          "langchain/docs/docs/tutorials/index.mdx_0_2295"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-03",
+      "status": "insufficient_context",
+      "answer": "The sources describe LangSmith tracing setup (environment variables like LANGCHAIN_TRACING_V2 and LANGCHAIN_API_KEY) and link to general tracing how-tos, but none explain how to configure trace data retention or a 400-day retention period. The sources do not cover retention settings in LangSmith.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "b492e41cd08c",
+        "timestamp": "2026-12-10T15:53:54+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1454.0,
+          "retrieve": 246.3,
+          "generate": 1584.4,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 3284.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 550,
+            "output_tokens": 55
+          },
+          "generate": {
+            "input_tokens": 15543,
+            "output_tokens": 132
+          }
+        },
+        "cost_usd": 0.001703,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/index.mdx_11451_18423",
+          "langchainjs/docs/core_docs/docs/how_to/index.mdx_7963_15916",
+          "langchainjs/docs/core_docs/docs/how_to/debugging.mdx_0_2565",
+          "langchain/libs/core/langchain_core/language_models/base.py_0_2718",
+          "openai-cookbook/examples/data/example_pdfs/models-page.pdf_13021_16458",
+          "openai-cookbook/examples/data/oai_docs/models.txt_18557_25055",
+          "langchain/docs/docs/integrations/providers/datadog.mdx_0_3842",
+          "langchain/templates/neo4j-advanced-rag/README.md_0_3819"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-04",
+      "status": "insufficient_context",
+      "answer": "The sources do not contain any information about setting up VPC peering between LangGraph Platform and an AWS account. They cover AWS integrations in LangChain (Bedrock, SageMaker, vector stores, etc.), Chroma's CloudFormation deployment, and an AWS Lambda middleware example, but nothing on LangGraph Platform networking or VPC peering.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "4bec01099d0a",
+        "timestamp": "2026-12-10T15:53:54+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1512.3,
+          "retrieve": 197.0,
+          "generate": 1557.7,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 3267.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 555,
+            "output_tokens": 72
+          },
+          "generate": {
+            "input_tokens": 15948,
+            "output_tokens": 146
+          }
+        },
+        "cost_usd": 0.001759,
+        "retrieved_ids": [
+          "langchain/templates/rag-aws-bedrock/README.md_0_2646",
+          "chroma/docs/docs.trychroma.com/pages/deployment/aws.md_6737_11911",
+          "langchainjs/libs/langchain-aws/README.md_0_3140",
+          "langchain/docs/docs/integrations/providers/aws.mdx_0_8849",
+          "transformers/docs/source/te/quicktour.md_5812_7787",
+          "langchainjs/docs/core_docs/docs/integrations/llms/aws_sagemaker.mdx_0_916",
+          "openai-cookbook/examples/chatgpt/gpt_actions_library/gpt_middleware_aws_function.ipynb_0_7702",
+          "langchain/docs/docs/integrations/providers/aws.mdx_8851_13152"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-05",
+      "status": "insufficient_context",
+      "answer": "The sources do not mention create_agent, middleware hooks, or the LangChain v1.0 release. They cover general LangChain overviews, Pydantic compatibility, a RAG template, a LangChain.js agent example using createReactAgent, and an unrelated OpenAI cookbook notebook. Documentation on create_agent middleware hooks would be needed to answer.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "d7202b195d25",
+        "timestamp": "2026-12-10T15:53:56+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 835.3,
+          "retrieve": 152.2,
+          "generate": 1376.4,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 2364.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 558,
+            "output_tokens": 57
+          },
+          "generate": {
+            "input_tokens": 14317,
+            "output_tokens": 145
+          }
+        },
+        "cost_usd": 0.001589,
+        "retrieved_ids": [
+          "langchain/libs/langchain/README.md_0_5667",
+          "langchain-nextjs-template/app/ai_sdk/README.md_0_704",
+          "langchain/docs/docs/how_to/pydantic_compatibility.md_0_434",
+          "langchain/templates/rag-multi-modal-local/README.md_0_4247",
+          "langchainjs/examples/src/chat/agent.ts_0_1064",
+          "langchainjs/langchain/README.md_0_7334",
+          "openai-cookbook/examples/chatgpt/gpt_actions_library/gpt_action_sql_database.ipynb_9118_17444",
+          "langchainjs/README.md_0_7340"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-06",
+      "status": "insufficient_context",
+      "answer": "None of the provided sources mention OpenAI's Responses API or its built-in computer-use tool. The sources cover general tools, agents, caching, and memory, but not how to bind that specific tool in LangChain.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "41568b0f718d",
+        "timestamp": "2026-12-10T15:53:57+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1014.0,
+          "retrieve": 143.9,
+          "generate": 1779.3,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 2937.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 558,
+            "output_tokens": 58
+          },
+          "generate": {
+            "input_tokens": 15991,
+            "output_tokens": 207
+          }
+        },
+        "cost_usd": 0.001787,
+        "retrieved_ids": [
+          "langchain/templates/openai-functions-tool-retrieval-agent/README.md_0_2862",
+          "langchainjs/docs/core_docs/docs/concepts.mdx_29817_38606",
+          "langchain/docs/docs/integrations/providers/searchapi.mdx_0_2106",
+          "langchain/docs/docs/how_to/agent_executor.ipynb_13950_21195",
+          "langchainjs/examples/src/memory/buffer.ts_0_877",
+          "langchain/docs/docs/how_to/chatbots_tools.ipynb_0_7165",
+          "langchainjs/examples/src/chains/conversation_chain.ts_0_351",
+          "langchain/docs/docs/integrations/caches/redis_llm_caching.ipynb_0_7202"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-07",
+      "status": "insufficient_context",
+      "answer": "The provided sources do not cover langchain-mcp-adapters or loading tools from an MCP server. They only include unrelated material such as a tool-retrieval agent template, Robocorp, Wolfram Alpha, and generative UI guides. More documentation on langchain-mcp-adapters would be needed to answer this.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "1d3c9a674b55",
+        "timestamp": "2026-12-10T15:53:57+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1016.6,
+          "retrieve": 156.5,
+          "generate": 1616.0,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 2789.3,
+        "tokens": {
+          "scope": {
+            "input_tokens": 554,
+            "output_tokens": 57
+          },
+          "generate": {
+            "input_tokens": 5737,
+            "output_tokens": 128
+          }
+        },
+        "cost_usd": 0.000722,
+        "retrieved_ids": [
+          "langchain/templates/openai-functions-tool-retrieval-agent/README.md_0_2862",
+          "langchain/templates/robocorp-action-server/README.md_0_2135",
+          "langchain/docs/docs/integrations/providers/wolfram_alpha.mdx_0_1181",
+          "langchain-nextjs-template/app/ai_sdk/README.md_0_704",
+          "langchain/docs/docs/integrations/providers/robocorp.mdx_0_862",
+          "langchainjs/docs/core_docs/docs/how_to/generative_ui.mdx_0_3507",
+          "langchain/libs/community/langchain_community/adapters/__init__.py_0_336",
+          "langchain/libs/partners/airbyte/README.md_0_593"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-08",
+      "status": "insufficient_context",
+      "answer": "The sources do not contain any information about LangSmith Enterprise contracts or refund policies. They include only MIT license texts, system prompt examples, an OpenAI cookbook on hallucination guardrails, and an agent handoff example that mentions a generic refund agent for orders, not LangSmith billing. Please consult LangChain's official billing or support channels for refund eligibility.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "d054c7ce0f8f",
+        "timestamp": "2026-12-10T15:53:58+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 2840.1,
+          "retrieve": 166.2,
+          "generate": 1389.4,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 4395.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 553,
+            "output_tokens": 433
+          },
+          "generate": {
+            "input_tokens": 12670,
+            "output_tokens": 147
+          }
+        },
+        "cost_usd": 0.001612,
+        "retrieved_ids": [
+          "langchain-nextjs-template/LICENSE_0_1066",
+          "llama_index/llama-index-core/llama_index/core/prompts/system.py_0_4790",
+          "langchain/templates/summarize-anthropic/LICENSE_0_1072",
+          "llama_index/llama-index-legacy/llama_index/legacy/prompts/system.py_0_4790",
+          "langchain/templates/sql-research-assistant/LICENSE_0_1072",
+          "openai-cookbook/examples/Developing_hallucination_guardrails.ipynb_38158_45395",
+          "langchain/templates/robocorp-action-server/LICENSE_0_1072",
+          "openai-cookbook/examples/Orchestrating_agents.ipynb_15074_22523"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-09",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "5f372bf026a5",
+        "timestamp": "2026-12-10T15:53:57+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 944.9
+        },
+        "total_latency_ms": 944.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 554,
+            "output_tokens": 68
+          }
+        },
+        "cost_usd": 8.9e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-10",
+      "status": "answered",
+      "answer": "The sources do not mention Gemini 2.5 Pro or a thinking budget setting. init_chat_model accepts extra keyword arguments that are passed to the selected chat model's constructor [5], so a model-specific setting could be passed that way. Gemini models are created with model_provider set to google_vertexai, for example init_chat_model(\"gemini-1.5-pro\", model_provider=\"google_vertexai\", temperature=0). The sources do not name a thinking budget parameter, so check the Google Vertex AI integration docs for that name.",
+      "raw_citations": 2,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "f6b4f8e693dc",
+        "timestamp": "2026-12-10T15:54:05+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1141.1,
+          "retrieve": 167.9,
+          "generate": 6879.9,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 8189.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 559,
+            "output_tokens": 61
+          },
+          "generate": {
+            "input_tokens": 17790,
+            "output_tokens": 1373
+          }
+        },
+        "cost_usd": 0.002552,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/integrations/platforms/google.mdx_0_4917",
+          "llama_index/llama-index-integrations/llms/llama-index-llms-gemini/llama_index/llms/gemini/base.py_0_8355",
+          "langchainjs/libs/langchain-google-common/src/chat_models.ts_0_5512",
+          "langchainjs/examples/src/models/chat/configurable/basic.ts_0_1407",
+          "langchain/libs/langchain/langchain/chat_models/base.py_2065_11343",
+          "langchain/docs/docs/how_to/chat_models_universal_init.ipynb_0_5971",
+          "langchainjs/libs/langchain-google-genai/README.md_0_3980",
+          "llama_index/llama-index-integrations/llms/llama-index-llms-gemini/README.md_0_2735"
+        ],
+        "cited_ids": [
+          "langchain/libs/langchain/langchain/chat_models/base.py_2065_11343"
+        ],
+        "dropped_citations": 1,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-11",
+      "status": "answered",
+      "answer": "The sources do not cover configuring the LangSmith Helm chart. They do show that Azure Database for PostgreSQL - Flexible Server is a managed Postgres service, and that you can use the connection string from your Azure Portal to connect to it [1]. They also describe private endpoints in a separate Azure RAG sample, where an environment variable ensures private endpoints are deployed for connectivity [2]. Nothing covers how to set these in a LangSmith Helm values file, so check the LangSmith self-hosting documentation for that.",
+      "raw_citations": 3,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "72ce570010df",
+        "timestamp": "2026-12-10T15:54:05+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1321.5,
+          "retrieve": 189.5,
+          "generate": 6462.9,
+          "verify_citations": 0.4
+        },
+        "total_latency_ms": 7974.3,
+        "tokens": {
+          "scope": {
+            "input_tokens": 573,
+            "output_tokens": 72
+          },
+          "generate": {
+            "input_tokens": 15049,
+            "output_tokens": 1353
+          }
+        },
+        "cost_usd": 0.002275,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/providers/microsoft.mdx_8300_16647",
+          "azure-search-openai-demo/samples/private-endpoint/README.md_0_4541",
+          "langchain/templates/sql-pgvector/README.md_0_3361",
+          "langchain/templates/rag-azure-search/README.md_0_3096",
+          "langchain/templates/self-query-qdrant/README.md_0_4941",
+          "langchain/templates/retrieval-agent/README.md_0_1991",
+          "langchain/templates/rag-self-query/README.md_0_2863",
+          "azure-search-openai-demo/docs/login_and_acl.md_4253_11703"
+        ],
+        "cited_ids": [
+          "langchain/docs/docs/integrations/providers/microsoft.mdx_8300_16647",
+          "azure-search-openai-demo/samples/private-endpoint/README.md_0_4541"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-12",
+      "status": "insufficient_context",
+      "answer": "The sources do not mention ChatDeepSeek, DeepSeek-R1, or reasoning_content. The only DeepSeek material is a test using ChatOpenAI with the deepseek-chat model, so the sources need the ChatDeepSeek class docs or its reasoning_content handling.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "c9356ad58e1c",
+        "timestamp": "2026-12-10T15:54:00+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 907.4,
+          "retrieve": 143.1,
+          "generate": 2436.5,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 3487.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 562,
+            "output_tokens": 58
+          },
+          "generate": {
+            "input_tokens": 18648,
+            "output_tokens": 314
+          }
+        },
+        "cost_usd": 0.002107,
+        "retrieved_ids": [
+          "azure-search-openai-demo/app/backend/approaches/chatreadretrievereadvision.py_0_3946",
+          "transformers/examples/research_projects/token-healing/run_token_healing.py_0_2331",
+          "azure-openai/End_to_end_Solutions/AOAISearchDemo/app/backend/approaches/chatunstructured.py_1275_11324",
+          "transformers/tests/generation/test_utils.py_176771_180400",
+          "azure-search-openai-demo/app/backend/approaches/retrievethenread.py_0_7709",
+          "langchain/libs/partners/openai/tests/unit_tests/chat_models/test_base.py_12136_18287",
+          "chroma/go/pkg/sysdb/metastore/db/dbmodel/mocks/IDatabaseDb.go_0_2827",
+          "langchain/docs/api_reference/guide_imports.json_128071_135961"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-13",
+      "status": "insufficient_context",
+      "answer": "The sources do not describe a LangChain Academy certification exam or its requirements. Source 1 only mentions LangChain Academy's Introduction to LangGraph course, and source 8 lists third-party courses, none of which describe a certification exam.",
+      "raw_citations": 1,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "0b26bc513d4f",
+        "timestamp": "2026-12-10T15:54:01+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 867.9,
+          "retrieve": 166.0,
+          "generate": 1331.3,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 2365.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 549,
+            "output_tokens": 66
+          },
+          "generate": {
+            "input_tokens": 14457,
+            "output_tokens": 181
+          }
+        },
+        "cost_usd": 0.001624,
+        "retrieved_ids": [
+          "langchain/docs/docs/introduction.mdx_0_5418",
+          "langchain/libs/langchain/tests/README.md_0_110",
+          "llama_index/docs/docs/examples/observability/LlamaDebugHandler.ipynb_14809_15931",
+          "langchain/docs/docs/integrations/retrievers/outline.ipynb_7084_11422",
+          "llama_index/docs/docs/examples/vector_stores/index_faiss.json_8759_14934",
+          "langchain/cookbook/forward_looking_retrieval_augmented_generation.ipynb_16176_25027",
+          "llama_index/docs/docs/examples/customization/llms/SimpleIndexDemo-Huggingface_stablelm.ipynb_6620_12921",
+          "langchain/docs/docs/additional_resources/tutorials.mdx_0_3373"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-14",
+      "status": "answered",
+      "answer": "The sources don't describe an Insights Agent or any trace clustering feature. They do show how to start sending traces to LangSmith: sign up, then set the tracing environment variables (LANGCHAIN_TRACING_V2 and LANGCHAIN_API_KEY) [1]. Once traces are logged, LangSmith can be used to monitor your application and log all traces [4]. The sources do not cover Insights Agent setup or clustering.",
+      "raw_citations": 2,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "d96a5fa22714",
+        "timestamp": "2026-12-10T15:54:06+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1549.9,
+          "retrieve": 140.0,
+          "generate": 4215.1,
+          "verify_citations": 0.5
+        },
+        "total_latency_ms": 5905.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 555,
+            "output_tokens": 62
+          },
+          "generate": {
+            "input_tokens": 18013,
+            "output_tokens": 848
+          }
+        },
+        "cost_usd": 0.002312,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/how_to/debugging.mdx_0_2565",
+          "langchain/docs/docs/how_to/index.mdx_11451_18423",
+          "langchainjs/examples/src/get_started/quickstart3.ts_0_3300",
+          "langchain/docs/docs/how_to/chatbots_retrieval.ipynb_31993_41024",
+          "langchainjs/examples/src/use_cases/chatbots/retrieval.ts_0_5990",
+          "langchain/docs/docs/integrations/tools/playwright.ipynb_16300_25161",
+          "langchainjs/docs/core_docs/docs/how_to/agent_executor.ipynb_27513_31764",
+          "langchain/templates/gemini-functions-agent/README.md_0_2298"
+        ],
+        "cited_ids": [
+          "langchainjs/docs/core_docs/docs/how_to/debugging.mdx_0_2565",
+          "langchain/docs/docs/how_to/chatbots_retrieval.ipynb_31993_41024"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "un-15",
+      "status": "insufficient_context",
+      "answer": "The sources do not cover LangGraph's Functional API or the @entrypoint decorator. They only mention that LangGraph persistence uses a checkpointer passed to compile(checkpointer=...), e.g. MemorySaver, and a thread_id in config [6][8], which is the general pattern but not confirmed for @entrypoint.",
+      "raw_citations": 1,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "750e1c350635",
+        "timestamp": "2026-12-10T15:54:04+00:00",
+        "git_sha": "b73dc67",
+        "retriever": "hybrid",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v2",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 843.2,
+          "retrieve": 164.5,
+          "generate": 2053.2,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 3061.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 560,
+            "output_tokens": 57
+          },
+          "generate": {
+            "input_tokens": 20914,
+            "output_tokens": 210
+          }
+        },
+        "cost_usd": 0.002281,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/index.mdx_11451_18423",
+          "langchainjs/docs/core_docs/docs/how_to/index.mdx_7963_15916",
+          "langchainjs/docs/core_docs/docs/versions/migrating_memory/index.mdx_0_11357",
+          "langchainjs/docs/core_docs/docs/introduction.mdx_0_4969",
+          "langchain/docs/docs/introduction.mdx_0_5418",
+          "langchain/docs/docs/how_to/chatbots_memory.ipynb_0_7633",
+          "langchainjs/langchain/src/index.ts_0_116",
+          "langchain/docs/docs/tutorials/chatbot.ipynb_7307_14669"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    }
+  ]
+}
