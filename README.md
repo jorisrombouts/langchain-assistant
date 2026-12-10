@@ -1,7 +1,7 @@
 # langchain-assistant
 
-Answers LangChain questions from a fixed corpus (FreshStack, LangChain config: 49,505 chunks
-of code and docs), with citations that are checked in code.
+Answers LangChain questions from a fixed corpus of code and docs (FreshStack), with citations
+that are checked in code.
 
 - Results: [REPORT.md](REPORT.md)
 - Decisions, limitations, next steps: [DECISIONS.md](DECISIONS.md)
@@ -46,19 +46,8 @@ Every question is appended to `data/run_log.jsonl` (latency, tokens, cost, cited
 
 ## Approach
 
-```mermaid
-flowchart LR
-    Q[Question] --> S{check_scope}
-    S -->|off-topic| O[out_of_scope]
-    S -->|in scope| R[retrieve top 8<br/>BM25, dense or hybrid]
-    R --> G[generate<br/>Haiku, structured output]
-    G --> V[verify_citations<br/>quote must be in chunk n]
-    V --> A[answered / insufficient_context]
-```
-
-A scope check rejects clearly off-topic questions before retrieval. The answer model gets the
-top 8 chunks and must cite each claim with `[n]` and an exact quote. Code drops any citation
-whose quote is not in chunk n, and an answer left with no valid citation becomes a decline.
+A four-step LangGraph flow: check scope, retrieve, generate, verify citations. Diagrams and
+the module reading order: [docs/architecture.md](docs/architecture.md).
 
 ## Checks
 
@@ -70,12 +59,5 @@ whose quote is not in chunk n, and an answer left with no valid citation becomes
 
 ## Reproduce the results
 
-The commands behind the tables in [REPORT.md](REPORT.md). All write to `results/`; latency
-and cost come from the same answer-eval files.
-
-| Results | Command | Needs |
-|---|---|---|
-| Retrieval | `uv run python -m evals.run_retrieval_eval --split dev --retriever bm25` (`dense`, `hybrid`; `--split test`) | OpenAI key for dense and hybrid |
-| Answers | `uv run python -m evals.run_answer_eval --split dev --retriever hybrid --prompt-version v2` (`--split test --workers 12` for the headline) | Both keys |
-| Declining | `uv run python -m evals.run_answer_eval --set unanswerable --retriever hybrid --prompt-version v2` (and `--set off_topic`) | Both keys (the judge client is built but not called) |
-| Judge agreement | `uv run python -m evals.validate_judges rejudge results/judge_validation_source_dev_bm25_v1.json` | OpenAI key |
+Each results section of [REPORT.md](REPORT.md) lists the command that produced it. All write to
+`results/`. Keys needed: see the table under Quickstart.

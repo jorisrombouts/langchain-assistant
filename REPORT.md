@@ -19,7 +19,7 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 
 | Item | Value |
 |---|---|
-| Data | FreshStack `langchain`: 49,505 chunks, 203 questions, split 50 dev / 153 test (seed 42) |
+| Data | FreshStack `langchain`, 50 dev / 153 test questions ([dataset facts](docs/dataset.md)) |
 | Dataset revisions | corpus `069f66d`, queries `023ac3a` |
 | Answer model | `claude-haiku-5-5`, top 8 chunks, max 2,048 output tokens |
 | Retriever | Hybrid: BM25 + `text-embedding-3-small`, reciprocal rank fusion (k=60) |
@@ -82,7 +82,8 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 - The judge misses the 0.80 bar.
 - All 10 disagreements are the judge failing what the human passed, so judged scores are
   lower bounds.
-- Rerun: `uv run python -m evals.validate_judges rejudge results/judge_validation_source_dev_bm25_v1.json`
+- Rerun the extra sets: `uv run python -m evals.run_answer_eval --set unanswerable --retriever hybrid --prompt-version v2` (and `--set off_topic`)
+- Rerun the judge check: `uv run python -m evals.validate_judges rejudge results/judge_validation_source_dev_bm25_v1.json`
 
 ## Latency and cost
 
@@ -92,7 +93,7 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 | test, hybrid v2 | 8.0 s | 11.4 s | $0.0025 | |
 
 - Generation takes about 7 s; the scope check adds 1-3 s.
-- Indexing the corpus once costs about $1.05 in embeddings (52.5M tokens, counted with tiktoken).
+- One-off indexing time and cost: [README.md](README.md#quickstart).
 - Source: the `summary` of each `results/answers_*.json`.
 
 ## Example answers
