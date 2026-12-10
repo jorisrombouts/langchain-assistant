@@ -47,7 +47,8 @@ class Settings(BaseSettings):
 
     prompt_version: str = "v1"
     scope_prompt_version: str = "v1"
-    judge_prompt_version: str = "v1"  # evals only
+    nugget_judge_prompt_version: str = "v1"  # evals only
+    citation_judge_prompt_version: str = "v2"  # evals only
 
     # Langfuse tracing is attached only when both keys are set.
     langfuse_public_key: str | None = None

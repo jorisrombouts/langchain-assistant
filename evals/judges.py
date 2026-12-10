@@ -38,8 +38,11 @@ class Judges:
         prompt = self.nugget_prompt
         return self._judge(build_messages(prompt, question=question, nugget=nugget, answer=answer))
 
-    def citation(self, claim: str, source: str) -> JudgeResult:
-        return self._judge(build_messages(self.citation_prompt, claim=claim, source=source))
+    def citation(self, claim: str, source: str, marker: int) -> JudgeResult:
+        """`marker` is n in [n]: the judge checks only the parts of `claim` that cite it."""
+        prompt = self.citation_prompt
+        messages = build_messages(prompt, claim=claim, source=source, marker=str(marker))
+        return self._judge(messages)
 
     def _judge(self, messages: list[Any]) -> JudgeResult:
         verdict, usage = parse_reply(self._model.invoke(messages), Verdict)
@@ -59,6 +62,6 @@ def build_judges(settings: Settings) -> Judges:
     structured = model.with_structured_output(Verdict, method="json_schema", include_raw=True)
     return Judges(
         structured,
-        load_prompt("nugget_judge", settings.judge_prompt_version),
-        load_prompt("citation_judge", settings.judge_prompt_version),
+        load_prompt("nugget_judge", settings.nugget_judge_prompt_version),
+        load_prompt("citation_judge", settings.citation_judge_prompt_version),
     )

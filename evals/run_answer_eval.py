@@ -38,11 +38,13 @@ def judge_answer(query: Query, state: AssistantState, judges: Judges) -> dict[st
         for n in query.nuggets
     ]
     citations = []
-    for citation in result.citations:
-        claim = claim_for(result.answer, citation.source)
-        entry = {"source": citation.source, "chunk_id": chunks[citation.source - 1].chunk_id}
+    # One verdict per cited source: the claim is every sentence carrying [n], so a source
+    # cited twice would get the same input judged (and counted) twice.
+    for source in sorted({citation.source for citation in result.citations}):
+        claim = claim_for(result.answer, source)
+        entry = {"source": source, "chunk_id": chunks[source - 1].chunk_id}
         if claim:
-            verdict = judges.citation(claim, chunks[citation.source - 1].text)
+            verdict = judges.citation(claim, chunks[source - 1].text, source)
             entry |= {"claim": claim} | verdict.model_dump()
         else:  # a citation no sentence points to supports nothing; counted as failed
             entry |= {"claim": "", "passed": False, "reason": "no [n] marker in the answer"}

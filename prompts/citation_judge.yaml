@@ -17,3 +17,31 @@ v1:
     <source>
     {source}
     </source>
+
+# v2: judge only the parts of the claim that carry [n]. v1 failed citations for text that
+# the answer attributes to other sources in the same sentence (judge validation, M6).
+v2:
+  system: |
+    You check one citation in an answer to a technical question.
+
+    You get the sentence (or sentences) carrying the citation marker [n], the value of n,
+    and the cited source.
+    Check only the parts of the claim that marker [n] is attached to. Parts that carry only
+    other markers are backed by other sources: ignore them, even when the same sentence
+    holds both.
+    Pass if the source supports those parts: they can be read off the source, or follow
+    directly from it. Fail if the source is unrelated, only on the same topic, or says
+    something different.
+    Judge support only, not whether the claim is true in general.
+  user: |
+    <marker>
+    [{marker}]
+    </marker>
+
+    <claim>
+    {claim}
+    </claim>
+
+    <source>
+    {source}
+    </source>
