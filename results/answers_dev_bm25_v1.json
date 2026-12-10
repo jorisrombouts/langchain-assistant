@@ -1,0 +1,3723 @@
+{
+  "git_sha": "65c3f34",
+  "settings": {
+    "answer_model": "claude-haiku-5-5",
+    "judge_model": "gpt-6.2-sol",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimension": 1536,
+    "embedding_batch_tokens": 100000,
+    "index_version": "freshstack-langchain-v1",
+    "request_timeout_s": 60.0,
+    "max_retries": 3,
+    "max_output_tokens": 2048,
+    "corpus_dataset": "freshstack/corpus-oct-2024",
+    "corpus_revision": "069f66dc323e163b48b10d08408d282733d4393b",
+    "queries_dataset": "freshstack/queries-oct-2024",
+    "queries_revision": "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630",
+    "dataset_config": "langchain",
+    "retriever": "bm25",
+    "retrieval_k": 8,
+    "prompt_version": "v1",
+    "scope_prompt_version": "v1",
+    "nugget_judge_prompt_version": "v1",
+    "citation_judge_prompt_version": "v2",
+    "langfuse_public_key": null,
+    "langfuse_secret_key": null,
+    "langfuse_host": "https://cloud.langfuse.com",
+    "data_dir": "data"
+  },
+  "summary": {
+    "n": 50,
+    "status_counts": {
+      "answered": 20,
+      "error": 3,
+      "insufficient_context": 27,
+      "out_of_scope": 0
+    },
+    "nugget_recall": 0.188,
+    "citation_support": 0.55,
+    "raw_citations": 91,
+    "dropped_citations": 6,
+    "downgraded_answers": 0,
+    "share_sentences_with_citation": 0.5204166666666666,
+    "cited_chunks_labelled_relevant": 0.375,
+    "declined": 0.54,
+    "declined_top8_relevant": 0.4074074074074074,
+    "declined_top8_not_relevant": 0.6956521739130435,
+    "out_of_scope": 0.0,
+    "latency_p50_s": 6.8262,
+    "latency_p95_s": 10.4385,
+    "answer_cost_per_question_usd": 0.00263368,
+    "judge_cost_total_usd": 0.209436
+  },
+  "rows": [
+    {
+      "query_id": "75952371",
+      "status": "answered",
+      "answer": "The sources show the model set through the ChatOpenAI class from @langchain/openai, passing model: \"gpt-3.5-turbo\" in its options, then using it as the llm in a ConversationChain with BufferMemory [3]. The sources do not cover the OpenAI class from langchain/llms used in the question, why it defaults to text-davinci, or a Node.js equivalent of the Python model_name attribute, so they cannot confirm that approach for that class.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "a9c19c016923",
+        "timestamp": "2026-12-10T15:42:16+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1154.8,
+          "retrieve": 7.3,
+          "generate": 6332.3,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 7494.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 894,
+            "output_tokens": 72
+          },
+          "generate": {
+            "input_tokens": 6100,
+            "output_tokens": 1225
+          }
+        },
+        "cost_usd": 0.001348,
+        "retrieved_ids": [
+          "langchainjs/examples/src/memory/convex/convex.ts_0_1429",
+          "langchainjs/examples/src/memory/upstash_redis.ts_0_1216",
+          "langchainjs/examples/src/memory/redis.ts_0_991",
+          "langchainjs/examples/src/memory/mongodb.ts_0_1352",
+          "langchainjs/examples/src/memory/redis-advanced.ts_0_996",
+          "langchainjs/examples/src/memory/upstash_redis_advanced.ts_0_1143",
+          "langchainjs/examples/src/memory/combined.ts_0_2041",
+          "langchainjs/examples/src/memory/momento.ts_0_1773"
+        ],
+        "cited_ids": [
+          "langchainjs/examples/src/memory/redis.ts_0_991"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "75952371_0",
+          "nugget": "In Node.js, use \"modelName\" instead of \"model\" to set the OpenAI model in Langchain.",
+          "passed": false,
+          "reason": "The answer shows `model` and does not identify `modelName` as the Node.js option.",
+          "usage": {
+            "input_tokens": 294,
+            "output_tokens": 34
+          }
+        },
+        {
+          "nugget_id": "75952371_1",
+          "nugget": "The parameter naming in Node.js follows camel case conventions.",
+          "passed": false,
+          "reason": "The answer neither states nor clearly implies that Node.js parameter names use camelCase.",
+          "usage": {
+            "input_tokens": 281,
+            "output_tokens": 30
+          }
+        },
+        {
+          "nugget_id": "75952371_2",
+          "nugget": "The documentation may not explicitly mention \"modelName\", which could lead to confusion.",
+          "passed": false,
+          "reason": "The answer notes gaps in the sources but does not say that the documentation may omit the specific option name `modelName`.",
+          "usage": {
+            "input_tokens": 286,
+            "output_tokens": 39
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 3,
+          "chunk_id": "langchainjs/examples/src/memory/redis.ts_0_991",
+          "claim": "The sources show the model set through the ChatOpenAI class from @langchain/openai, passing model: \"gpt-3.5-turbo\" in its options, then using it as the llm in a ConversationChain with BufferMemory [3].",
+          "passed": true,
+          "reason": "The code imports ChatOpenAI from @langchain/openai, sets its model option to \"gpt-3.5-turbo\", and passes the instance as the llm to a ConversationChain with BufferMemory.",
+          "usage": {
+            "input_tokens": 537,
+            "output_tokens": 58
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "75979420",
+      "status": "insufficient_context",
+      "answer": "The sources do not cover llama_index, Apple M1/MPS setup, or saving and loading a llama_index index, so I can't confirm whether this works. The transformers pipeline source shows that device -1 selects the CPU and that an MPS device is recognized, but the sources don't say whether the custom LLM wrapper or index serialization would work on a Mac.",
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "fcfef8e8c954",
+        "timestamp": "2026-12-10T15:42:13+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1284.5,
+          "retrieve": 9.8,
+          "generate": 3865.1,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 5159.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2715,
+            "output_tokens": 67
+          },
+          "generate": {
+            "input_tokens": 25151,
+            "output_tokens": 516
+          }
+        },
+        "cost_usd": 0.003078,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/llms/weight_only_quantization.py_0_8877",
+          "langchain/libs/community/langchain_community/llms/self_hosted_hugging_face.py_0_7697",
+          "transformers/src/transformers/pipelines/base.py_37524_47171",
+          "langchain/cookbook/sql_db_qa.mdx_27935_33044",
+          "langchain/libs/community/langchain_community/llms/self_hosted.py_0_8600",
+          "transformers/src/transformers/pipelines/base.py_30234_37518",
+          "transformers/src/transformers/pipelines/base.py_24504_30231",
+          "langchain/libs/partners/huggingface/langchain_huggingface/llms/huggingface_pipeline.py_0_9265"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76111075",
+      "status": "answered",
+      "answer": "The sources do not identify the cause of this specific TypeError, so I cannot confirm a fix. What they do show is that Chroma.fromDocuments creates an instance and calls addDocuments, which needs a running Chroma server at the configured URL (default http://localhost:8000) [5][7]. The JS client connects to a Chroma backend, which must be started separately (e.g. via `chroma run` or Docker) [7][5]. The stack trace's failing call is inside the chromadb client's getOrCreateCollection, so a server that is not running or not reachable is a plausible thing to check, but the sources do not confirm that this is the cause. The sources also do not state any requirements beyond installing @langchain/community, chromadb, and an embeddings package [5].",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 3,
+      "record": {
+        "request_id": "e878cf769da9",
+        "timestamp": "2026-12-10T15:42:12+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1153.2,
+          "retrieve": 10.5,
+          "generate": 2986.8,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 4151.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1414,
+            "output_tokens": 70
+          },
+          "generate": {
+            "input_tokens": 15202,
+            "output_tokens": 418
+          }
+        },
+        "cost_usd": 0.001906,
+        "retrieved_ids": [
+          "langchainjs/examples/src/indexes/vector_stores/chroma/fromDocs.ts_0_1037",
+          "langchainjs/libs/langchain-community/src/vectorstores/chroma.ts_12745_15150",
+          "langchainjs/examples/src/guides/expression_language/interface_batch_with_options.ts_0_1857",
+          "langchainjs/libs/langchain-community/src/vectorstores/chroma.ts_0_4653",
+          "langchainjs/docs/core_docs/docs/integrations/vectorstores/chroma.ipynb_0_6875",
+          "langchainjs/docs/core_docs/docs/troubleshooting/errors/INVALID_TOOL_RESULTS.ipynb_0_6158",
+          "chroma/docs/docs.trychroma.com/pages/guides/index.md_0_5681",
+          "langchainjs/examples/src/guides/deployment/error_handling.ts_0_1465"
+        ],
+        "cited_ids": [
+          "langchainjs/libs/langchain-community/src/vectorstores/chroma.ts_12745_15150",
+          "langchainjs/docs/core_docs/docs/integrations/vectorstores/chroma.ipynb_0_6875",
+          "chroma/docs/docs.trychroma.com/pages/guides/index.md_0_5681"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76111075_0",
+          "nugget": "The error is related to the setup of ChromaDB when using LangChainJS.",
+          "passed": true,
+          "reason": "The answer links the error to the ChromaDB server setup used by LangChainJS, without claiming a confirmed root cause.",
+          "usage": {
+            "input_tokens": 361,
+            "output_tokens": 39
+          }
+        },
+        {
+          "nugget_id": "76111075_1",
+          "nugget": "ChromaDB needs to be installed and built using Docker Compose.",
+          "passed": false,
+          "reason": "The answer mentions Docker as an option but does not say ChromaDB must be installed and built using Docker Compose.",
+          "usage": {
+            "input_tokens": 357,
+            "output_tokens": 37
+          }
+        },
+        {
+          "nugget_id": "76111075_2",
+          "nugget": "Follow the setup instructions provided in the LangChainJS documentation for ChromaDB integration.",
+          "passed": true,
+          "reason": "The answer conveys the documented LangChainJS Chroma setup by identifying the required packages and explaining that the Chroma server must be started separately.",
+          "usage": {
+            "input_tokens": 361,
+            "output_tokens": 42
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchainjs/libs/langchain-community/src/vectorstores/chroma.ts_12745_15150",
+          "claim": "",
+          "passed": false,
+          "reason": "no [n] marker in the answer"
+        },
+        {
+          "source": 5,
+          "chunk_id": "langchainjs/docs/core_docs/docs/integrations/vectorstores/chroma.ipynb_0_6875",
+          "claim": "What they do show is that Chroma.fromDocuments creates an instance and calls addDocuments, which needs a running Chroma server at the configured URL (default http://localhost:8000) [5][7]. via `chroma run` or Docker) [7][5]. The sources also do not state any requirements beyond installing @langchain/community, chromadb, and an embeddings package [5].",
+          "passed": false,
+          "reason": "The guide shows Docker setup and the default URL, but does not document `fromDocuments` or `chroma run`, and it lists `@langchain/core` and an API key for OpenAI embeddings.",
+          "usage": {
+            "input_tokens": 2332,
+            "output_tokens": 56
+          }
+        },
+        {
+          "source": 7,
+          "chunk_id": "chroma/docs/docs.trychroma.com/pages/guides/index.md_0_5681",
+          "claim": "What they do show is that Chroma.fromDocuments creates an instance and calls addDocuments, which needs a running Chroma server at the configured URL (default http://localhost:8000) [5][7]. via `chroma run` or Docker) [7][5].",
+          "passed": false,
+          "reason": "The guide confirms that the JavaScript client needs a running server and that `chroma run` and Docker are options, but it does not show that `Chroma.fromDocuments` creates an instance and calls `addDocuments` or establish the JavaScript default URL.",
+          "usage": {
+            "input_tokens": 1612,
+            "output_tokens": 67
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 0.6666666666666666
+    },
+    {
+      "query_id": "76184540",
+      "status": "insufficient_context",
+      "answer": "The sources do not show how to retrieve all stored documents, metadata, embeddings, and ids from a LangChain Chroma vector store. They only show creating a store, adding documents, and deleting by id, plus that a Chroma client gives access to the underlying database [3]. Missing: a documented method for listing all stored records with their ids, metadata, and embeddings.",
+      "raw_citations": 1,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "0ccf08edb4bf",
+        "timestamp": "2026-12-10T15:42:13+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1325.0,
+          "retrieve": 3.4,
+          "generate": 3943.0,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 5271.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 831,
+            "output_tokens": 69
+          },
+          "generate": {
+            "input_tokens": 22401,
+            "output_tokens": 676
+          }
+        },
+        "cost_usd": 0.002696,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/vectorstores.mdx_0_5549",
+          "llama_index/docs/docs/understanding/storing/storing.md_0_4924",
+          "langchain/docs/docs/integrations/vectorstores/chroma.ipynb_0_6483",
+          "langchain/docs/docs/tutorials/rag.ipynb_14698_22145",
+          "langchainjs/docs/core_docs/docs/integrations/vectorstores/chroma.ipynb_0_6875",
+          "langchain/docs/docs/integrations/vectorstores/lancedb.ipynb_0_6949",
+          "llama_index/docs/docs/getting_started/customization.md_0_5553",
+          "langchainjs/docs/core_docs/docs/integrations/retrievers/self_query/chroma.ipynb_0_6971"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76185221",
+      "status": "error",
+      "answer": null,
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "7c17e5fda2bd",
+        "timestamp": "2026-12-10T15:42:25+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "error",
+        "error": "OutputParserException: Unparseable Answer reply: Failed to parse Answer from completion {\"status\": \"answered\", \"answer\": \"Loaders take a file path, not document text. Docx2txtLoader takes a file_path and loads the .docx itself [2], so pass each Word file's path to it instead of the extracted text. VectorstoreIndexCreator also needs an embedding model, which has no default value [1], and query() and query_with_sources() raise an\"}. Got: 1 validation error for Answer\ncitations\n  Field required [type=missing, input_value={'status': 'answered', 'a...ith_sources() raise an\"}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+        "node_latency_ms": {
+          "check_scope": 1445.0,
+          "retrieve": 8.2
+        },
+        "total_latency_ms": 12142.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1311,
+            "output_tokens": 57
+          }
+        },
+        "cost_usd": 0.00016,
+        "retrieved_ids": [
+          "langchain/libs/langchain/langchain/indexes/vectorstore.py_0_6970",
+          "langchain/libs/community/langchain_community/document_loaders/word_document.py_0_4634",
+          "langchain/libs/community/langchain_community/document_loaders/dropbox.py_0_6276",
+          "langchain/docs/docs/integrations/document_loaders/apify_dataset.ipynb_0_5206",
+          "langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933",
+          "langchain/docs/docs/integrations/document_loaders/json.ipynb_0_7310",
+          "langchain/docs/docs/tutorials/pdf_qa.ipynb_0_6943",
+          "langchain/docs/docs/integrations/document_loaders/microsoft_word.ipynb_0_6253"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76240871",
+      "status": "insufficient_context",
+      "answer": "The sources do not show how to add memory to RetrievalQA.from_chain_type or how to pass a custom prompt to ConversationalRetrievalChain. Source 3 only shows a ConversationBufferMemory being created for ConversationalRetrievalChain with no prompt configuration, and the other sources cover unrelated agent, vector store, and RetrievalQA usage without memory or custom prompt setup.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "84032ee169a2",
+        "timestamp": "2026-12-10T15:42:17+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1521.0,
+          "retrieve": 3.9,
+          "generate": 1759.7,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 3285.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 747,
+            "output_tokens": 56
+          },
+          "generate": {
+            "input_tokens": 23591,
+            "output_tokens": 159
+          }
+        },
+        "cost_usd": 0.002541,
+        "retrieved_ids": [
+          "openai-cookbook/examples/How_to_build_a_tool-using_agent_with_Langchain.ipynb_42596_49967",
+          "openai-cookbook/articles/what_is_new_with_dalle_3.mdx_8409_13527",
+          "langchain/cookbook/openai_functions_retrieval_qa.ipynb_0_7235",
+          "langchain/cookbook/agent_vectorstore.ipynb_0_6948",
+          "langchain/docs/docs/integrations/tools/exa_search.ipynb_113354_120683",
+          "transformers/docs/source/en/conversations.md_0_6746",
+          "azure-openai/Basic_Samples/Whisper/dotnet/csharp/Whisper_prompting_guide.ipynb_22385_30247",
+          "llama_index/docs/docs/examples/cookbooks/oreilly_course_cookbooks/Module-4/Ingestion_Pipeline.ipynb_56601_64518"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76244938",
+      "status": "answered",
+      "answer": "Partly. StructuredChatAgent accepts StructuredTool instances: its fromLLMAndTools method takes tools typed as StructuredToolInterface[] [1]. It requires every tool to have a description, or it throws [1]. The base Tool class extends StructuredTool, so Tool instances are a subset of what this agent accepts [7]. The sources do not show ZeroShotAgent's tool typing, so I cannot confirm whether it accepts StructuredTool. They also don't cover your Toolkit's type declaration, so I can't say whether changing it to StructuredTool[] alone would fix your code.",
+      "raw_citations": 3,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "af00b9f738a6",
+        "timestamp": "2026-12-10T15:42:24+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1139.3,
+          "retrieve": 3.9,
+          "generate": 6459.8,
+          "verify_citations": 0.5
+        },
+        "total_latency_ms": 7603.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 888,
+            "output_tokens": 65
+          },
+          "generate": {
+            "input_tokens": 15604,
+            "output_tokens": 1410
+          }
+        },
+        "cost_usd": 0.002387,
+        "retrieved_ids": [
+          "langchainjs/langchain/src/agents/structured_chat/index.ts_0_8158",
+          "langchainjs/docs/core_docs/docs/integrations/tools/lambda_agent.mdx_0_3310",
+          "llama_index/llama-index-packs/llama-index-packs-multi-document-agents/README.md_0_2450",
+          "langchain/templates/openai-functions-tool-retrieval-agent/README.md_0_2862",
+          "llama_index/docs/docs/getting_started/starter_tools/rag_cli.md_0_5946",
+          "langchainjs/docs/core_docs/docs/integrations/toolkits/sfn_agent.mdx_0_1629",
+          "langchainjs/langchain-core/src/tools/index.ts_8129_15529",
+          "langchain/templates/neo4j-semantic-ollama/README.md_0_4723"
+        ],
+        "cited_ids": [
+          "langchainjs/langchain/src/agents/structured_chat/index.ts_0_8158",
+          "langchainjs/langchain-core/src/tools/index.ts_8129_15529"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76244938_0",
+          "nugget": "StructuredTools can only accept one string argument to be compatible with most existing Agents.",
+          "passed": false,
+          "reason": "The answer does not state that StructuredTools must accept only one string argument to work with most existing agents.",
+          "usage": {
+            "input_tokens": 295,
+            "output_tokens": 35
+          }
+        },
+        {
+          "nugget_id": "76244938_1",
+          "nugget": "The STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION Agent type can accept a structured tool with multiple arguments.",
+          "passed": true,
+          "reason": "StructuredChatAgent implements the named agent type, and its acceptance of StructuredTool instances includes tools with multiple arguments.",
+          "usage": {
+            "input_tokens": 300,
+            "output_tokens": 90
+          }
+        },
+        {
+          "nugget_id": "76244938_2",
+          "nugget": "Multi-argument structured tools are not directly compatible with certain agents (e.g., zero-shot-react-description, react-docstore) without further customization.",
+          "passed": false,
+          "reason": "The answer confirms StructuredChatAgent support but does not state that some agents require customization to accept multi-argument structured tools.",
+          "usage": {
+            "input_tokens": 308,
+            "output_tokens": 38
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchainjs/langchain/src/agents/structured_chat/index.ts_0_8158",
+          "claim": "StructuredChatAgent accepts StructuredTool instances: its fromLLMAndTools method takes tools typed as StructuredToolInterface[] [1]. It requires every tool to have a description, or it throws [1].",
+          "passed": true,
+          "reason": "The source documents StructuredTool instances as accepted by fromLLMAndTools, types its tools parameter as StructuredToolInterface[], and calls validateTools, which throws if any tool lacks a description.",
+          "usage": {
+            "input_tokens": 2101,
+            "output_tokens": 58
+          }
+        },
+        {
+          "source": 7,
+          "chunk_id": "langchainjs/langchain-core/src/tools/index.ts_8129_15529",
+          "claim": "The base Tool class extends StructuredTool, so Tool instances are a subset of what this agent accepts [7].",
+          "passed": false,
+          "reason": "The source shows that `Tool` extends `StructuredTool`, but it does not show what this particular agent accepts.",
+          "usage": {
+            "input_tokens": 2058,
+            "output_tokens": 37
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 0.3333333333333333
+    },
+    {
+      "query_id": "76284412",
+      "status": "insufficient_context",
+      "answer": "The sources do not show how to forward streamed tokens from a LangChain callback or chain to a Flask response, so they cannot explain how to make the endpoint stream. They show that ConversationalRetrievalChain returns its full answer only after combine_docs_chain.run completes, but not how to stream the tokens while that runs. Sources covering a streaming callback handler, or using the chain's streaming methods with a generator, would be needed.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "3ae33e7103e5",
+        "timestamp": "2026-12-10T15:42:29+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1305.3,
+          "retrieve": 8.3,
+          "generate": 3773.1,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 5087.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1381,
+            "output_tokens": 67
+          },
+          "generate": {
+            "input_tokens": 21761,
+            "output_tokens": 597
+          }
+        },
+        "cost_usd": 0.002646,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/chains/pebblo_retrieval/base.py_1181_10136",
+          "chroma/examples/chat_with_your_documents/main.py_0_4530",
+          "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_0_6840",
+          "chroma/examples/gemini/main.py_0_4447",
+          "langchainjs/examples/openai_openapi.yaml_28825_37081",
+          "langchain/docs/docs/integrations/llms/openlm.ipynb_0_3800",
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_0_9178",
+          "langchain/docs/docs/integrations/vectorstores/sap_hanavector.ipynb_13724_20867"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76407803",
+      "status": "insufficient_context",
+      "answer": "The sources don't say what the recommended way is to define a nested JSON schema. They show that ResponseSchema has a type field that defaults to a string type [1], but they don't cover nested objects or a preferred alternative, so I can't confirm whether your approach is the best one.",
+      "raw_citations": 1,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "78e7fcb69ffa",
+        "timestamp": "2026-12-10T15:42:31+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 868.4,
+          "retrieve": 5.1,
+          "generate": 4977.3,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 5851.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1072,
+            "output_tokens": 55
+          },
+          "generate": {
+            "input_tokens": 18535,
+            "output_tokens": 853
+          }
+        },
+        "cost_usd": 0.002415,
+        "retrieved_ids": [
+          "langchain/libs/langchain/langchain/output_parsers/structured.py_0_3147",
+          "transformers/src/transformers/agents/prompts.py_25150_31408",
+          "transformers/src/transformers/agents/prompts.py_18432_25148",
+          "langchainjs/langchain/src/experimental/plan_and_execute/prompt.ts_0_1866",
+          "langchainjs/langchain/src/experimental/plan_and_execute/agent_executor.ts_0_7412",
+          "transformers/src/transformers/agents/prompts.py_10435_18430",
+          "langchainjs/langchain/src/agents/tests/structured_output_runnables.int.test.ts_0_5219",
+          "llama_index/llama-index-packs/llama-index-packs-secgpt/llama_index/packs/secgpt/planner.py_0_5866"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76421734",
+      "status": "answered",
+      "answer": "Set the VectorParams size to the dimension of your embedding model's output, not an arbitrary value. The error shows your embeddings are 1536-dimensional, so use size=1536 with your chosen distance [1]. The langchain_qdrant class derives the size at runtime from the length of an embedding vector [7]. Distance.EUCLID is supported [7]. The community Qdrant class you imported is deprecated in favor of langchain_qdrant.Qdrant [8].",
+      "raw_citations": 4,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "5f1844d363f7",
+        "timestamp": "2026-12-10T15:42:36+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1245.8,
+          "retrieve": 7.7,
+          "generate": 9184.2,
+          "verify_citations": 0.7
+        },
+        "total_latency_ms": 10438.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1287,
+            "output_tokens": 65
+          },
+          "generate": {
+            "input_tokens": 22148,
+            "output_tokens": 2048
+          }
+        },
+        "cost_usd": 0.0034,
+        "retrieved_ids": [
+          "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_821_8768",
+          "langchain/libs/community/tests/integration_tests/vectorstores/qdrant/test_add_texts.py_0_4794",
+          "langchain/libs/partners/qdrant/tests/integration_tests/test_add_texts.py_0_4732",
+          "langchain/libs/partners/qdrant/tests/integration_tests/async_api/test_add_texts.py_0_4299",
+          "langchain/libs/community/tests/integration_tests/vectorstores/qdrant/async_api/test_add_texts.py_0_4251",
+          "langchain/docs/docs/integrations/vectorstores/qdrant.ipynb_0_6956",
+          "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_26241_36667",
+          "langchain/libs/community/langchain_community/vectorstores/qdrant.py_1984_11288"
+        ],
+        "cited_ids": [
+          "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_821_8768",
+          "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_26241_36667",
+          "langchain/libs/community/langchain_community/vectorstores/qdrant.py_1984_11288"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76421734_0",
+          "nugget": "The OpenAIEmbeddings produce vectors with a fixed size of 1536 dimensions.",
+          "passed": true,
+          "reason": "The answer identifies the embedding model\u2019s output dimension as 1536 and says to configure the vector size accordingly.",
+          "usage": {
+            "input_tokens": 290,
+            "output_tokens": 36
+          }
+        },
+        {
+          "nugget_id": "76421734_1",
+          "nugget": "The VectorParams size should be set to 1536 to match the dimensionality of the OpenAIEmbeddings, resolving the broadcasting error.",
+          "passed": true,
+          "reason": "The answer explicitly recommends setting VectorParams size to 1536 to match the embedding output dimension.",
+          "usage": {
+            "input_tokens": 301,
+            "output_tokens": 33
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_821_8768",
+          "claim": "The error shows your embeddings are 1536-dimensional, so use size=1536 with your chosen distance [1].",
+          "passed": false,
+          "reason": "The source shows how to set size=1536 and a distance metric, but it does not show what the user's error says about their embeddings.",
+          "usage": {
+            "input_tokens": 2022,
+            "output_tokens": 43
+          }
+        },
+        {
+          "source": 7,
+          "chunk_id": "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_26241_36667",
+          "claim": "The langchain_qdrant class derives the size at runtime from the length of an embedding vector [7]. Distance.EUCLID is supported [7].",
+          "passed": true,
+          "reason": "The code sets the vector size to `len(partial_embeddings[0])` and explicitly handles `Distance.EUCLID`.",
+          "usage": {
+            "input_tokens": 2191,
+            "output_tokens": 41
+          }
+        },
+        {
+          "source": 8,
+          "chunk_id": "langchain/libs/community/langchain_community/vectorstores/qdrant.py_1984_11288",
+          "claim": "The community Qdrant class you imported is deprecated in favor of langchain_qdrant.Qdrant [8].",
+          "passed": true,
+          "reason": "The decorator marks the community Qdrant class as deprecated and names langchain_qdrant.Qdrant as the alternative import.",
+          "usage": {
+            "input_tokens": 2137,
+            "output_tokens": 46
+          }
+        }
+      ],
+      "share_with_citation": 0.8,
+      "nugget_recall": 1
+    },
+    {
+      "query_id": "76450328",
+      "status": "insufficient_context",
+      "answer": "The sources show a basic LangChain chatbot that calls a chat model and works toward keeping conversation state [3], and they mention conversational RAG as a way to chat over an external data source [2]. They do not show how to load mydata.txt, split and embed it, retrieve relevant passages, or pass them to the model, so I can't give a verified example of a chatbot over your own data.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "7ace0c03b769",
+        "timestamp": "2026-12-10T15:42:36+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1418.0,
+          "retrieve": 4.0,
+          "generate": 5403.9,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 6826.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 700,
+            "output_tokens": 56
+          },
+          "generate": {
+            "input_tokens": 23266,
+            "output_tokens": 950
+          }
+        },
+        "cost_usd": 0.0029,
+        "retrieved_ids": [
+          "openai-cookbook/examples/SDG1.ipynb_14993_22931",
+          "langchainjs/docs/core_docs/docs/tutorials/chatbot.ipynb_0_7150",
+          "langchain/docs/docs/tutorials/chatbot.ipynb_0_7306",
+          "openai-cookbook/examples/How_to_build_an_agent_with_the_node_sdk.mdx_0_8167",
+          "llama_index/docs/docs/examples/vector_stores/ChromaFireworksNomic.ipynb_51975_60665",
+          "llama_index/docs/docs/examples/vector_stores/ChromaFireworksNomic.ipynb_149471_158161",
+          "llama_index/docs/docs/understanding/agent/basic_agent.md_0_5041",
+          "llama_index/docs/docs/examples/data_connectors/MilvusReaderDemo.ipynb_76670_83818"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76451997",
+      "status": "answered",
+      "answer": "You can cap the documents sent to the LLM by setting `max_tokens_limit` on the chain. `from_llm` forwards extra keyword arguments to the chain constructor, so you can pass it there [3]. The limit only applies when the combine-docs chain is a StuffDocumentsChain, which is the default `chain_type=\"stuff\"` [3]. Example: `ConversationalRetrievalChain.from_llm(model, retriever=retriever, max_tokens_limit=3000)`. You can also reduce how many chunks the retriever returns by lowering `k` in `search_kwargs`, as in `retriever.search_kwargs[\"k\"] = 4`. Note that `ConversationalRetrievalChain` is deprecated in the source and its docstring recommends `create_retrieval_chain` [3].",
+      "raw_citations": 6,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "701cba0f7d25",
+        "timestamp": "2026-12-10T15:42:39+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1290.6,
+          "retrieve": 7.1,
+          "generate": 6697.3,
+          "verify_citations": 1.0
+        },
+        "total_latency_ms": 7996.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 982,
+            "output_tokens": 68
+          },
+          "generate": {
+            "input_tokens": 23632,
+            "output_tokens": 1443
+          }
+        },
+        "cost_usd": 0.003217,
+        "retrieved_ids": [
+          "langchain/cookbook/twitter-the-algorithm-analysis-deeplake.ipynb_267822_275529",
+          "openai-cookbook/examples/data/oai_docs/crawl-website-embeddings.txt_16996_22698",
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661",
+          "langchainjs/langchain/src/chains/tests/conversational_retrieval_chain.int.test.ts_0_7123",
+          "langchain/cookbook/deeplake_semantic_search_over_chat.ipynb_6955_10028",
+          "langchain-nextjs-template/data/DefaultRetrievalText.ts_7898_16370",
+          "openai-cookbook/examples/Question_answering_using_embeddings.ipynb_0_7611",
+          "openai-cookbook/examples/Embedding_long_inputs.ipynb_0_7701"
+        ],
+        "cited_ids": [
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661"
+        ],
+        "dropped_citations": 2,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76451997_0",
+          "nugget": "Set a `max_tokens_limit` when creating the `ConversationalRetrievalChain` object to manage token size.",
+          "passed": true,
+          "reason": "The answer explicitly shows how to set `max_tokens_limit` when creating a `ConversationalRetrievalChain`.",
+          "usage": {
+            "input_tokens": 353,
+            "output_tokens": 37
+          }
+        },
+        {
+          "nugget_id": "76451997_1",
+          "nugget": "The `max_tokens_limit` will automatically truncate tokens when sending data to OpenAI.",
+          "passed": true,
+          "reason": "The answer clearly implies that setting `max_tokens_limit` automatically cuts down the retrieved content sent to the LLM.",
+          "usage": {
+            "input_tokens": 347,
+            "output_tokens": 37
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 3,
+          "chunk_id": "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661",
+          "claim": "`from_llm` forwards extra keyword arguments to the chain constructor, so you can pass it there [3]. The limit only applies when the combine-docs chain is a StuffDocumentsChain, which is the default `chain_type=\"stuff\"` [3]. Note that `ConversationalRetrievalChain` is deprecated in the source and its docstring recommends `create_retrieval_chain` [3].",
+          "passed": true,
+          "reason": "The source shows `from_llm` forwarding `**kwargs`, defaults to `chain_type=\"stuff\"`, enforces the limit only for `StuffDocumentsChain`, and points to `create_retrieval_chain` in the deprecation notice.",
+          "usage": {
+            "input_tokens": 2172,
+            "output_tokens": 87
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 1
+    },
+    {
+      "query_id": "76456041",
+      "status": "insufficient_context",
+      "answer": "The sources do not cover map_reduce chain behavior, why it fails on this CSV, or its token cost. They only show RetrievalQA with chain_type=\"stuff\" and the create_retrieval_chain approach, so I can't diagnose the failure from them.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "5adc1e77b110",
+        "timestamp": "2026-12-10T15:42:41+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 998.3,
+          "retrieve": 8.9,
+          "generate": 3142.1,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 4149.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1282,
+            "output_tokens": 60
+          },
+          "generate": {
+            "input_tokens": 24960,
+            "output_tokens": 401
+          }
+        },
+        "cost_usd": 0.002855,
+        "retrieved_ids": [
+          "langchain/cookbook/rag_semantic_chunking_azureaidocintelligence.ipynb_0_7455",
+          "langchain/cookbook/agent_vectorstore.ipynb_0_6948",
+          "langchain/docs/docs/integrations/vectorstores/scann.ipynb_0_5051",
+          "langchain/docs/docs/how_to/qa_sources.ipynb_0_6680",
+          "langchain/docs/docs/how_to/qa_streaming.ipynb_0_6596",
+          "langchain/docs/docs/integrations/vectorstores/dingo.ipynb_0_6691",
+          "langchain/docs/docs/how_to/vectorstores.mdx_0_5549",
+          "langchain/docs/docs/how_to/llm_token_usage_tracking.ipynb_0_6970"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76501723",
+      "status": "answered",
+      "answer": "The JSON loader does not create one document per object. Without a JSON pointer, it loads every string value it finds, so each string field becomes its own document [1]. That is why each job produces several documents. Passing pointers such as [\"/from\", \"/labels\"] limits extraction to the selected keys [1][4]. The sources don't cover how to get one document per array item, why the count is 13 for this file, or how to use GPT for the job queries.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 2,
+      "record": {
+        "request_id": "155b614f9032",
+        "timestamp": "2026-12-10T15:42:45+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1369.9,
+          "retrieve": 6.5,
+          "generate": 7288.7,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 8665.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1359,
+            "output_tokens": 58
+          },
+          "generate": {
+            "input_tokens": 15837,
+            "output_tokens": 1243
+          }
+        },
+        "cost_usd": 0.00237,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/how_to/document_loaders_json.mdx_0_2510",
+          "langchainjs/langchain/src/document_loaders/tests/json-blob.test.ts_0_2760",
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/file_loaders/directory.ipynb_0_5377",
+          "langchainjs/langchain/src/document_loaders/tests/json.test.ts_0_3256",
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/file_loaders/json.mdx_0_2115",
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/file_loaders/csv.ipynb_0_6451",
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/file_loaders/unstructured.ipynb_0_7117",
+          "langchainjs/langchain/src/document_loaders/tests/jsonl-blob.test.ts_0_1773"
+        ],
+        "cited_ids": [
+          "langchainjs/docs/core_docs/docs/how_to/document_loaders_json.mdx_0_2510",
+          "langchainjs/langchain/src/document_loaders/tests/json.test.ts_0_3256"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76501723_0",
+          "nugget": "The JSON file contains an array of JavaScript objects, each representing a job.",
+          "passed": true,
+          "reason": "The answer refers to the file\u2019s array items and identifies the objects whose fields are extracted as jobs.",
+          "usage": {
+            "input_tokens": 276,
+            "output_tokens": 120
+          }
+        },
+        {
+          "nugget_id": "76501723_1",
+          "nugget": "The parser is currently treating each property of the JavaScript objects as separate documents.",
+          "passed": true,
+          "reason": "The answer states that each string field becomes its own document rather than being grouped with the rest of its object.",
+          "usage": {
+            "input_tokens": 276,
+            "output_tokens": 36
+          }
+        },
+        {
+          "nugget_id": "76501723_2",
+          "nugget": "The parser should be configured to treat each JavaScript object as a single document.",
+          "passed": false,
+          "reason": "The answer explains why string fields become separate documents but does not recommend configuring the parser to treat each object as one document.",
+          "usage": {
+            "input_tokens": 276,
+            "output_tokens": 38
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchainjs/docs/core_docs/docs/how_to/document_loaders_json.mdx_0_2510",
+          "claim": "Without a JSON pointer, it loads every string value it finds, so each string field becomes its own document [1]. Passing pointers such as [\"/from\", \"/labels\"] limits extraction to the selected keys [1][4].",
+          "passed": true,
+          "reason": "The source shows that each string becomes a separate document without pointers and that supplying pointers restricts extraction to the selected keys.",
+          "usage": {
+            "input_tokens": 898,
+            "output_tokens": 38
+          }
+        },
+        {
+          "source": 4,
+          "chunk_id": "langchainjs/langchain/src/document_loaders/tests/json.test.ts_0_3256",
+          "claim": "Passing pointers such as [\"/from\", \"/labels\"] limits extraction to the selected keys [1][4].",
+          "passed": true,
+          "reason": "The tests show that passing [\"/from\", \"/labels\"] returns six documents instead of the ten returned without pointers, demonstrating extraction limited to the selected keys.",
+          "usage": {
+            "input_tokens": 1095,
+            "output_tokens": 47
+          }
+        }
+      ],
+      "share_with_citation": 0.4,
+      "nugget_recall": 0.6666666666666666
+    },
+    {
+      "query_id": "76525263",
+      "status": "answered",
+      "answer": "The sources do not explain the OpenAI 500 'internal error' or the slow connection, so I cannot diagnose that cause from them. They do say that SQLDatabaseSequentialChain first determines which tables to use based on the query, then calls the normal SQL database chain, and that this is useful when the number of tables is large [3]. The chain can be used with MS SQL through SQLAlchemy [3]. To limit which tables are exposed, you can pass include_tables when creating SQLDatabase.from_uri [3]. The sources do not cover the connection string format or the model name setting, so I cannot verify those.",
+      "raw_citations": 3,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "fab4d20cf3c6",
+        "timestamp": "2026-12-10T15:42:50+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1475.5,
+          "retrieve": 10.9,
+          "generate": 7908.0,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 9395.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1599,
+            "output_tokens": 78
+          },
+          "generate": {
+            "input_tokens": 20307,
+            "output_tokens": 1647
+          }
+        },
+        "cost_usd": 0.003053,
+        "retrieved_ids": [
+          "azure-openai/End_to_end_Solutions/AOAISearchDemo/notebooks/structured_data_retreival_nltosql.ipynb_0_7651",
+          "langchain/docs/docs/tutorials/sql_qa.ipynb_15418_22889",
+          "langchain/cookbook/sql_db_qa.mdx_0_5328",
+          "langchainjs/docs/core_docs/docs/tutorials/sql_qa.mdx_0_6553",
+          "langchain/cookbook/sql_db_qa.mdx_27935_33044",
+          "langchainjs/examples/src/agents/sql_sap_hana.ts_0_3010",
+          "langchainjs/examples/src/use_cases/sql/agents/index.ts_0_3948",
+          "azure-openai/End_to_end_Solutions/AOAISearchDemo/app/backend/approaches/chatstructured.py_0_6337"
+        ],
+        "cited_ids": [
+          "langchain/cookbook/sql_db_qa.mdx_0_5328"
+        ],
+        "dropped_citations": 2,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76525263_0",
+          "nugget": "The SQLDatabase class performs metadata reflection on all tables in the database during initialization, which can cause delays.",
+          "passed": false,
+          "reason": "The answer mentions limiting exposed tables but does not state that SQLDatabase reflects all tables by default during initialization or that this can cause delays.",
+          "usage": {
+            "input_tokens": 311,
+            "output_tokens": 41
+          }
+        },
+        {
+          "nugget_id": "76525263_1",
+          "nugget": "Commenting out the metadata reflection lines in the SQLDatabase class can significantly improve performance.",
+          "passed": false,
+          "reason": "The answer does not mention that commenting out SQLDatabase\u2019s metadata reflection lines can significantly improve performance.",
+          "usage": {
+            "input_tokens": 307,
+            "output_tokens": 33
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 3,
+          "chunk_id": "langchain/cookbook/sql_db_qa.mdx_0_5328",
+          "claim": "They do say that SQLDatabaseSequentialChain first determines which tables to use based on the query, then calls the normal SQL database chain, and that this is useful when the number of tables is large [3]. The chain can be used with MS SQL through SQLAlchemy [3]. To limit which tables are exposed, you can pass include_tables when creating SQLDatabase.from_uri [3].",
+          "passed": false,
+          "reason": "The source confirms MS SQL support through SQLAlchemy for SQLDatabaseChain, but does not describe SQLDatabaseSequentialChain\u2019s table-selection workflow or the include_tables option.",
+          "usage": {
+            "input_tokens": 1526,
+            "output_tokens": 46
+          }
+        }
+      ],
+      "share_with_citation": 0.6,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "76546004",
+      "status": "insufficient_context",
+      "answer": "The sources do not cover the cost of LlamaIndex queries, whether fine-tuning can replace retrieval over your own data, or whether sending the whole document is what drives your costs. They only describe LlamaIndex's RAG approach at a high level, including that semantic search is typically executed with simple vector retrieval (top-k) [2]. Sources explaining how fine-tuning compares to retrieval, and how LlamaIndex limits the context sent per query, are needed to answer.",
+      "raw_citations": 1,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "2f433f4faa03",
+        "timestamp": "2026-12-10T15:42:52+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1142.8,
+          "retrieve": 6.9,
+          "generate": 4909.8,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 6059.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 865,
+            "output_tokens": 78
+          },
+          "generate": {
+            "input_tokens": 22479,
+            "output_tokens": 756
+          }
+        },
+        "cost_usd": 0.002751,
+        "retrieved_ids": [
+          "openai-cookbook/examples/data/oai_docs/text-generation.txt_20613_28488",
+          "llama_index/docs/docs/use_cases/q_and_a/index.md_0_4714",
+          "llama_index/docs/docs/examples/data_connectors/MilvusReaderDemo.ipynb_2281_10701",
+          "llama_index/docs/docs/examples/data_connectors/MyScaleReaderDemo.ipynb_36467_44889",
+          "llama_index/docs/docs/examples/data_connectors/MyScaleReaderDemo.ipynb_115796_124218",
+          "llama_index/docs/docs/examples/vector_stores/index_faiss.json_140413_148595",
+          "llama_index/docs/docs/examples/index_structs/knowledge_graph/index_kg.json_172803_181058",
+          "llama_index/docs/docs/examples/vector_stores/index_simple.json_65115_73516"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76554411",
+      "status": "answered",
+      "answer": "The error occurs because the stuff chain inserts retrieved documents into a variable named \"context\", but the custom prompt only declares \"question\". The prompt therefore needs a {context} placeholder alongside {question} [8][4]. In your code, change the template to include {context} and declare both input variables, for example PromptTemplate(template=template, input_variables=['context', 'question']) [4]. Source 3 also shows document_variable_name=\"context\" being set explicitly in a stuff chain.",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "c3b89712126a",
+        "timestamp": "2026-12-10T15:42:54+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 995.8,
+          "retrieve": 8.4,
+          "generate": 6511.1,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 7516.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1387,
+            "output_tokens": 57
+          },
+          "generate": {
+            "input_tokens": 20045,
+            "output_tokens": 1196
+          }
+        },
+        "cost_usd": 0.00277,
+        "retrieved_ids": [
+          "langchain/libs/community/tests/integration_tests/chains/test_retrieval_qa_with_sources.py_0_1711",
+          "langchain/libs/community/tests/integration_tests/chains/test_retrieval_qa.py_0_1204",
+          "langchain/cookbook/openai_functions_retrieval_qa.ipynb_0_7235",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_28993_36303",
+          "langchain/cookbook/agent_vectorstore.ipynb_0_6948",
+          "langchain/docs/docs/integrations/callbacks/confident.ipynb_7273_11459",
+          "langchain/docs/docs/integrations/vectorstores/scann.ipynb_0_5051",
+          "langchain-nextjs-template/data/DefaultRetrievalText.ts_15_7898"
+        ],
+        "cited_ids": [
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_28993_36303",
+          "langchain-nextjs-template/data/DefaultRetrievalText.ts_15_7898"
+        ],
+        "dropped_citations": 1,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76554411_0",
+          "nugget": "The error is due to a missing `{context}` variable in the custom prompt template.",
+          "passed": true,
+          "reason": "The answer explicitly identifies the missing `{context}` placeholder in the custom prompt as the cause of the error.",
+          "usage": {
+            "input_tokens": 282,
+            "output_tokens": 35
+          }
+        },
+        {
+          "nugget_id": "76554411_1",
+          "nugget": "To fix the error, the `{context}` variable should be added to the custom prompt template.",
+          "passed": true,
+          "reason": "The answer explicitly says to add the `{context}` placeholder to the custom prompt template.",
+          "usage": {
+            "input_tokens": 284,
+            "output_tokens": 31
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 4,
+          "chunk_id": "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_28993_36303",
+          "claim": "The prompt therefore needs a {context} placeholder alongside {question} [8][4]. In your code, change the template to include {context} and declare both input variables, for example PromptTemplate(template=template, input_variables=['context', 'question']) [4].",
+          "passed": true,
+          "reason": "The source shows both placeholders in the RAG template and prints the underlying PromptTemplate with both names in input_variables.",
+          "usage": {
+            "input_tokens": 2288,
+            "output_tokens": 37
+          }
+        },
+        {
+          "source": 8,
+          "chunk_id": "langchain-nextjs-template/data/DefaultRetrievalText.ts_15_7898",
+          "claim": "The prompt therefore needs a {context} placeholder alongside {question} [8][4].",
+          "passed": true,
+          "reason": "The source explains that the QA prompt includes both the retrieved text and the question, and its custom template uses `{context}` and `{question}` for those inputs.",
+          "usage": {
+            "input_tokens": 2185,
+            "output_tokens": 46
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 1
+    },
+    {
+      "query_id": "76633836",
+      "status": "error",
+      "answer": null,
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "8e2a537ec6dd",
+        "timestamp": "2026-12-10T15:43:02+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "error",
+        "error": "OutputParserException: Unparseable Answer reply: Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+        "node_latency_ms": {
+          "check_scope": 1027.9,
+          "retrieve": 7.6
+        },
+        "total_latency_ms": 10099.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 973,
+            "output_tokens": 66
+          }
+        },
+        "cost_usd": 0.00013,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/split_by_token.ipynb_0_7093",
+          "langchain/libs/text-splitters/tests/unit_tests/test_text_splitters.py_8015_15553",
+          "langchain/libs/text-splitters/tests/unit_tests/test_text_splitters.py_0_8012",
+          "llama_index/experimental/splitter_playground/app.py_0_4319",
+          "langchain/cookbook/deeplake_semantic_search_over_chat.ipynb_0_6954",
+          "llama_index/llama-index-core/llama_index/core/node_parser/text/token.py_0_8602",
+          "llama_index/llama-index-legacy/llama_index/legacy/node_parser/text/token.py_0_8623",
+          "langchain/cookbook/deeplake_semantic_search_over_chat.ipynb_6955_10028"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76779817",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain this AttributeError or cover WhisperProcessor or speech recognition. They do show that HuggingFacePipeline only supports text-generation, text2text-generation, summarization and translation tasks [2], and it rejects a pipeline whose task is not in that list [2].",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "f781d0a082ad",
+        "timestamp": "2026-12-10T15:43:02+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 960.4,
+          "retrieve": 4.4,
+          "generate": 5150.6,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 6115.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 854,
+            "output_tokens": 57
+          },
+          "generate": {
+            "input_tokens": 22819,
+            "output_tokens": 1093
+          }
+        },
+        "cost_usd": 0.002942,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/llms/huggingface_pipeline.py_0_9289",
+          "langchain/libs/partners/huggingface/langchain_huggingface/llms/huggingface_pipeline.py_0_9265",
+          "langchain/cookbook/sql_db_qa.mdx_27935_33044",
+          "langchain/libs/community/tests/integration_tests/llms/test_huggingface_pipeline.py_0_4362",
+          "transformers/tests/models/gemma2/test_modeling_gemma2.py_8415_13808",
+          "langchain/libs/community/langchain_community/llms/weight_only_quantization.py_0_8877",
+          "langchain/docs/docs/integrations/llms/huggingface_pipelines.ipynb_0_6651",
+          "langchain/libs/community/langchain_community/llms/self_hosted_hugging_face.py_0_7697"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76800148",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain why ChatOpenAI with gpt-4-0613 adds explanatory text to the SQLQuery field while text-davinci-003 does not, or how to prevent it. They only cover SQLDatabaseChain setup, the query checker option, and prompt customization, not model-specific output behavior.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "42462f4a9460",
+        "timestamp": "2026-12-10T15:43:03+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1502.9,
+          "retrieve": 15.2,
+          "generate": 3732.9,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 5251.3,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2995,
+            "output_tokens": 85
+          },
+          "generate": {
+            "input_tokens": 21293,
+            "output_tokens": 633
+          }
+        },
+        "cost_usd": 0.002788,
+        "retrieved_ids": [
+          "langchain/cookbook/sql_db_qa.mdx_27935_33044",
+          "langchain/cookbook/sql_db_qa.mdx_0_5328",
+          "langchain/docs/docs/integrations/tools/google_trends.ipynb_0_4092",
+          "langchain/docs/docs/integrations/tools/bearly.ipynb_0_6463",
+          "llama_index/docs/docs/examples/discover_llamaindex/document_management/Discord_Thread_Management.ipynb_20092_22320",
+          "langchain/cookbook/sql_db_qa.mdx_45012_51754",
+          "llama_index/docs/docs/examples/discover_llamaindex/document_management/Discord_Thread_Management.ipynb_14231_20091",
+          "llama_index/benchmarks/struct_indices/spider/generate_sql.py_0_4783"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76906469",
+      "status": "error",
+      "answer": null,
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "28f04e165571",
+        "timestamp": "2026-12-10T15:43:12+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "error",
+        "error": "OutputParserException: Unparseable Answer reply: Invalid json output: \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE \nFor troubleshooting, visit: https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE ",
+        "node_latency_ms": {
+          "check_scope": 1085.7,
+          "retrieve": 5.5
+        },
+        "total_latency_ms": 9766.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 976,
+            "output_tokens": 90
+          }
+        },
+        "cost_usd": 0.000143,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/retrievers/outline.ipynb_0_7083",
+          "langchain/libs/community/tests/integration_tests/callbacks/test_langchain_tracer.py_0_6761",
+          "langchain/docs/docs/integrations/tools/sceneXplain.ipynb_0_4976",
+          "langchain/docs/docs/versions/migrating_memory/conversation_buffer_memory.ipynb_7303_14758",
+          "langchain/cookbook/sharedmemory_for_tools.ipynb_0_6754",
+          "langchain/docs/docs/integrations/memory/xata_chat_message_history.ipynb_7513_9635",
+          "llama_index/docs/docs/examples/agent/memory/composable_memory.ipynb_20086_26503",
+          "langchain/libs/langchain/langchain/agents/openai_functions_agent/base.py_10200_13473"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "76941870",
+      "status": "answered",
+      "answer": "The sources show that conversation memory accepts only one non-memory input key. A test passes two inputs to memory.save_context and expects a ValueError [4]. ConversationChain lets you name that single input with input_key, which defaults to \"input\" [1]. The sources do not show the exact error text from your LLMChain setup or a way to make LLMChain accept several inputs alongside memory, so I can't confirm a fix for your case. Passing the llm to memory is not covered by these sources.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "84c0b1a4c497",
+        "timestamp": "2026-12-10T15:43:10+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1469.8,
+          "retrieve": 9.6,
+          "generate": 6432.1,
+          "verify_citations": 0.4
+        },
+        "total_latency_ms": 7912.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1314,
+            "output_tokens": 60
+          },
+          "generate": {
+            "input_tokens": 20615,
+            "output_tokens": 1150
+          }
+        },
+        "cost_usd": 0.002798,
+        "retrieved_ids": [
+          "langchain/libs/langchain/langchain/chains/conversation/base.py_0_5550",
+          "langchain/libs/langchain/tests/unit_tests/chains/test_constitutional_ai.py_0_652",
+          "langchain/libs/community/tests/unit_tests/chains/test_graph_qa.py_0_7686",
+          "langchain/libs/langchain/tests/unit_tests/chains/test_conversation.py_0_6085",
+          "langchain/cookbook/sharedmemory_for_tools.ipynb_0_6754",
+          "langchain/cookbook/meta_prompt.ipynb_0_7854",
+          "langchain/docs/docs/integrations/retrievers/outline.ipynb_0_7083",
+          "langchainjs/examples/src/memory/summary_buffer.ts_0_3832"
+        ],
+        "cited_ids": [
+          "langchain/libs/langchain/langchain/chains/conversation/base.py_0_5550",
+          "langchain/libs/langchain/tests/unit_tests/chains/test_conversation.py_0_6085"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "76941870_0",
+          "nugget": "Configure the ConversationBufferMemory with an 'input_key' set to \"human_input\".",
+          "passed": false,
+          "reason": "The answer mentions ConversationChain\u2019s input_key but does not say to set ConversationBufferMemory\u2019s input_key to \"human_input\".",
+          "usage": {
+            "input_tokens": 299,
+            "output_tokens": 40
+          }
+        },
+        {
+          "nugget_id": "76941870_1",
+          "nugget": "Include 'human_input' in the input variables of the PromptTemplate.",
+          "passed": false,
+          "reason": "The answer does not say to include `human_input` in the `PromptTemplate` input variables.",
+          "usage": {
+            "input_tokens": 296,
+            "output_tokens": 34
+          }
+        },
+        {
+          "nugget_id": "76941870_2",
+          "nugget": "Provide a value for 'human_input' when executing the chain.",
+          "passed": false,
+          "reason": "The answer does not tell the user to supply a value for `human_input` when running the chain.",
+          "usage": {
+            "input_tokens": 295,
+            "output_tokens": 35
+          }
+        },
+        {
+          "nugget_id": "76941870_3",
+          "nugget": "Ensure the chain can process multiple inputs ('text_one', 'text_two') without errors.",
+          "passed": false,
+          "reason": "The answer explains the single-input restriction but provides no way to process both inputs without errors.",
+          "usage": {
+            "input_tokens": 300,
+            "output_tokens": 32
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/libs/langchain/langchain/chains/conversation/base.py_0_5550",
+          "claim": "ConversationChain lets you name that single input with input_key, which defaults to \"input\" [1].",
+          "passed": true,
+          "reason": "ConversationChain defines input_key with the default \"input\" and returns it as the sole entry in input_keys.",
+          "usage": {
+            "input_tokens": 1369,
+            "output_tokens": 36
+          }
+        },
+        {
+          "source": 4,
+          "chunk_id": "langchain/libs/langchain/tests/unit_tests/chains/test_conversation.py_0_6085",
+          "claim": "A test passes two inputs to memory.save_context and expects a ValueError [4].",
+          "passed": true,
+          "reason": "The test calls `memory.save_context` with a two-key input dictionary inside `pytest.raises(ValueError)`.",
+          "usage": {
+            "input_tokens": 1640,
+            "output_tokens": 37
+          }
+        }
+      ],
+      "share_with_citation": 0.4,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "76990736",
+      "status": "insufficient_context",
+      "answer": "The sources do not compare LangChain and LlamaIndex, so they cannot explain their key differences or when to combine them. They do show that LlamaIndex is a framework for context-augmented generative AI applications [3] and offers RAG techniques, including prebuilt query engines and custom workflows [1]. For LangChain, they show a local RAG tutorial that builds chains from retrieved docs and a prompt [8]. Sources comparing the two frameworks' RAG components, supported use cases, or integration patterns are needed.",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "f17a76b11e02",
+        "timestamp": "2026-12-10T15:43:10+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1382.6,
+          "retrieve": 5.7,
+          "generate": 5188.2,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 6576.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 826,
+            "output_tokens": 69
+          },
+          "generate": {
+            "input_tokens": 22942,
+            "output_tokens": 1022
+          }
+        },
+        "cost_usd": 0.002922,
+        "retrieved_ids": [
+          "llama_index/docs/docs/use_cases/q_and_a/index.md_0_4714",
+          "llama_index/llama-index-packs/llama-index-packs-longrag/examples/data/haters.txt_0_7476",
+          "llama_index/docs/docs/index.md_0_7626",
+          "openai-cookbook/examples/evaluation/Evaluate_RAG_with_LlamaIndex.ipynb_7840_16136",
+          "chroma/examples/xai/docs/state_of_the_union_2024.pdf_33365_41912",
+          "llama_index/llama-index-legacy/tests/node_parser/test_markdown_element.py_225690_234835",
+          "llama_index/llama-index-core/tests/node_parser/test_markdown_element.py_225690_234835",
+          "langchain/docs/docs/tutorials/local_rag.ipynb_7210_14638"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77011579",
+      "status": "insufficient_context",
+      "answer": "The sources don't show the cause of the 'tuple' error or a Weaviate.add_documents method that takes (docs, embeddings, client=...). The Weaviate vector store shown here exposes add_texts(texts, metadatas), and the only add_documents shown is an instance method on WeaviateHybridSearchRetriever that reads doc.page_content. Source code for the base VectorStore.add_documents and the text splitter's split_documents return values is also missing, so I can't confirm where the tuple comes from.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "6019d588a372",
+        "timestamp": "2026-12-10T15:43:11+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1615.8,
+          "retrieve": 5.0,
+          "generate": 5262.8,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 6883.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1030,
+            "output_tokens": 59
+          },
+          "generate": {
+            "input_tokens": 23867,
+            "output_tokens": 981
+          }
+        },
+        "cost_usd": 0.00301,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/vectorstores/weaviate.py_9711_19250",
+          "langchain/docs/docs/integrations/vectorstores/dingo.ipynb_0_6691",
+          "langchain/libs/community/langchain_community/retrievers/weaviate_hybrid_search.py_0_6172",
+          "langchain/libs/community/tests/integration_tests/retrievers/test_weaviate_hybrid_search.py_0_4737",
+          "langchain/libs/community/langchain_community/vectorstores/weaviate.py_1583_9705",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_0_7113",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_7114_14434",
+          "langchain/docs/docs/integrations/vectorstores/sqlitevss.ipynb_0_7123"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77018045",
+      "status": "insufficient_context",
+      "answer": "The sources do not show a way to pass an Azure ML file object to PyPDFLoader. PyPDFLoader takes a path or URL and converts its input with str() [1]. The sources only name AzureBlobStorageFileLoader without usage details [6], and show an Azure ML fsspec example that uses UnstructuredFileIOLoader with an opened file [4]. The sources lack a documented way to load a blob into PyPDFLoader.",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "8a4e3a33152f",
+        "timestamp": "2026-12-10T15:43:19+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1451.9,
+          "retrieve": 5.9,
+          "generate": 7377.4,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 8835.3,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1023,
+            "output_tokens": 66
+          },
+          "generate": {
+            "input_tokens": 16037,
+            "output_tokens": 1527
+          }
+        },
+        "cost_usd": 0.002502,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/document_loaders/pdf.py_0_8991",
+          "langchain/libs/community/langchain_community/document_loaders/gcs_file.py_0_3314",
+          "langchainjs/docs/core_docs/docs/how_to/document_loader_pdf.mdx_0_2919",
+          "langchain/libs/community/langchain_community/document_loaders/azure_ai_data.py_0_1432",
+          "langchain/libs/community/langchain_community/document_loaders/pdf.py_8994_15029",
+          "langchain/docs/docs/integrations/providers/microsoft.mdx_0_8297",
+          "llama_index/llama-index-integrations/readers/llama-index-readers-azstorage-blob/README.md_0_3378",
+          "langchainjs/libs/langchain-community/src/document_loaders/fs/pdf.ts_0_4412"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77089465",
+      "status": "answered",
+      "answer": "The error means the request body has no `inputs` field. Your `transform_input` builds the body with a key literally named `prompt` (`json.dumps({prompt: prompt, **model_kwargs})`) [2], and that pattern is what the docstring example shows. To fix it, use an `inputs` key and pass the parameters separately, e.g. `input_str = json.dumps({'inputs': prompt, 'parameters': model_kwargs})`. The embeddings example likewise notes that the endpoint's inference script expects a JSON string with an inputs key [5]. Make sure your deployed inference script expects the same format, since the request body must match what it parses.",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "08d937a7869f",
+        "timestamp": "2026-12-10T15:43:21+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 760.7,
+          "retrieve": 7.7,
+          "generate": 9120.7,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 9889.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1593,
+            "output_tokens": 65
+          },
+          "generate": {
+            "input_tokens": 23345,
+            "output_tokens": 1900
+          }
+        },
+        "cost_usd": 0.003476,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/llms/sagemaker.ipynb_0_7327",
+          "langchain/libs/community/langchain_community/llms/sagemaker_endpoint.py_4348_13129",
+          "langchain/libs/community/langchain_community/embeddings/sagemaker_endpoint.py_0_7575",
+          "langchain/libs/community/langchain_community/cross_encoders/sagemaker_endpoint.py_0_5326",
+          "langchain/docs/docs/integrations/text_embedding/sagemaker-endpoint.ipynb_0_5091",
+          "langchain/libs/community/langchain_community/llms/sagemaker_endpoint.py_0_4345",
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661",
+          "langchainjs/libs/langchain-community/src/llms/sagemaker_endpoint.ts_0_8769"
+        ],
+        "cited_ids": [
+          "langchain/libs/community/langchain_community/llms/sagemaker_endpoint.py_4348_13129",
+          "langchain/docs/docs/integrations/text_embedding/sagemaker-endpoint.ipynb_0_5091"
+        ],
+        "dropped_citations": 1,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77089465_0",
+          "nugget": "The error is due to a missing 'inputs' field in the JSON body sent to the SageMaker endpoint.",
+          "passed": true,
+          "reason": "The answer explicitly attributes the error to the missing `inputs` field in the JSON request body sent to the endpoint.",
+          "usage": {
+            "input_tokens": 332,
+            "output_tokens": 37
+          }
+        },
+        {
+          "nugget_id": "77089465_1",
+          "nugget": "Update the ContentHandler class to include an 'inputs' field in the transform_input method.",
+          "passed": true,
+          "reason": "The answer explicitly shows how to add an `inputs` field to the JSON body built by `transform_input`.",
+          "usage": {
+            "input_tokens": 328,
+            "output_tokens": 37
+          }
+        },
+        {
+          "nugget_id": "77089465_2",
+          "nugget": "Modify the transform_input method to serialize the input with a \"text_inputs\" key.",
+          "passed": false,
+          "reason": "The answer recommends an `inputs` key rather than the required `text_inputs` key.",
+          "usage": {
+            "input_tokens": 327,
+            "output_tokens": 32
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchain/libs/community/langchain_community/llms/sagemaker_endpoint.py_4348_13129",
+          "claim": "Your `transform_input` builds the body with a key literally named `prompt` (`json.dumps({prompt: prompt, **model_kwargs})`) [2], and that pattern is what the docstring example shows.",
+          "passed": false,
+          "reason": "The example uses the value of the `prompt` variable as the key, not the literal string `\"prompt\"`.",
+          "usage": {
+            "input_tokens": 1972,
+            "output_tokens": 39
+          }
+        },
+        {
+          "source": 5,
+          "chunk_id": "langchain/docs/docs/integrations/text_embedding/sagemaker-endpoint.ipynb_0_5091",
+          "claim": "The embeddings example likewise notes that the endpoint's inference script expects a JSON string with an inputs key [5].",
+          "passed": true,
+          "reason": "The embeddings example explicitly states that `inference.py` expects a JSON string with an `inputs` key.",
+          "usage": {
+            "input_tokens": 1721,
+            "output_tokens": 36
+          }
+        }
+      ],
+      "share_with_citation": 0.3333333333333333,
+      "nugget_recall": 0.6666666666666666
+    },
+    {
+      "query_id": "77124499",
+      "status": "insufficient_context",
+      "answer": "The sources cover retriever types (Multi Vector, ParentDocument, vector store retrieval), metadata filtering on vector stores, and document loaders, but they do not show how to route a query to a specific PDF or set up per-document indexes or collections in Pinecone. The sources also do not include Pinecone-specific or PDF-loading examples, so they are insufficient to give a concrete implementation for this question.",
+      "raw_citations": 1,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "3a19bba9767e",
+        "timestamp": "2026-12-10T15:43:16+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 999.7,
+          "retrieve": 8.3,
+          "generate": 2559.8,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 3568.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 880,
+            "output_tokens": 66
+          },
+          "generate": {
+            "input_tokens": 24447,
+            "output_tokens": 199
+          }
+        },
+        "cost_usd": 0.002665,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/concepts.mdx_78125_90176",
+          "llama_index/llama-index-packs/llama-index-packs-cohere-citation-chat/examples/cohere_citation_chat_example.ipynb_16988_25228",
+          "llama_index/llama-index-packs/llama-index-packs-cohere-citation-chat/examples/cohere_citation_chat_example.ipynb_4772_13012",
+          "llama_index/docs/docs/examples/managed/manage_retrieval_benchmark.ipynb_106556_115364",
+          "langchainjs/docs/core_docs/docs/concepts.mdx_19292_29815",
+          "llama_index/llama-index-packs/llama-index-packs-cohere-citation-chat/examples/cohere_citation_chat_example.ipynb_40258_48486",
+          "llama_index/llama-index-packs/llama-index-packs-cohere-citation-chat/examples/cohere_citation_chat_example.ipynb_29130_37358",
+          "llama_index/llama-index-packs/llama-index-packs-cohere-citation-chat/examples/cohere_citation_chat_example.ipynb_71348_77209"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77178370",
+      "status": "insufficient_context",
+      "answer": "The sources do not show how to return an empty document list when the answer is not from the knowledge base. They only show a JavaScript ScoreThresholdRetriever that takes a minSimilarityScore [1], and a ConversationalRetrievalQAChain option, returnSourceDocuments, that returns the source documents used for an answer [4]. Nothing covers the Python FAISS score-threshold setup from the question or a way to gate retrieval on whether the answer came from the knowledge base.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "acf2842e3d32",
+        "timestamp": "2026-12-10T15:43:25+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 2011.4,
+          "retrieve": 11.2,
+          "generate": 7343.3,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 9366.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1468,
+            "output_tokens": 61
+          },
+          "generate": {
+            "input_tokens": 16902,
+            "output_tokens": 1335
+          }
+        },
+        "cost_usd": 0.002535,
+        "retrieved_ids": [
+          "langchainjs/examples/src/retrievers/similarity_score_threshold.ts_0_1669",
+          "langchainjs/examples/src/chains/conversation_qa_custom_prompt_legacy.ts_0_2036",
+          "langchainjs/docs/core_docs/docs/how_to/multiple_queries.ipynb_0_6981",
+          "langchainjs/langchain/src/retrievers/tests/score_threshold.int.test.ts_0_3223",
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661",
+          "langchainjs/langchain/src/retrievers/tests/multi_query.int.test.ts_0_2026",
+          "langchainjs/langchain/src/retrievers/tests/ensemble_retriever.int.test.ts_0_3706",
+          "langchainjs/langchain/src/chains/tests/conversational_retrieval_chain.int.test.ts_0_7123"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77352103",
+      "status": "answered",
+      "answer": "RetrievalQA is deprecated in favor of `create_retrieval_chain` [1], and the LCEL version supports async operations [2]. The legacy chain does have an async code path: `_acall` awaits `_aget_docs` and `combine_documents_chain.arun` [6], and `_aget_docs` calls `retriever.ainvoke` [1]. The sources don't show the public async method to call on the chain, so check the API docs for it. For new code, build the LCEL or `create_retrieval_chain` version and run the queries with `asyncio.gather`, as in your second snippet. Your `gather` pattern is sound; the chain itself has to expose an async call path.",
+      "raw_citations": 5,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "02d77811b5e7",
+        "timestamp": "2026-12-10T15:43:28+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1462.7,
+          "retrieve": 7.7,
+          "generate": 7757.2,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 9228.3,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1493,
+            "output_tokens": 56
+          },
+          "generate": {
+            "input_tokens": 21202,
+            "output_tokens": 1516
+          }
+        },
+        "cost_usd": 0.003056,
+        "retrieved_ids": [
+          "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_6843_12012",
+          "langchain/docs/docs/versions/migrating_chains/retrieval_qa.ipynb_0_6892",
+          "langchain/docs/docs/integrations/retrievers/activeloop.ipynb_14515_21606",
+          "langchain/libs/langchain/langchain/chains/router/multi_retrieval_qa.py_0_4228",
+          "langchain-nextjs-template/data/DefaultRetrievalText.ts_15_7898",
+          "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_0_6840",
+          "langchain/docs/docs/integrations/vectorstores/documentdb.ipynb_14231_15471",
+          "langchain/libs/community/langchain_community/chains/pebblo_retrieval/base.py_1181_10136"
+        ],
+        "cited_ids": [
+          "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_6843_12012",
+          "langchain/docs/docs/versions/migrating_chains/retrieval_qa.ipynb_0_6892",
+          "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_0_6840"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77352103_0",
+          "nugget": "Use the `_acall` method of the RetrievalQA object for asynchronous operation.",
+          "passed": true,
+          "reason": "The answer identifies `_acall` as RetrievalQA\u2019s asynchronous execution method.",
+          "usage": {
+            "input_tokens": 330,
+            "output_tokens": 29
+          }
+        },
+        {
+          "nugget_id": "77352103_1",
+          "nugget": "Modify the `process_query` function to await `qa_chain._acall` instead of `qa_chain`.",
+          "passed": false,
+          "reason": "The answer mentions `_acall` but does not say to await `qa_chain._acall` in `process_query` instead of calling `qa_chain`.",
+          "usage": {
+            "input_tokens": 336,
+            "output_tokens": 47
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_6843_12012",
+          "claim": "RetrievalQA is deprecated in favor of `create_retrieval_chain` [1], and the LCEL version supports async operations [2]. The legacy chain does have an async code path: `_acall` awaits `_aget_docs` and `combine_documents_chain.arun` [6], and `_aget_docs` calls `retriever.ainvoke` [1].",
+          "passed": true,
+          "reason": "The source explicitly recommends replacing deprecated `RetrievalQA` with `create_retrieval_chain` and shows `_aget_docs` awaiting `self.retriever.ainvoke`.",
+          "usage": {
+            "input_tokens": 1424,
+            "output_tokens": 50
+          }
+        },
+        {
+          "source": 2,
+          "chunk_id": "langchain/docs/docs/versions/migrating_chains/retrieval_qa.ipynb_0_6892",
+          "claim": "RetrievalQA is deprecated in favor of `create_retrieval_chain` [1], and the LCEL version supports async operations [2].",
+          "passed": true,
+          "reason": "The source explicitly lists support for async operations as an advantage of the LCEL implementation.",
+          "usage": {
+            "input_tokens": 2157,
+            "output_tokens": 31
+          }
+        },
+        {
+          "source": 6,
+          "chunk_id": "langchain/libs/langchain/langchain/chains/retrieval_qa/base.py_0_6840",
+          "claim": "The legacy chain does have an async code path: `_acall` awaits `_aget_docs` and `combine_documents_chain.arun` [6], and `_aget_docs` calls `retriever.ainvoke` [1].",
+          "passed": true,
+          "reason": "The source defines `_acall` as async and shows it awaiting both `_aget_docs` and `combine_documents_chain.arun`.",
+          "usage": {
+            "input_tokens": 1752,
+            "output_tokens": 41
+          }
+        }
+      ],
+      "share_with_citation": 0.4,
+      "nugget_recall": 0.5
+    },
+    {
+      "query_id": "77465301",
+      "status": "insufficient_context",
+      "answer": "The sources note that the AzureSearch vector store creates an index with a default schema [3], but they do not list that schema's fields, say whether a 'content' field exists, or explain how to add a filename metadata field. The sources therefore cannot confirm the cause of the error or how to fix it.",
+      "raw_citations": 1,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "09fe6869e01b",
+        "timestamp": "2026-12-10T15:43:28+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1100.1,
+          "retrieve": 16.5,
+          "generate": 4233.8,
+          "verify_citations": 0.1
+        },
+        "total_latency_ms": 5350.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2772,
+            "output_tokens": 78
+          },
+          "generate": {
+            "input_tokens": 28413,
+            "output_tokens": 702
+          }
+        },
+        "cost_usd": 0.003509,
+        "retrieved_ids": [
+          "langchain/cookbook/rag_semantic_chunking_azureaidocintelligence.ipynb_0_7455",
+          "azure-openai/End_to_end_Solutions/AOAISearchDemo/scripts/indexing/prepdocs.py_0_8673",
+          "langchain/docs/docs/integrations/vectorstores/azuresearch.ipynb_0_6995",
+          "langchain/libs/partners/openai/langchain_openai/embeddings/azure.py_0_8542",
+          "langchain/libs/community/langchain_community/retrievers/azure_ai_search.py_0_7316",
+          "langchain/docs/docs/integrations/vectorstores/azure_cosmos_db_no_sql.ipynb_0_6908",
+          "langchain/docs/docs/integrations/retrievers/azure_ai_search.ipynb_0_7249",
+          "langchain/libs/community/langchain_community/chat_models/azure_openai.py_641_9733"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77507520",
+      "status": "answered",
+      "answer": "The import fails because LlamaIndex v0.10.0 split integrations into separate packages and changed many imports, so LangchainEmbedding is no longer available from the top-level llama_index package [7]. Install the integration with `pip install llama-index-embeddings-langchain` and import it with `from llama_index.embeddings.langchain import LangchainEmbedding` [2]. ServiceContext is deprecated in favor of the global Settings object, for example `Settings.embed_model = ...` [7][3]. The sources do not indicate that Colab causes this; it appears to be an import-path and version issue.",
+      "raw_citations": 5,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "ee0ec2d647a7",
+        "timestamp": "2026-12-10T15:43:33+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 947.3,
+          "retrieve": 5.1,
+          "generate": 7241.8,
+          "verify_citations": 0.5
+        },
+        "total_latency_ms": 8194.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 817,
+            "output_tokens": 65
+          },
+          "generate": {
+            "input_tokens": 17691,
+            "output_tokens": 1515
+          }
+        },
+        "cost_usd": 0.002641,
+        "retrieved_ids": [
+          "llama_index/docs/docs/examples/vector_stores/FirestoreVectorStore.ipynb_0_7448",
+          "llama_index/docs/docs/examples/embeddings/Langchain.ipynb_0_2555",
+          "llama_index/docs/docs/module_guides/supporting_modules/service_context_migration.md_0_3181",
+          "llama_index/llama-index-legacy/llama_index/legacy/service_context.py_8930_15528",
+          "llama_index/llama-index-legacy/README.md_0_5643",
+          "azure-openai/Basic_Samples/Embeddings/dotnet/polyglot/Question_answering_using_llamaindex.ipynb_6954_14400",
+          "llama_index/docs/docs/getting_started/v0_10_0_migration.md_0_2359",
+          "llama_index/llama-index-legacy/tests/playground/test_base.py_0_5164"
+        ],
+        "cited_ids": [
+          "llama_index/docs/docs/examples/embeddings/Langchain.ipynb_0_2555",
+          "llama_index/docs/docs/module_guides/supporting_modules/service_context_migration.md_0_3181",
+          "llama_index/docs/docs/getting_started/v0_10_0_migration.md_0_2359"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77507520_0",
+          "nugget": "The ImportError is due to an incorrect import path for 'LangchainEmbedding'.",
+          "passed": true,
+          "reason": "The answer explicitly identifies the top-level import path as incorrect and provides the correct path.",
+          "usage": {
+            "input_tokens": 307,
+            "output_tokens": 31
+          }
+        },
+        {
+          "nugget_id": "77507520_1",
+          "nugget": "'LangchainEmbedding' should be imported from 'llama_index.embeddings' instead of 'llama_index'.",
+          "passed": false,
+          "reason": "The answer recommends importing from `llama_index.embeddings.langchain`, not directly from `llama_index.embeddings`.",
+          "usage": {
+            "input_tokens": 314,
+            "output_tokens": 65
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "llama_index/docs/docs/examples/embeddings/Langchain.ipynb_0_2555",
+          "claim": "Install the integration with `pip install llama-index-embeddings-langchain` and import it with `from llama_index.embeddings.langchain import LangchainEmbedding` [2].",
+          "passed": true,
+          "reason": "The notebook installs the same package with `%pip` and shows the exact import statement.",
+          "usage": {
+            "input_tokens": 1031,
+            "output_tokens": 31
+          }
+        },
+        {
+          "source": 3,
+          "chunk_id": "llama_index/docs/docs/module_guides/supporting_modules/service_context_migration.md_0_3181",
+          "claim": "ServiceContext is deprecated in favor of the global Settings object, for example `Settings.embed_model = ...` [7][3].",
+          "passed": true,
+          "reason": "The migration guide identifies global `Settings` as the replacement for `ServiceContext` and shows an assignment to `Settings.embed_model`.",
+          "usage": {
+            "input_tokens": 960,
+            "output_tokens": 41
+          }
+        },
+        {
+          "source": 7,
+          "chunk_id": "llama_index/docs/docs/getting_started/v0_10_0_migration.md_0_2359",
+          "claim": "The import fails because LlamaIndex v0.10.0 split integrations into separate packages and changed many imports, so LangchainEmbedding is no longer available from the top-level llama_index package [7]. ServiceContext is deprecated in favor of the global Settings object, for example `Settings.embed_model = ...` [7][3].",
+          "passed": false,
+          "reason": "The source confirms the package split, import changes, and Settings migration, but does not establish that LangchainEmbedding was removed from the top-level package.",
+          "usage": {
+            "input_tokens": 820,
+            "output_tokens": 44
+          }
+        }
+      ],
+      "share_with_citation": 0.75,
+      "nugget_recall": 0.5
+    },
+    {
+      "query_id": "77544292",
+      "status": "answered",
+      "answer": "To store texts with embeddings in Redis, use Redis.from_texts with an embeddings instance and a redis_url; it embeds the texts and adds them to a new index [3][1]. Pass an instance such as OpenAIEmbeddings() as the embedding argument [1]. To reload later, call Redis.from_existing_index with the same embedding, index_name, schema, and key_prefix used to create the index, then search it with similarity_search [3][1]. The sources do not show how to pass your own precomputed vectors (from your get_embedding function) into from_texts, so that part is unconfirmed. For TTL, the sources only show a TODO noting that a TTL policy is not implemented for the Redis semantic cache [4]. They do not document TTL for vector store entries.",
+      "raw_citations": 6,
+      "top8_has_relevant": true,
+      "cited_relevant": 2,
+      "record": {
+        "request_id": "40e1fafe9118",
+        "timestamp": "2026-12-10T15:43:39+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1298.7,
+          "retrieve": 5.1,
+          "generate": 9646.0,
+          "verify_citations": 0.7
+        },
+        "total_latency_ms": 10950.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 967,
+            "output_tokens": 72
+          },
+          "generate": {
+            "input_tokens": 22120,
+            "output_tokens": 1903
+          }
+        },
+        "cost_usd": 0.003296,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/vectorstores/redis/base.py_1799_9407",
+          "langchain/docs/docs/integrations/vectorstores/memorydb.ipynb_0_7442",
+          "langchain/libs/community/langchain_community/vectorstores/redis/base.py_16814_25470",
+          "langchain/libs/community/langchain_community/cache.py_22188_27104",
+          "openai-cookbook/examples/vector_databases/redis/getting-started-with-redis-and-openai.ipynb_13822_21049",
+          "langchain/libs/community/langchain_community/vectorstores/redis/base.py_9413_16808",
+          "openai-cookbook/examples/vector_databases/redis/redisqna/redisqna.ipynb_0_7252",
+          "langchain/docs/docs/integrations/vectorstores/memorydb.ipynb_13800_16498"
+        ],
+        "cited_ids": [
+          "langchain/libs/community/langchain_community/vectorstores/redis/base.py_1799_9407",
+          "langchain/libs/community/langchain_community/vectorstores/redis/base.py_16814_25470",
+          "langchain/libs/community/langchain_community/cache.py_22188_27104"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77544292_0",
+          "nugget": "Use a TextLoader to load text from a file and split it into documents.",
+          "passed": false,
+          "reason": "The answer does not mention using TextLoader to load a file and split its text into documents.",
+          "usage": {
+            "input_tokens": 342,
+            "output_tokens": 33
+          }
+        },
+        {
+          "nugget_id": "77544292_1",
+          "nugget": "Create embeddings for the documents using OpenAIEmbeddings.",
+          "passed": true,
+          "reason": "The answer explains that passing OpenAIEmbeddings() to Redis.from_texts creates embeddings for the supplied texts.",
+          "usage": {
+            "input_tokens": 337,
+            "output_tokens": 36
+          }
+        },
+        {
+          "nugget_id": "77544292_2",
+          "nugget": "Split the documents into chunks using a CharacterTextSplitter.",
+          "passed": false,
+          "reason": "The answer does not mention splitting documents into chunks with CharacterTextSplitter.",
+          "usage": {
+            "input_tokens": 337,
+            "output_tokens": 28
+          }
+        },
+        {
+          "nugget_id": "77544292_3",
+          "nugget": "Store the document chunks in a Redis vector database using Redis.from_documents.",
+          "passed": false,
+          "reason": "The answer recommends Redis.from_texts and does not mention storing document chunks with Redis.from_documents.",
+          "usage": {
+            "input_tokens": 340,
+            "output_tokens": 33
+          }
+        },
+        {
+          "nugget_id": "77544292_4",
+          "nugget": "Perform similarity searches using the stored embeddings in Redis.",
+          "passed": true,
+          "reason": "The answer explicitly recommends calling similarity_search on the reloaded Redis index.",
+          "usage": {
+            "input_tokens": 336,
+            "output_tokens": 28
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/libs/community/langchain_community/vectorstores/redis/base.py_1799_9407",
+          "claim": "To store texts with embeddings in Redis, use Redis.from_texts with an embeddings instance and a redis_url; it embeds the texts and adds them to a new index [3][1]. Pass an instance such as OpenAIEmbeddings() as the embedding argument [1]. To reload later, call Redis.from_existing_index with the same embedding, index_name, schema, and key_prefix used to create the index, then search it with similarity_search [3][1].",
+          "passed": false,
+          "reason": "The source says to reuse the custom schema when reopening an index, but it does not establish that the same key_prefix must be supplied.",
+          "usage": {
+            "input_tokens": 2028,
+            "output_tokens": 41
+          }
+        },
+        {
+          "source": 3,
+          "chunk_id": "langchain/libs/community/langchain_community/vectorstores/redis/base.py_16814_25470",
+          "claim": "To store texts with embeddings in Redis, use Redis.from_texts with an embeddings instance and a redis_url; it embeds the texts and adds them to a new index [3][1]. To reload later, call Redis.from_existing_index with the same embedding, index_name, schema, and key_prefix used to create the index, then search it with similarity_search [3][1].",
+          "passed": false,
+          "reason": "The source documents text ingestion and reconnection, but does not show or describe searching with `similarity_search`.",
+          "usage": {
+            "input_tokens": 2058,
+            "output_tokens": 37
+          }
+        },
+        {
+          "source": 4,
+          "chunk_id": "langchain/libs/community/langchain_community/cache.py_22188_27104",
+          "claim": "For TTL, the sources only show a TODO noting that a TTL policy is not implemented for the Redis semantic cache [4].",
+          "passed": true,
+          "reason": "The RedisSemanticCache class contains a TODO to implement a TTL policy and shows no TTL implementation.",
+          "usage": {
+            "input_tokens": 1244,
+            "output_tokens": 33
+          }
+        }
+      ],
+      "share_with_citation": 0.6666666666666666,
+      "nugget_recall": 0.4
+    },
+    {
+      "query_id": "77570745",
+      "status": "answered",
+      "answer": "The sources show deserialization with `load` rather than from the raw toJSON() object. Serialize each message with JSON.stringify, then pass the string to `load` along with a config whose importMap maps the message class names to their classes [2]. The test uses `importMap: { messages: { AIMessage } }` for AIMessage [2]. Sources do not show a HumanMessage example or whether load accepts a plain object, so this example is an extrapolation: `const config = { importMap: { messages: { AIMessage, HumanMessage } }, optionalImportEntrypoints: [], optionalImportsMap: {}, secretsMap: {} }; const deserialized = await Promise.all(serialized.map((s) => load(JSON.stringify(s), config)));` [2]",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "50693e6d0b92",
+        "timestamp": "2026-12-10T15:43:39+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1351.3,
+          "retrieve": 3.5,
+          "generate": 6188.2,
+          "verify_citations": 0.4
+        },
+        "total_latency_ms": 7543.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 699,
+            "output_tokens": 58
+          },
+          "generate": {
+            "input_tokens": 22798,
+            "output_tokens": 1151
+          }
+        },
+        "cost_usd": 0.002954,
+        "retrieved_ids": [
+          "langchainjs/langchain-core/src/messages/transformers.ts_6740_13838",
+          "langchainjs/langchain-core/src/messages/tests/base_message.test.ts_0_5132",
+          "langchainjs/langchain-core/src/prompts/tests/chat.test.ts_7461_15028",
+          "langchainjs/langchain-core/src/prompts/tests/chat.test.ts_0_7459",
+          "langchainjs/langchain-core/src/messages/transformers.ts_0_6738",
+          "langchainjs/examples/src/agents/custom_agent.ts_0_4225",
+          "langchain-nextjs-template/app/api/chat/agents/route.ts_0_4700",
+          "langchainjs/langchain-core/src/language_models/chat_models.ts_10156_19263"
+        ],
+        "cited_ids": [
+          "langchainjs/langchain-core/src/messages/tests/base_message.test.ts_0_5132"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77570745_0",
+          "nugget": "Use `mapChatMessagesToStoredMessages` to serialize LangChain messages.",
+          "passed": false,
+          "reason": "The answer recommends JSON.stringify instead of mapChatMessagesToStoredMessages for serialization.",
+          "usage": {
+            "input_tokens": 334,
+            "output_tokens": 30
+          }
+        },
+        {
+          "nugget_id": "77570745_1",
+          "nugget": "Use `mapStoredMessagesToChatMessages` to deserialize serialized LangChain messages.",
+          "passed": false,
+          "reason": "The answer recommends `load` and does not mention `mapStoredMessagesToChatMessages`.",
+          "usage": {
+            "input_tokens": 335,
+            "output_tokens": 33
+          }
+        },
+        {
+          "nugget_id": "77570745_2",
+          "nugget": "Import `mapChatMessagesToStoredMessages` and `mapStoredMessagesToChatMessages` from `@langchain/core/messages`.",
+          "passed": false,
+          "reason": "The answer discusses `load` but does not mention importing either mapping function from `@langchain/core/messages`.",
+          "usage": {
+            "input_tokens": 345,
+            "output_tokens": 37
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchainjs/langchain-core/src/messages/tests/base_message.test.ts_0_5132",
+          "claim": "Serialize each message with JSON.stringify, then pass the string to `load` along with a config whose importMap maps the message class names to their classes [2]. The test uses `importMap: { messages: { AIMessage } }` for AIMessage [2]. Sources do not show a HumanMessage example or whether load accepts a plain object, so this example is an extrapolation: `const config = { importMap: { messages: { AIMessage, HumanMessage } }, optionalImportEntrypoints: [], optionalImportsMap: {}, secretsMap: {} }; const deserialized = await Promise.all(serialized.map((s) => load(JSON.stringify(s), config)));` [2]",
+          "passed": false,
+          "reason": "The tests support the `JSON.stringify` and `importMap` pattern for `AIMessage` and `ToolMessage`, but do not establish that the extrapolated `HumanMessage` example works.",
+          "usage": {
+            "input_tokens": 1678,
+            "output_tokens": 175
+          }
+        }
+      ],
+      "share_with_citation": 0.75,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "77683730",
+      "status": "answered",
+      "answer": "The error comes from warn_deprecated. When a deprecation is not pending and no removal version is given, it builds a 'within ?? minor releases' placeholder and raises NotImplementedError [1]. The repository's own test expects this failure until a deprecation schedule is defined [3]. The sources do not cover GooglePalm or its deprecation, so they don't show how to fix your code. The sources only explain the cause, which points to a deprecation warning in the installed library version rather than a mistake in your API key or arguments.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "065cfa1beffc",
+        "timestamp": "2026-12-10T15:43:48+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1473.4,
+          "retrieve": 5.6,
+          "generate": 7188.0,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 8667.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 986,
+            "output_tokens": 61
+          },
+          "generate": {
+            "input_tokens": 22866,
+            "output_tokens": 1344
+          }
+        },
+        "cost_usd": 0.003088,
+        "retrieved_ids": [
+          "langchain/libs/core/langchain_core/_api/deprecation.py_14045_19412",
+          "langchain/libs/core/langchain_core/_api/deprecation.py_0_4549",
+          "langchain/libs/core/tests/unit_tests/_api/test_deprecation.py_0_8657",
+          "langchain/libs/langchain/langchain/_api/module_import.py_0_6347",
+          "langchain/libs/community/langchain_community/llms/cohere.py_0_8645",
+          "langchain/docs/docs/versions/v0_2/deprecations.mdx_0_7332",
+          "langchain/libs/community/langchain_community/embeddings/huggingface.py_0_9358",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_21914_28992"
+        ],
+        "cited_ids": [
+          "langchain/libs/core/langchain_core/_api/deprecation.py_14045_19412",
+          "langchain/libs/core/tests/unit_tests/_api/test_deprecation.py_0_8657"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77683730_0",
+          "nugget": "The error is due to the deprecation of the GooglePalm class in the langchain library.",
+          "passed": false,
+          "reason": "The answer identifies a generic deprecation warning but does not attribute the error to the deprecation of LangChain\u2019s GooglePalm class.",
+          "usage": {
+            "input_tokens": 306,
+            "output_tokens": 40
+          }
+        },
+        {
+          "nugget_id": "77683730_1",
+          "nugget": "Replace GooglePalm with GoogleGenerativeAI from the langchain_google_genai package.",
+          "passed": false,
+          "reason": "The answer does not recommend replacing GooglePalm with GoogleGenerativeAI from langchain_google_genai.",
+          "usage": {
+            "input_tokens": 304,
+            "output_tokens": 34
+          }
+        },
+        {
+          "nugget_id": "77683730_2",
+          "nugget": "Install the langchain-google-genai and google-generativeai packages using pip.",
+          "passed": false,
+          "reason": "The answer does not recommend installing langchain-google-genai and google-generativeai with pip.",
+          "usage": {
+            "input_tokens": 303,
+            "output_tokens": 33
+          }
+        },
+        {
+          "nugget_id": "77683730_3",
+          "nugget": "Use the GoogleGenerativeAI class to create the LLM variable, providing the Google Palm API key.\n\n```",
+          "passed": false,
+          "reason": "The answer does not recommend creating the LLM with GoogleGenerativeAI and passing the Google Palm API key.",
+          "usage": {
+            "input_tokens": 310,
+            "output_tokens": 36
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/libs/core/langchain_core/_api/deprecation.py_14045_19412",
+          "claim": "minor releases' placeholder and raises NotImplementedError [1].",
+          "passed": true,
+          "reason": "When `pending` is false and `removal` is falsy, the code uses the `within ?? minor releases` placeholder and raises `NotImplementedError`.",
+          "usage": {
+            "input_tokens": 1400,
+            "output_tokens": 48
+          }
+        },
+        {
+          "source": 3,
+          "chunk_id": "langchain/libs/core/tests/unit_tests/_api/test_deprecation.py_0_8657",
+          "claim": "The repository's own test expects this failure until a deprecation schedule is defined [3].",
+          "passed": true,
+          "reason": "The test explicitly expects `NotImplementedError` and states that this behavior is expected until a deprecation schedule is defined.",
+          "usage": {
+            "input_tokens": 2147,
+            "output_tokens": 38
+          }
+        }
+      ],
+      "share_with_citation": 0.3333333333333333,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "77715526",
+      "status": "insufficient_context",
+      "answer": "The sources do not show a `list_available_models` function in `langchain.chat_models`, so they cannot explain this ImportError or how to resolve it. The sources only show `ChatAnyscale.get_available_models()` being called from `langchain_community.chat_models`, which is a different class-level method and not a fix for this import.",
+      "raw_citations": 1,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "5719d5278274",
+        "timestamp": "2026-12-10T15:43:48+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1420.1,
+          "retrieve": 5.0,
+          "generate": 1624.1,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 3049.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 825,
+            "output_tokens": 56
+          },
+          "generate": {
+            "input_tokens": 24254,
+            "output_tokens": 158
+          }
+        },
+        "cost_usd": 0.002615,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/integrations/llms/ollama.ipynb_0_7080",
+          "langchainjs/docs/core_docs/docs/integrations/llms/fireworks.ipynb_0_7393",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_21914_28992",
+          "langchain/docs/docs/integrations/chat/anyscale.ipynb_0_7173",
+          "langchain/docs/docs/integrations/llms/llamafile.ipynb_0_5369",
+          "langchainjs/docs/core_docs/docs/integrations/llms/together.ipynb_0_7481",
+          "langchain/docs/docs/integrations/chat/premai.ipynb_0_7428",
+          "langchain/cookbook/sql_db_qa.mdx_27935_33044"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "77782167",
+      "status": "answered",
+      "answer": "The sources install the OpenAI integration as a separate package, so `langchain_openai` must be installed explicitly, for example with `pip install -U langchain-openai` [8]. The guides that import `ChatOpenAI` from `langchain_openai` run `%pip install -qU langchain langchain_openai` first [1]. The sources do not say that `pip install langchain` pulls in `langchain_openai`, so I can't confirm the docs claim you quoted. After installing, restart the Jupyter kernel so the import can find the new package.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "7c439bab2490",
+        "timestamp": "2026-12-10T15:43:53+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 869.2,
+          "retrieve": 4.8,
+          "generate": 4522.7,
+          "verify_citations": 0.5
+        },
+        "total_latency_ms": 5397.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 789,
+            "output_tokens": 50
+          },
+          "generate": {
+            "input_tokens": 18085,
+            "output_tokens": 890
+          }
+        },
+        "cost_usd": 0.002357,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/functions.ipynb_0_7018",
+          "langchain/libs/cli/langchain_cli/integration_template/integration_template/retrievers.py_0_2512",
+          "langchain/libs/community/langchain_community/retrievers/wikipedia.py_0_2381",
+          "langchain/libs/langchain/langchain/chains/combine_documents/stuff.py_0_4025",
+          "langchain/docs/docs/how_to/sequence.ipynb_0_7426",
+          "langchain/docs/docs/how_to/parallel.ipynb_0_7120",
+          "langchain/docs/docs/integrations/retrievers/fleet_context.ipynb_6937_9856",
+          "langchain/docs/docs/versions/migrating_chains/llm_chain.ipynb_0_6003"
+        ],
+        "cited_ids": [
+          "langchain/docs/docs/how_to/functions.ipynb_0_7018",
+          "langchain/docs/docs/versions/migrating_chains/llm_chain.ipynb_0_6003"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77782167_0",
+          "nugget": "The `ModuleNotFoundError` is due to the incorrect module path for `ChatOpenAI`.",
+          "passed": false,
+          "reason": "The answer attributes the error to a missing package, not an incorrect import path for `ChatOpenAI`.",
+          "usage": {
+            "input_tokens": 308,
+            "output_tokens": 36
+          }
+        },
+        {
+          "nugget_id": "77782167_1",
+          "nugget": "The correct module to import `ChatOpenAI` from is `langchain_community.chat_models`.",
+          "passed": false,
+          "reason": "The answer points to `langchain_openai` and does not identify `langchain_community.chat_models` as the import source for `ChatOpenAI`.",
+          "usage": {
+            "input_tokens": 308,
+            "output_tokens": 47
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 1,
+          "chunk_id": "langchain/docs/docs/how_to/functions.ipynb_0_7018",
+          "claim": "The guides that import `ChatOpenAI` from `langchain_openai` run `%pip install -qU langchain langchain_openai` first [1].",
+          "passed": false,
+          "reason": "The source shows the install command before the import in one guide, but does not establish that other guides do the same.",
+          "usage": {
+            "input_tokens": 2258,
+            "output_tokens": 38
+          }
+        },
+        {
+          "source": 8,
+          "chunk_id": "langchain/docs/docs/versions/migrating_chains/llm_chain.ipynb_0_6003",
+          "claim": "The sources install the OpenAI integration as a separate package, so `langchain_openai` must be installed explicitly, for example with `pip install -U langchain-openai` [8].",
+          "passed": true,
+          "reason": "The notebook explicitly installs `langchain-openai` with `--upgrade` (equivalent to `-U`) before importing `ChatOpenAI` from `langchain_openai`.",
+          "usage": {
+            "input_tokens": 2116,
+            "output_tokens": 52
+          }
+        }
+      ],
+      "share_with_citation": 0.5,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "77844073",
+      "status": "answered",
+      "answer": "Metadata is not lost. Chroma.from_documents() reads each Document's metadata and stores it with the embedding, so attach your species list to each Document's metadata before calling it [8]. The empty result comes from the collection name. Your data was written to a collection named \"test\", but Chroma(persist_directory=...) with no collection_name uses the default collection \"langchain\" [3]. Pass the same collection_name you used when writing, e.g. Chroma(collection_name=\"test\", persist_directory=\"chromaDB\", embedding_function=embeddings) [3]. Also note that Chroma(...) is the constructor that loads an existing collection, while from_documents() is for creating and populating one [3][8]. Keep in mind that list-valued metadata may not be supported by Chroma, so you may need to store species as a string [3].",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "bae76ac8bbb2",
+        "timestamp": "2026-12-10T15:43:58+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 987.4,
+          "retrieve": 6.5,
+          "generate": 7443.4,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 8437.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1229,
+            "output_tokens": 76
+          },
+          "generate": {
+            "input_tokens": 19289,
+            "output_tokens": 1576
+          }
+        },
+        "cost_usd": 0.002878,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/vectorstores/chroma.py_27622_34454",
+          "chroma/examples/gemini/load_data.py_0_3432",
+          "langchain/libs/community/langchain_community/vectorstores/chroma.py_0_9468",
+          "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_31944_40606",
+          "chroma/examples/chat_with_your_documents/load_data.py_0_2874",
+          "langchain/libs/community/tests/integration_tests/vectorstores/test_chroma.py_6632_14167",
+          "langchain/libs/partners/chroma/tests/integration_tests/test_vectorstores.py_7267_15685",
+          "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_40612_42940"
+        ],
+        "cited_ids": [
+          "langchain/libs/community/langchain_community/vectorstores/chroma.py_0_9468",
+          "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_40612_42940"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "77844073_0",
+          "nugget": "Specify the collection name using the `collection_name` parameter when initializing the `Chroma` object from a persisted directory to ensure metadata and documents are loaded correctly.",
+          "passed": true,
+          "reason": "The answer explicitly says to pass the original collection name via `collection_name` when opening the persisted directory.",
+          "usage": {
+            "input_tokens": 376,
+            "output_tokens": 35
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 3,
+          "chunk_id": "langchain/libs/community/langchain_community/vectorstores/chroma.py_0_9468",
+          "claim": "Your data was written to a collection named \"test\", but Chroma(persist_directory=...) with no collection_name uses the default collection \"langchain\" [3]. Chroma(collection_name=\"test\", persist_directory=\"chromaDB\", embedding_function=embeddings) [3]. Also note that Chroma(...) is the constructor that loads an existing collection, while from_documents() is for creating and populating one [3][8]. Keep in mind that list-valued metadata may not be supported by Chroma, so you may need to store species as a string [3].",
+          "passed": false,
+          "reason": "The source confirms the default collection name and constructor arguments, but it does not show where the user's data was written or how `from_documents()` behaves.",
+          "usage": {
+            "input_tokens": 2280,
+            "output_tokens": 50
+          }
+        },
+        {
+          "source": 8,
+          "chunk_id": "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_40612_42940",
+          "claim": "Chroma.from_documents() reads each Document's metadata and stores it with the embedding, so attach your species list to each Document's metadata before calling it [8]. Also note that Chroma(...) is the constructor that loads an existing collection, while from_documents() is for creating and populating one [3][8].",
+          "passed": false,
+          "reason": "The source shows that from_documents() forwards document metadata when creating and populating a vector store, but it does not show that Chroma(...) loads an existing collection or that list-valued metadata is accepted.",
+          "usage": {
+            "input_tokens": 739,
+            "output_tokens": 55
+          }
+        }
+      ],
+      "share_with_citation": 0.625,
+      "nugget_recall": 1
+    },
+    {
+      "query_id": "78020395",
+      "status": "insufficient_context",
+      "answer": "The sources do not show how to get a list of dictionaries from the Python StructuredOutputParser. ResponseSchema has a free-form type field that is inserted into the format instructions [1], but no source shows object or list-of-object types being parsed into nested output. The only zod-based example, StructuredOutputParser.fromZodSchema, is from the JavaScript library and does not cover this Python case [8]. Documentation or an example of nested or array-of-object output in the Python parser would be needed.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "27b155b82e50",
+        "timestamp": "2026-12-10T15:44:06+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1164.9,
+          "retrieve": 6.8,
+          "generate": 5633.4,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 6805.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1242,
+            "output_tokens": 69
+          },
+          "generate": {
+            "input_tokens": 17294,
+            "output_tokens": 1013
+          }
+        },
+        "cost_usd": 0.002395,
+        "retrieved_ids": [
+          "langchain/libs/langchain/langchain/output_parsers/structured.py_0_3147",
+          "langchain/libs/community/tests/unit_tests/chains/test_llm.py_0_1873",
+          "langchain/libs/langchain/langchain/agents/chat/base.py_0_6509",
+          "langchainjs/examples/src/agents/agent_structured.ts_0_4552",
+          "llama_index/docs/docs/module_guides/querying/structured_outputs/output_parser.md_0_3902",
+          "langchain/libs/langchain/langchain/agents/conversational_chat/base.py_0_6465",
+          "langchain/libs/langchain/langchain/agents/conversational/base.py_0_6237",
+          "langchainjs/docs/core_docs/docs/how_to/output_parser_structured.ipynb_0_7316"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78102745",
+      "status": "answered",
+      "answer": "CSVLoader does not vectorize one specific column by default. Each row becomes one Document, and its page_content holds the columns that are not in metadata_columns, formatted as key: value lines [2]. Because you pass metadata_columns=['col2','col3','col4','col5'], the embedded text includes every other column in the file, not only col1 [2]. To embed only chosen columns, pass content_columns with the column names you want, for example content_columns=['col1'] [2]. Print docs.page_content to see exactly what text gets embedded, including the key names [2].",
+      "raw_citations": 1,
+      "top8_has_relevant": true,
+      "cited_relevant": 1,
+      "record": {
+        "request_id": "03f5c0e4b976",
+        "timestamp": "2026-12-10T15:44:09+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1525.6,
+          "retrieve": 5.4,
+          "generate": 8124.3,
+          "verify_citations": 0.4
+        },
+        "total_latency_ms": 9655.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 934,
+            "output_tokens": 66
+          },
+          "generate": {
+            "input_tokens": 18870,
+            "output_tokens": 1719
+          }
+        },
+        "cost_usd": 0.002873,
+        "retrieved_ids": [
+          "langchainjs/docs/core_docs/docs/integrations/document_loaders/file_loaders/csv.ipynb_0_6451",
+          "langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933",
+          "langchain/docs/docs/how_to/document_loader_csv.ipynb_0_6588",
+          "langchainjs/libs/langchain-community/src/document_loaders/fs/csv.ts_0_3778",
+          "langchainjs/docs/core_docs/docs/how_to/document_loader_csv.mdx_0_1820",
+          "langchainjs/libs/langchain-community/src/document_loaders/tests/csv.test.ts_0_2022",
+          "langchain/docs/docs/integrations/vectorstores/aerospike.ipynb_0_6901",
+          "langchain/libs/community/tests/unit_tests/document_loaders/test_directory_loader.py_0_7098"
+        ],
+        "cited_ids": [
+          "langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "78102745_0",
+          "nugget": "The vectorization is performed on the `content` property of Document objects created by the CSVLoader.",
+          "passed": true,
+          "reason": "The answer explicitly identifies each Document\u2019s `page_content` as the text that gets embedded.",
+          "usage": {
+            "input_tokens": 301,
+            "output_tokens": 32
+          }
+        },
+        {
+          "nugget_id": "78102745_1",
+          "nugget": "The `content` is constructed by joining key-value pairs from the CSV rows, excluding columns specified in `metadata_columns`.",
+          "passed": true,
+          "reason": "The answer states that each row\u2019s page_content consists of key-value lines for columns not listed in metadata_columns.",
+          "usage": {
+            "input_tokens": 305,
+            "output_tokens": 36
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933",
+          "claim": "Each row becomes one Document, and its page_content holds the columns that are not in metadata_columns, formatted as key: value lines [2]. Because you pass metadata_columns=['col2','col3','col4','col5'], the embedded text includes every other column in the file, not only col1 [2]. To embed only chosen columns, pass content_columns with the column names you want, for example content_columns=['col1'] [2]. Print docs.page_content to see exactly what text gets embedded, including the key names [2].",
+          "passed": false,
+          "reason": "The source supports the column-selection and formatting claims, but `loader.load()` returns a list, so inspection requires `docs[0].page_content` or iteration, not `docs.page_content`.",
+          "usage": {
+            "input_tokens": 1969,
+            "output_tokens": 54
+          }
+        }
+      ],
+      "share_with_citation": 0.8,
+      "nugget_recall": 1
+    },
+    {
+      "query_id": "78145421",
+      "status": "answered",
+      "answer": "The code already sets temperature=0, which reduces randomness, but the sources do not establish that this guarantees identical outputs across runs. The sources do show that create_sql_query_chain builds its prompt from the database dialect and table info, and that you can pass a custom prompt; a stricter prompt that tells the model to output only a SQL query can reduce variable responses [2][6]. The sources do not describe a built-in way to make the model refuse non-query requests like \"create table student\", so the sources do not fully explain the varied responses you saw. A guard that rejects non-SELECT questions before the chain runs would need to be added in your own code, which the sources do not cover in detail.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "0e5f9285eeaa",
+        "timestamp": "2026-12-10T15:44:05+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1051.8,
+          "retrieve": 7.5,
+          "generate": 2798.1,
+          "verify_citations": 0.6
+        },
+        "total_latency_ms": 3858.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 959,
+            "output_tokens": 49
+          },
+          "generate": {
+            "input_tokens": 24679,
+            "output_tokens": 286
+          }
+        },
+        "cost_usd": 0.002731,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/sql_prompting.ipynb_0_7459",
+          "langchain/libs/langchain/langchain/chains/sql_database/query.py_0_5421",
+          "langchain/docs/docs/tutorials/sql_qa.ipynb_0_7460",
+          "langchain/docs/docs/how_to/sql_large_db.ipynb_0_6957",
+          "langchain/docs/docs/tutorials/sql_qa.ipynb_15418_22889",
+          "langchain/cookbook/sql_db_qa.mdx_0_5328",
+          "langchain/docs/docs/how_to/sql_query_checking.ipynb_0_6492",
+          "langchain/cookbook/retrieval_in_sql.ipynb_0_7461"
+        ],
+        "cited_ids": [
+          "langchain/libs/langchain/langchain/chains/sql_database/query.py_0_5421",
+          "langchain/cookbook/sql_db_qa.mdx_0_5328"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "78145421_0",
+          "nugget": "LLMs inherently produce non-deterministic outputs.",
+          "passed": false,
+          "reason": "The answer notes that identical outputs are not guaranteed by the sources, but does not state that LLMs are inherently nondeterministic.",
+          "usage": {
+            "input_tokens": 324,
+            "output_tokens": 41
+          }
+        },
+        {
+          "nugget_id": "78145421_1",
+          "nugget": "Consistent outputs can be influenced by the \"prompt\" and \"function calling.\"",
+          "passed": false,
+          "reason": "The answer explains how a stricter prompt can improve consistency but does not mention function calling.",
+          "usage": {
+            "input_tokens": 330,
+            "output_tokens": 32
+          }
+        },
+        {
+          "nugget_id": "78145421_2",
+          "nugget": "Use the `create_sql_agent` method for consistent results with \"create table\" queries, as it allows for function calling with specific parameters.",
+          "passed": false,
+          "reason": "The answer does not recommend using `create_sql_agent` with parameterized function calls for consistent CREATE TABLE results.",
+          "usage": {
+            "input_tokens": 342,
+            "output_tokens": 36
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchain/libs/langchain/langchain/chains/sql_database/query.py_0_5421",
+          "claim": "The sources do show that create_sql_query_chain builds its prompt from the database dialect and table info, and that you can pass a custom prompt; a stricter prompt that tells the model to output only a SQL query can reduce variable responses [2][6].",
+          "passed": false,
+          "reason": "The source shows dialect-based prompt selection, table-info injection, and custom prompt support, but does not show that a SQL-only prompt reduces response variability.",
+          "usage": {
+            "input_tokens": 1464,
+            "output_tokens": 79
+          }
+        },
+        {
+          "source": 6,
+          "chunk_id": "langchain/cookbook/sql_db_qa.mdx_0_5328",
+          "claim": "The sources do show that create_sql_query_chain builds its prompt from the database dialect and table info, and that you can pass a custom prompt; a stricter prompt that tells the model to output only a SQL query can reduce variable responses [2][6].",
+          "passed": false,
+          "reason": "The source shows prompt customization for SQLDatabaseChain, not create_sql_query_chain, and its example requests multiple output fields rather than showing that SQL-only prompting reduces response variability.",
+          "usage": {
+            "input_tokens": 1501,
+            "output_tokens": 48
+          }
+        }
+      ],
+      "share_with_citation": 0.25,
+      "nugget_recall": 0
+    },
+    {
+      "query_id": "78153954",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain why the HuggingFaceHub-backed LLMChain returns the prompt along with the answer, or how to return only the bot's reply. They show LLMChain usage (run/invoke) but nothing about HuggingFaceHub output or stripping the prompt from the response, so I can't give a supported fix.",
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "cbff9069ada6",
+        "timestamp": "2026-12-10T15:44:10+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1156.4,
+          "retrieve": 9.2,
+          "generate": 3402.5,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 4568.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1085,
+            "output_tokens": 106
+          },
+          "generate": {
+            "input_tokens": 25257,
+            "output_tokens": 497
+          }
+        },
+        "cost_usd": 0.002936,
+        "retrieved_ids": [
+          "langchain/templates/chat-bot-feedback/README.md_0_7166",
+          "openai-cookbook/examples/vector_databases/pinecone/GPT4_Retrieval_Augmentation.ipynb_69933_78560",
+          "openai-cookbook/examples/data/oai_docs/latency-optimization.txt_10347_18892",
+          "langchain/libs/community/langchain_community/chains/graph_qa/prompts.py_0_8371",
+          "langchain/cookbook/sharedmemory_for_tools.ipynb_36098_43275",
+          "langchain/docs/docs/integrations/tools/exa_search.ipynb_113354_120683",
+          "langchain/docs/docs/how_to/chatbots_retrieval.ipynb_7925_15900",
+          "langchain/libs/community/langchain_community/agent_toolkits/openapi/planner_prompt.py_0_8038"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78155250",
+      "status": "insufficient_context",
+      "answer": "The sources cover Marian/OPUS-MT translation models and their usage with MarianMTModel and MarianTokenizer, but they do not mention LangChain, HuggingFacePipeline, LLMChain, or the 'model_kwargs are not used by the model' error (including 'pipeline_kwargs' and 'return_full_text'), so the cause cannot be determined from them.",
+      "raw_citations": 0,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "463e709fe94e",
+        "timestamp": "2026-12-10T15:44:10+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 916.8,
+          "retrieve": 12.6,
+          "generate": 3209.1,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 4138.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 1554,
+            "output_tokens": 65
+          },
+          "generate": {
+            "input_tokens": 22056,
+            "output_tokens": 452
+          }
+        },
+        "cost_usd": 0.002619,
+        "retrieved_ids": [
+          "transformers/docs/source/en/model_doc/marian.md_5436_8545",
+          "transformers/docs/source/en/model_doc/marian.md_0_5436",
+          "transformers/examples/pytorch/translation/README.md_0_8145",
+          "transformers/src/transformers/models/marian/modeling_flax_marian.py_55309_64260",
+          "transformers/src/transformers/models/marian/convert_marian_to_pytorch.py_4537_10208",
+          "transformers/src/transformers/models/marian/modeling_marian.py_20820_23717",
+          "transformers/tests/models/marian/test_modeling_tf_marian.py_8047_11753",
+          "transformers/tests/models/marian/test_modeling_marian.py_16660_24295"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78171598",
+      "status": "insufficient_context",
+      "answer": "The sources do not cover LangChain's StructuredOutputParser, ResponseSchema, or agent output parsing. They contain nothing on why a response schema with duplicate keys (both named \"holiday\") yields only the last dictionary, or on how to return a list of dictionaries. A source showing the parser's format instructions or a list-based schema would be needed.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "bed549b8fa40",
+        "timestamp": "2026-12-10T15:44:14+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1559.6,
+          "retrieve": 12.8,
+          "generate": 2672.0,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 4244.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2677,
+            "output_tokens": 75
+          },
+          "generate": {
+            "input_tokens": 26935,
+            "output_tokens": 341
+          }
+        },
+        "cost_usd": 0.003169,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/tools/tavily_search.ipynb_6561_12948",
+          "llama_index/docs/docs/examples/query_engine/SQLAutoVectorQueryEngine.ipynb_22293_29594",
+          "llama_index/docs/docs/examples/agent/openai_assistant_query_cookbook.ipynb_34854_43031",
+          "llama_index/docs/docs/examples/tools/OnDemandLoaderTool.ipynb_6728_13361",
+          "llama_index/docs/docs/examples/agent/openai_agent_query_cookbook.ipynb_33783_41238",
+          "llama_index/docs/docs/examples/tools/OnDemandLoaderTool.ipynb_13362_20785",
+          "openai-cookbook/examples/data/oai_docs/deprecations.txt_0_6655",
+          "langchainjs/examples/src/agents/stream_intermediate_steps.ts_1192_8010"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78216871",
+      "status": "insufficient_context",
+      "answer": "The sources show how to build a LlamaIndex sentence-window query engine with a MetadataReplacementPostProcessor [1][2], but they do not show how to expose that engine to a LangChain chain, agent, or chat history, such as by wrapping it as a LangChain tool or retriever. The sources also do not cover the chat-memory setup in the question, so the integration approach cannot be confirmed from them.",
+      "raw_citations": 3,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "824326df5db1",
+        "timestamp": "2026-12-10T15:44:17+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1267.9,
+          "retrieve": 14.1,
+          "generate": 5200.5,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 6482.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2229,
+            "output_tokens": 78
+          },
+          "generate": {
+            "input_tokens": 24232,
+            "output_tokens": 993
+          }
+        },
+        "cost_usd": 0.003182,
+        "retrieved_ids": [
+          "llama_index/llama-index-packs/llama-index-packs-sentence-window-retriever/llama_index/packs/sentence_window_retriever/base.py_0_2491",
+          "llama_index/docs/docs/examples/node_postprocessor/MetadataReplacementDemo.ipynb_0_7536",
+          "llama_index/llama-index-legacy/README.md_0_5643",
+          "llama_index/llama-index-packs/llama-index-packs-llama-guard-moderator/examples/rag_moderator_llama_guard_pack.ipynb_7016_14120",
+          "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661",
+          "llama_index/docs/docs/examples/llm/monsterapi.ipynb_7307_14486",
+          "llama_index/docs/docs/module_guides/loading/node_parsers/modules.md_0_6482",
+          "llama_index/llama-index-packs/llama-index-packs-raft-dataset/llama_index/packs/raft_dataset/base.py_0_8785"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78366661",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain why your search returns an empty array, so I can't confirm the cause. They do show that the Atlas $vectorSearch stage uses the configured index name and embedding path, which default to \"default\" and \"embedding\" [8][2]. Your code uses index_name \"vector_index\", so it's worth checking that this matches the search index name in Atlas. The sources don't show whether a mismatch is the cause. Also, your query calls vector_search1 while the store was created as vector_search. The sources would need to cover Atlas index configuration or troubleshooting to confirm the fix.",
+      "raw_citations": 2,
+      "top8_has_relevant": true,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "d8078d1e8f07",
+        "timestamp": "2026-12-10T15:44:22+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 914.0,
+          "retrieve": 5.5,
+          "generate": 6430.7,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 7350.5,
+        "tokens": {
+          "scope": {
+            "input_tokens": 833,
+            "output_tokens": 63
+          },
+          "generate": {
+            "input_tokens": 18804,
+            "output_tokens": 1213
+          }
+        },
+        "cost_usd": 0.002602,
+        "retrieved_ids": [
+          "langchain/templates/mongo-parent-document-retrieval/ingest.py_0_2035",
+          "langchain/templates/rag-mongo/ingest.py_0_1219",
+          "langchain/templates/rag-mongo/rag_mongo/chain.py_0_2297",
+          "langchain/docs/docs/integrations/vectorstores/azure_cosmos_db_no_sql.ipynb_0_6908",
+          "langchain/docs/docs/integrations/vectorstores/dingo.ipynb_0_6691",
+          "chroma/chromadb/experimental/density_relevance.ipynb_0_7910",
+          "langchain/docs/docs/how_to/vectorstores.mdx_0_5549",
+          "langchainjs/libs/langchain-community/src/vectorstores/mongodb_atlas.ts_2127_10781"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78485621",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain how an LCEL chain built from a dict of runnables (with RunnablePassthrough) accepts several inputs at invoke time. They only show GraphCypherQAChain being invoked with a dict keyed by its input name, such as chain.invoke({\"query\": ...}) [8], and a Cypher prompt that takes schema and question as input variables [1]. Missing: documentation or an example of invoking a dict-based LCEL chain with multiple keys, such as {\"schema\": ..., \"question\": ...}.",
+      "raw_citations": 2,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "f6af66d265d2",
+        "timestamp": "2026-12-10T15:44:24+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1483.5,
+          "retrieve": 7.5,
+          "generate": 6229.8,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 7721.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 930,
+            "output_tokens": 66
+          },
+          "generate": {
+            "input_tokens": 18412,
+            "output_tokens": 1245
+          }
+        },
+        "cost_usd": 0.00259,
+        "retrieved_ids": [
+          "langchain/libs/community/langchain_community/chains/graph_qa/prompts.py_0_8371",
+          "langchainjs/examples/src/chains/graph_db_custom_prompt.ts_0_2212",
+          "langchain/docs/docs/integrations/graphs/memgraph.ipynb_13869_20765",
+          "langchainjs/libs/langchain-community/src/chains/graph_qa/prompts.ts_0_1729",
+          "langchainjs/langchain/src/chains/graph_qa/prompts.ts_0_1729",
+          "langchain/docs/docs/integrations/graphs/apache_age.ipynb_6768_13206",
+          "llama_index/llama-index-legacy/llama_index/legacy/query_engine/knowledge_graph_query_engine.py_0_3640",
+          "langchain/docs/docs/integrations/graphs/neo4j_cypher.ipynb_12985_19096"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78489329",
+      "status": "insufficient_context",
+      "answer": "The sources do not include Chroma's metadata filter syntax, such as whether it supports list-membership operators for matching a list of document names. They only show generic retriever search_kwargs filters for other vector stores, so I can't confirm how to apply that to Chroma.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "e7bf5b69e110",
+        "timestamp": "2026-12-10T15:44:20+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 924.1,
+          "retrieve": 5.9,
+          "generate": 2452.7,
+          "verify_citations": 0.3
+        },
+        "total_latency_ms": 3383.1,
+        "tokens": {
+          "scope": {
+            "input_tokens": 760,
+            "output_tokens": 63
+          },
+          "generate": {
+            "input_tokens": 23303,
+            "output_tokens": 326
+          }
+        },
+        "cost_usd": 0.002601,
+        "retrieved_ids": [
+          "langchain/docs/docs/how_to/qa_per_user.ipynb_0_7266",
+          "langchainjs/docs/core_docs/docs/integrations/vectorstores/typesense.mdx_0_6195",
+          "langchain/libs/community/langchain_community/vectorstores/upstash.py_9741_18726",
+          "langchain/libs/community/langchain_community/vectorstores/pinecone.py_1163_9654",
+          "langchain/libs/partners/pinecone/langchain_pinecone/vectorstores.py_7093_16399",
+          "langchain/libs/community/langchain_community/vectorstores/llm_rails.py_0_7728",
+          "langchain/docs/docs/how_to/multi_vector.ipynb_0_7542",
+          "langchain/libs/community/langchain_community/vectorstores/cassandra.py_46802_51772"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78503869",
+      "status": "answered",
+      "answer": "Use RunnablePassthrough.assign so the original inputs stay in the chain state while the code is added under a new key. The sources describe this pattern: assign leaves existing values unchanged and adds a new key [6]. A plain dict in a chain is coerced into a RunnableParallel [2]. So you can run code_chain alongside the original inputs, then feed the combined dict to test_prompt:\n\nfrom langchain_core.runnables import RunnablePassthrough\ncode_chain = code_prompt | llm | StrOutputParser()\nchain = RunnablePassthrough.assign(code=code_chain) | test_prompt | llm | StrOutputParser()\nchain.invoke({\"language\": \"python\", \"task\": \"reverse a string\"})\n\nThe test_prompt now receives language and code, so the KeyError should not occur [6]. The sources do not show this exact example, so this code is an adaptation of the documented pattern.",
+      "raw_citations": 3,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "cf6d0fff9832",
+        "timestamp": "2026-12-10T15:44:28+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "answered",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1415.0,
+          "retrieve": 4.5,
+          "generate": 7431.3,
+          "verify_citations": 0.5
+        },
+        "total_latency_ms": 8851.4,
+        "tokens": {
+          "scope": {
+            "input_tokens": 904,
+            "output_tokens": 67
+          },
+          "generate": {
+            "input_tokens": 23858,
+            "output_tokens": 1373
+          }
+        },
+        "cost_usd": 0.003196,
+        "retrieved_ids": [
+          "langchain/docs/docs/tutorials/llm_chain.ipynb_7149_14437",
+          "langchain/docs/docs/how_to/sequence.ipynb_0_7426",
+          "langchain/docs/docs/how_to/routing.ipynb_0_5328",
+          "openai-cookbook/examples/vector_databases/pinecone/GPT4_Retrieval_Augmentation.ipynb_69933_78560",
+          "langchainjs/docs/core_docs/docs/tutorials/llm_chain.ipynb_6583_13463",
+          "langchain/docs/docs/how_to/assign.ipynb_0_6691",
+          "langchain/cookbook/anthropic_structured_outputs.ipynb_13249_17734",
+          "langchain/docs/docs/integrations/providers/dspy.ipynb_15354_22139"
+        ],
+        "cited_ids": [
+          "langchain/docs/docs/how_to/sequence.ipynb_0_7426",
+          "langchain/docs/docs/how_to/assign.ipynb_0_6691"
+        ],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nuggets": [
+        {
+          "nugget_id": "78503869_0",
+          "nugget": "The issue involves passing input parameters through RunnableSequences in LangChain v0.2, specifically retaining and passing the `language` parameter.",
+          "passed": true,
+          "reason": "The answer shows how to retain the `language` input in the runnable chain and pass it to `test_prompt`.",
+          "usage": {
+            "input_tokens": 381,
+            "output_tokens": 38
+          }
+        },
+        {
+          "nugget_id": "78503869_1",
+          "nugget": "Use `RunnableParallel` objects to manage the flow of variables through the pipeline.",
+          "passed": true,
+          "reason": "The answer identifies RunnableParallel as the mechanism behind dict-based branching and explains how the resulting values flow to the next step.",
+          "usage": {
+            "input_tokens": 370,
+            "output_tokens": 38
+          }
+        },
+        {
+          "nugget_id": "78503869_2",
+          "nugget": "Ensure that all necessary variables (`language`, `code`, `test`) are explicitly picked and passed using `RunnableParallel`.",
+          "passed": false,
+          "reason": "The answer uses passthrough assignment rather than explicitly selecting and passing `language`, `code`, and `test` with `RunnableParallel`, and it omits `test` entirely.",
+          "usage": {
+            "input_tokens": 378,
+            "output_tokens": 51
+          }
+        }
+      ],
+      "citations": [
+        {
+          "source": 2,
+          "chunk_id": "langchain/docs/docs/how_to/sequence.ipynb_0_7426",
+          "claim": "A plain dict in a chain is coerced into a RunnableParallel [2].",
+          "passed": true,
+          "reason": "The source explicitly states that a dict used as a chain step is automatically converted into a RunnableParallel.",
+          "usage": {
+            "input_tokens": 2216,
+            "output_tokens": 34
+          }
+        },
+        {
+          "source": 6,
+          "chunk_id": "langchain/docs/docs/how_to/assign.ipynb_0_6691",
+          "claim": "The sources describe this pattern: assign leaves existing values unchanged and adds a new key [6]. The test_prompt now receives language and code, so the KeyError should not occur [6].",
+          "passed": false,
+          "reason": "The source confirms that `assign` preserves existing values when adding a new key, but it does not establish that `test_prompt` receives both `language` and `code`, so it does not support the `KeyError` conclusion.",
+          "usage": {
+            "input_tokens": 2163,
+            "output_tokens": 61
+          }
+        }
+      ],
+      "share_with_citation": 0.3,
+      "nugget_recall": 0.6666666666666666
+    },
+    {
+      "query_id": "78552532",
+      "status": "insufficient_context",
+      "answer": "The provided sources do not cover this error. None of them mention langchain.verbose, langchain_core's globals.py or get_verbose, or a version incompatibility between langchain and langchain_core, so I can't diagnose the cause or suggest a workaround from them.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "85bfa0f69dc8",
+        "timestamp": "2026-12-10T15:44:24+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 975.5,
+          "retrieve": 11.6,
+          "generate": 2883.8,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 3871.0,
+        "tokens": {
+          "scope": {
+            "input_tokens": 2039,
+            "output_tokens": 77
+          },
+          "generate": {
+            "input_tokens": 25439,
+            "output_tokens": 373
+          }
+        },
+        "cost_usd": 0.002973,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_21914_28992",
+          "langchain/docs/docs/integrations/tools/bearly.ipynb_0_6463",
+          "langchain/cookbook/fireworks_rag.ipynb_0_5605",
+          "langchain/docs/docs/how_to/output_parser_retry.ipynb_0_4855",
+          "langchain/docs/docs/integrations/document_loaders/dropbox.ipynb_0_5095",
+          "langchain/docs/docs/integrations/vectorstores/weaviate.ipynb_28993_36303",
+          "langchain/cookbook/fireworks_rag.ipynb_5606_11528",
+          "llama_index/docs/docs/examples/retrievers/vectara_auto_retriever.ipynb_0_5982"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    },
+    {
+      "query_id": "78574282",
+      "status": "insufficient_context",
+      "answer": "The sources do not explain the OpenAI insufficient_quota (429) error or how billing or key setup affects it. They only include unrelated notebooks (Dropbox loader, Javelin, Redis, Pinecone, LlamaIndex) and do not cover the user's question.",
+      "raw_citations": 0,
+      "top8_has_relevant": false,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "11d127815c0e",
+        "timestamp": "2026-12-10T15:44:24+00:00",
+        "git_sha": "65c3f34",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "insufficient_context",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 963.8,
+          "retrieve": 12.7,
+          "generate": 1526.4,
+          "verify_citations": 0.2
+        },
+        "total_latency_ms": 2503.2,
+        "tokens": {
+          "scope": {
+            "input_tokens": 3297,
+            "output_tokens": 80
+          },
+          "generate": {
+            "input_tokens": 25921,
+            "output_tokens": 114
+          }
+        },
+        "cost_usd": 0.003019,
+        "retrieved_ids": [
+          "langchain/docs/docs/integrations/document_loaders/dropbox.ipynb_0_5095",
+          "langchain/docs/docs/integrations/llms/javelin.ipynb_0_5519",
+          "llama_index/docs/docs/examples/discover_llamaindex/document_management/Discord_Thread_Management.ipynb_20092_22320",
+          "openai-cookbook/examples/vector_databases/redis/redis-hybrid-query-examples.ipynb_0_7276",
+          "openai-cookbook/examples/vector_databases/pinecone/Using_Pinecone_for_embeddings_search.ipynb_0_7470",
+          "llama_index/docs/docs/examples/query_engine/knowledge_graph_rag_query_engine.ipynb_0_6912",
+          "llama_index/docs/docs/examples/data_connectors/simple_directory_reader_remote_fs.ipynb_0_6098",
+          "llama_index/docs/docs/examples/query_engine/knowledge_graph_query_engine.ipynb_0_6866"
+        ],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      },
+      "nugget_recall": 0.0
+    }
+  ]
+}
