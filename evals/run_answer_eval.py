@@ -52,6 +52,8 @@ def judge_answer(query: Query, state: AssistantState, judges: Judges) -> dict[st
 
 def evaluate(query: Query, graph: Any, judges: Judges, settings: Settings) -> dict[str, Any]:
     state, record = run_question(graph, query_text(query, "title_body"), settings, callbacks=[])
+    seconds = record.total_latency_ms / 1000
+    print(f"  {query.query_id}: {record.status} in {seconds:.1f}s", flush=True)
     result = state.get("result")
     raw = state.get("raw_answer")
     row: dict[str, Any] = {
