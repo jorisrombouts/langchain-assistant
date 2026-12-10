@@ -1,9 +1,10 @@
 """Judge validation: you label 30 judged cases blind, then see how often the judge agrees.
 
-Label:    uv run python -m evals.validate_judges label results/answers_dev_bm25_v1.json
+Label:    uv run python -m evals.validate_judges label <answer-eval result>
 Report:   uv run python -m evals.validate_judges report
-Rejudge:  uv run python -m evals.validate_judges rejudge results/answers_dev_bm25_v1.json
+Rejudge:  uv run python -m evals.validate_judges rejudge <answer-eval result>
           (same labelled cases, current judge prompts; for a judge prompt change)
+The 30 labels were made on results/judge_validation_source_dev_bm25_v1.json.
 
 Cases: 15 nugget verdicts and 15 citation verdicts sampled from one answer-eval result,
 balanced on the judge's verdict. The verdict is never shown while you label. Labels are

@@ -7,6 +7,11 @@ tie_margin: 0.05
 # Judge vs the 30 human labels: below this agreement the judge counts as poor and the
 # flagship judge model is used instead.
 min_judge_agreement: 0.80
+# Outcome (2026-12-10): no judge reached the bar. gpt-6.2-sol with citation judge v2
+# agrees 0.67 (20/30), the flagship gpt-6.2-astra 0.77 (23/30); every disagreement is the
+# judge failing what the human passed. Decision: keep gpt-6.2-sol and report this as a
+# limitation; its scores are lower bounds. Labels were made on
+# results/judge_validation_source_dev_bm25_v1.json (the first v1 dev run).
 
 # `just eval` fails when dev nugget recall or citation support of the chosen setup falls
 # below its recorded value minus this margin. Filled in after the three-way run (M6 step 3).
