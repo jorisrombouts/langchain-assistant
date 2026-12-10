@@ -102,7 +102,9 @@ def summarise(rows: list[dict[str, Any]], settings: Settings) -> dict[str, Any]:
         "raw_citations": sum(r["raw_citations"] for r in rows),
         "dropped_citations": sum(r["dropped_citations"] for r in records),
         "downgraded_answers": sum(r["downgraded"] for r in records),
-        "share_sentences_with_citation": mean_or_none([r["share_with_citation"] for r in answered]),
+        "share_sentences_with_citation": mean_or_none(
+            [r["share_with_citation"] for r in answered if "share_with_citation" in r]
+        ),
         "cited_chunks_labelled_relevant": ratio(cited_relevant, cited),
         "declined": share(rows, declined),
         "declined_top8_relevant": share([r for r in rows if r.get("top8_has_relevant")], declined),
