@@ -76,6 +76,7 @@ class Settings(BaseSettings):
 PRICES_PER_MILLION: dict[str, tuple[float, float]] = {
     "claude-haiku-5-5": (0.10, 0.50),
     "gpt-6.2-sol": (2.00, 10.00),
+    "gpt-6.2-astra": (8.00, 40.00),
     "text-embedding-3-small": (0.02, 0.0),
 }
 

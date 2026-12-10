@@ -122,7 +122,8 @@ def rejudge(result_path: Path) -> None:
             marker = int(labelled["case_id"].rsplit("[", 1)[1].rstrip("]"))
             verdict = judges.citation(shown["claim"], chunk_text(shown["chunk_id"]), marker)
         rows.append(labelled | {"judge": verdict.passed, "reason": verdict.reason})
-    versions = f"nugget_{judges.nugget_prompt.version}_citation_{judges.citation_prompt.version}"
+    prompts = f"nugget_{judges.nugget_prompt.version}_citation_{judges.citation_prompt.version}"
+    versions = f"{settings.judge_model}_{prompts}"
     out = Path("results") / f"judge_validation_{versions}.json"
     out.write_text(json.dumps(rows, indent=2) + "\n")
     print(f"judge prompts: {versions}")
