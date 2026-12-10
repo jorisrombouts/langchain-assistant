@@ -41,11 +41,12 @@ class Settings(BaseSettings):
     queries_revision: str = "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630"
     dataset_config: str = "langchain"
 
-    retriever: Literal["bm25", "dense", "hybrid"] = "bm25"
+    # Chosen on dev in M6 (REPORT.md); bm25 still works without an OpenAI key.
+    retriever: Literal["bm25", "dense", "hybrid"] = "hybrid"
     # Chunks the answer model sees per question (~1,000 tokens each).
     retrieval_k: int = Field(default=8, gt=0)
 
-    prompt_version: str = "v1"
+    prompt_version: str = "v2"
     scope_prompt_version: str = "v1"
     nugget_judge_prompt_version: str = "v1"  # evals only
     citation_judge_prompt_version: str = "v2"  # evals only
