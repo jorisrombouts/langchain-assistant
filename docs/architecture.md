@@ -1,7 +1,7 @@
 # Architecture
 
-Status: M7. Boxes marked *(planned)* do not exist yet; this file is updated in each
-milestone that changes the structure.
+Status: M7. Updated in each milestone that changes the structure. Results are in
+[REPORT.md](../REPORT.md), decisions in [DECISIONS.md](../DECISIONS.md).
 
 ## System overview
 
@@ -86,7 +86,7 @@ flowchart LR
 
 ## Module map and reading order
 
-Read top to bottom. Only rows without *(planned)* exist today.
+Read top to bottom.
 
 | # | Module | Job |
 |---|---|---|
@@ -107,7 +107,7 @@ Read top to bottom. Only rows without *(planned)* exist today.
 | 15 | `evals/judges.py` | Nugget and citation judges (binary, reason first) on the judge model |
 | 16 | `evals/answer_checks.py` | Code-only checks: sentence split, claim for `[n]`, percentiles |
 | 17 | `evals/run_answer_eval.py` | Assistant + judges on a split or extra set, summary to `results/`, `--gate` |
-| 18 | `evals/validate_judges.py` | Blind human labels on 30 sampled verdicts, agreement report |
+| 18 | `evals/validate_judges.py` | Blind human labels on 30 sampled verdicts, agreement report, `rejudge` after a judge prompt change |
 
 `evals/` and `scripts/` sit outside the installed package; run scripts from the repo root as
 modules (`uv run python -m scripts.<name>`). `scripts/` holds one-off tools: `check_models`

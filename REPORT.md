@@ -1,7 +1,7 @@
 # Results
 
-Every number comes from a file in [`results/`](results/). Decisions and limitations:
-[DECISIONS.md](DECISIONS.md).
+Every result number comes from a file in [`results/`](results/); setup and rerun commands
+are in [README.md](README.md). Decisions and limitations: [DECISIONS.md](DECISIONS.md).
 
 ## Headline
 
@@ -13,6 +13,7 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 
 - Test matches dev (nugget recall 0.321 vs 0.322), so the choices made on dev did not overfit.
 - The 11 errors (7%) are all replies cut off at the output limit; each scores 0.
+- Rerun: `uv run python -m evals.run_answer_eval --split test --retriever hybrid --prompt-version v2 --workers 12`
 
 ## Setup
 
@@ -29,7 +30,7 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 
 - **Coverage@k:** share of a question's key facts (nuggets) with a supporting chunk in the top k.
 - **Recall@8:** share of labelled-relevant chunks in the top 8. Ceiling: 8 / relevant chunks
-  (median question has 10), so 0.78 on dev.
+  (median question has 10); the mean ceiling on dev is 0.78.
 - **MRR@50:** 1 / rank of the first relevant chunk.
 
 | Split | Retriever | Recall@8 | Coverage@8 | Coverage@20 | Recall@50 | MRR@50 | nDCG@10 |
@@ -91,7 +92,8 @@ Chosen setup on the 153 test questions (hybrid retrieval, prompt v2).
 | test, hybrid v2 | 8.0 s | 11.4 s | $0.0025 | |
 
 - Generation takes about 7 s; the scope check adds 1-3 s.
-- Indexing the corpus once costs about $1.05 in embeddings.
+- Indexing the corpus once costs about $1.05 in embeddings (52.5M tokens, counted with tiktoken).
+- Source: the `summary` of each `results/answers_*.json`.
 
 ## Example answers
 

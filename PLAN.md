@@ -18,14 +18,14 @@ Source of truth for scope. Anything not listed here is out of scope.
 | Split questions into development and final evaluation | Seeded split, 50 dev / 153 test, IDs committed. Test is run end to end once | M1, M7 |
 | Explain choices | README: short approach section. `DECISIONS.md`: one line of reasoning per decision, backed by the BM25 vs dense vs hybrid comparison | M7 |
 | Measured results with good and poor examples | `REPORT.md`: results tables plus two good and two poor answers with a diagnosis | M7 |
-| Limitations and trade-offs (speed, cost, quality) | `REPORT.md`: measured p50/p95 latency and cost per question from the run log; limitations and lessons learned | M5, M6, M7 |
+| Limitations and trade-offs (speed, cost, quality) | `REPORT.md`: measured p50/p95 latency and cost per question, lessons learned; limitations in `DECISIONS.md` | M5, M6, M7 |
 | Setup, run and reproduce instructions | README: quickstart and a "Reproduce the results" section; the `justfile` holds the exact commands | M0, M7 |
 
 ## 2. Decisions
 
 | Topic | Decision | Why |
 |---|---|---|
-| Stack | Python 3.11+, uv, LangGraph, langchain-anthropic, Pydantic, pytest | Typed and testable; LangGraph makes the flow explicit and gives a trace per step; uv gives locked, reproducible installs |
+| Stack | Python 3.12, uv, LangGraph, langchain-anthropic, Pydantic, pytest | Typed and testable; LangGraph makes the flow explicit and gives a trace per step; uv gives locked, reproducible installs |
 | Tooling | ruff, ty (pinned), pre-commit, GitHub Actions with `uv sync --locked` | The same checks run locally and in CI; locked installs keep CI reproducible. If ty turns out unusable in M0, fall back to mypy strict |
 | Config | One typed `Settings` class (pydantic-settings) read from env and `.env` | Typed, validated at startup, no secrets in code |
 | Answer model | Anthropic `claude-haiku-5-5` | Fast; 8 chunks is ~10k input tokens |
@@ -324,8 +324,8 @@ Each milestone ends with a command I run and something I can explain.
      - latency p50/p95 and cost per question
   4. Example answers: one table with two good and two poor answers (question, outcome,
      cited chunk IDs, one-line diagnosis); the full answers are linked in `results/`
-  5. Limitations and trade-offs: the three that matter most for these results, one
-     line each; the full list is in `DECISIONS.md`
+  5. Limitations: a link to `DECISIONS.md`, the single list, naming the rows that change
+     how to read the numbers
   6. Lessons learned: three to five bullets, one line each
 - **`DECISIONS.md`: about one page, two tables, no paragraphs:**
   1. Decisions: one row per decision (topic, choice, why, alternative considered), one
@@ -359,12 +359,6 @@ Not cut: the three-way comparison, judge validation, the CI gate.
 
 One list. Each topic says what the repo does now (the limitation) and what I would do
 next.
-
-### Scope check
-
-- **Now:** one extra Haiku call per question, only to reject clearly off-topic questions
-- **Next step:** merge it with the query-rewriting call, or use a small local classifier,
-  so the check adds no model call
 
 ### Query rewriting
 

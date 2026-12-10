@@ -6,6 +6,8 @@ of code and docs), with citations that are checked in code.
 - Results: [REPORT.md](REPORT.md)
 - Decisions, limitations, next steps: [DECISIONS.md](DECISIONS.md)
 - Code walkthrough and diagrams: [docs/architecture.md](docs/architecture.md)
+- Dataset facts behind the design: [docs/dataset.md](docs/dataset.md)
+- Scope and milestones: [PLAN.md](PLAN.md)
 
 ## Quickstart
 
@@ -38,7 +40,8 @@ The embedding job is resumable: rerun it after an interruption and it skips what
 uv run langchain-assistant chat --retriever bm25
 ```
 
-`--retriever dense` and `--retriever hybrid` need the embedding index. Type `exit` to quit.
+The default retriever is hybrid (chosen in [REPORT.md](REPORT.md#answers-and-citations)); it
+and `--retriever dense` need the embedding index and the OpenAI key. Type `exit` to quit.
 Every question is appended to `data/run_log.jsonl` (latency, tokens, cost, cited chunk IDs).
 
 ## Approach
@@ -63,16 +66,16 @@ whose quote is not in chunk n, and an answer left with no valid citation becomes
 |---|---|---|
 | `just check` (or `uv run ruff check . && uv run ty check && uv run pytest`) | Lint, types, tests (no network) | Nothing |
 | `just eval-retrieval` | BM25 retrieval on dev against the stored baseline (the CI gate) | Nothing |
-| `just eval` | Answer eval of the chosen setup on dev, against `evals/thresholds.yaml` | Both keys, about $0.50 |
+| `just eval` | Answer eval of the chosen setup on dev, against `evals/thresholds.yaml` | Both keys, embedding index, about $0.70 |
 
 ## Reproduce the results
 
-Each table in [REPORT.md](REPORT.md) lists the command that produced it. All write to
-`results/`.
+The commands behind the tables in [REPORT.md](REPORT.md). All write to `results/`; latency
+and cost come from the same answer-eval files.
 
 | Results | Command | Needs |
 |---|---|---|
 | Retrieval | `uv run python -m evals.run_retrieval_eval --split dev --retriever bm25` (`dense`, `hybrid`; `--split test`) | OpenAI key for dense and hybrid |
-| Answers | `uv run python -m evals.run_answer_eval --split dev --retriever bm25 --prompt-version v2` | Both keys |
-| Declining | `uv run python -m evals.run_answer_eval --set unanswerable --retriever bm25` (and `--set off_topic`) | Both keys (the judge client is built but not called) |
+| Answers | `uv run python -m evals.run_answer_eval --split dev --retriever hybrid --prompt-version v2` (`--split test --workers 12` for the headline) | Both keys |
+| Declining | `uv run python -m evals.run_answer_eval --set unanswerable --retriever hybrid --prompt-version v2` (and `--set off_topic`) | Both keys (the judge client is built but not called) |
 | Judge agreement | `uv run python -m evals.validate_judges rejudge results/judge_validation_source_dev_bm25_v1.json` | OpenAI key |
