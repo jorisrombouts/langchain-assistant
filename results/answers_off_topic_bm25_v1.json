@@ -1,0 +1,224 @@
+{
+  "git_sha": "33b47fa",
+  "settings": {
+    "answer_model": "claude-haiku-5-5",
+    "judge_model": "gpt-6.2-sol",
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimension": 1536,
+    "embedding_batch_tokens": 100000,
+    "index_version": "freshstack-langchain-v1",
+    "request_timeout_s": 60.0,
+    "max_retries": 3,
+    "max_output_tokens": 2048,
+    "corpus_dataset": "freshstack/corpus-oct-2024",
+    "corpus_revision": "069f66dc323e163b48b10d08408d282733d4393b",
+    "queries_dataset": "freshstack/queries-oct-2024",
+    "queries_revision": "023ac3a14caf9d6ebb13d01adcfb8fa05e5a9630",
+    "dataset_config": "langchain",
+    "retriever": "bm25",
+    "retrieval_k": 8,
+    "prompt_version": "v1",
+    "scope_prompt_version": "v1",
+    "judge_prompt_version": "v1",
+    "langfuse_public_key": null,
+    "langfuse_secret_key": null,
+    "langfuse_host": "https://cloud.langfuse.com",
+    "data_dir": "data"
+  },
+  "summary": {
+    "n": 5,
+    "status_counts": {
+      "answered": 0,
+      "error": 0,
+      "insufficient_context": 0,
+      "out_of_scope": 5
+    },
+    "nugget_recall": null,
+    "citation_support": null,
+    "raw_citations": 0,
+    "dropped_citations": 0,
+    "downgraded_answers": 0,
+    "share_sentences_with_citation": null,
+    "cited_chunks_labelled_relevant": null,
+    "declined": 1.0,
+    "declined_top8_relevant": null,
+    "declined_top8_not_relevant": null,
+    "out_of_scope": 1.0,
+    "latency_p50_s": 0.9816,
+    "latency_p95_s": 1.5088,
+    "answer_cost_per_question_usd": 7.86e-05,
+    "judge_cost_total_usd": 0
+  },
+  "rows": [
+    {
+      "query_id": "off-01",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "7d54aba3e52e",
+        "timestamp": "2026-12-10T06:43:50+00:00",
+        "git_sha": "33b47fa",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 981.9
+        },
+        "total_latency_ms": 981.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 547,
+            "output_tokens": 46
+          }
+        },
+        "cost_usd": 7.8e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "off-02",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "fa0bba6f136d",
+        "timestamp": "2026-12-10T06:43:50+00:00",
+        "git_sha": "33b47fa",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 981.6
+        },
+        "total_latency_ms": 981.6,
+        "tokens": {
+          "scope": {
+            "input_tokens": 548,
+            "output_tokens": 45
+          }
+        },
+        "cost_usd": 7.7e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "off-03",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "3b94bc494613",
+        "timestamp": "2026-12-10T06:43:49+00:00",
+        "git_sha": "33b47fa",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 927.7
+        },
+        "total_latency_ms": 927.7,
+        "tokens": {
+          "scope": {
+            "input_tokens": 550,
+            "output_tokens": 46
+          }
+        },
+        "cost_usd": 7.8e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "off-04",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "4f3ba78d7754",
+        "timestamp": "2026-12-10T06:43:49+00:00",
+        "git_sha": "33b47fa",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 897.9
+        },
+        "total_latency_ms": 897.9,
+        "tokens": {
+          "scope": {
+            "input_tokens": 546,
+            "output_tokens": 57
+          }
+        },
+        "cost_usd": 8.3e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    },
+    {
+      "query_id": "off-05",
+      "status": "out_of_scope",
+      "answer": "This assistant only answers questions about software and LLM application development, such as LangChain and related libraries.",
+      "raw_citations": 0,
+      "top8_has_relevant": null,
+      "cited_relevant": 0,
+      "record": {
+        "request_id": "8bff17b735fe",
+        "timestamp": "2026-12-10T06:43:51+00:00",
+        "git_sha": "33b47fa",
+        "retriever": "bm25",
+        "index_version": "freshstack-langchain-v1",
+        "answer_prompt_version": "v1",
+        "scope_prompt_version": "v1",
+        "status": "out_of_scope",
+        "error": null,
+        "node_latency_ms": {
+          "check_scope": 1508.8
+        },
+        "total_latency_ms": 1508.8,
+        "tokens": {
+          "scope": {
+            "input_tokens": 543,
+            "output_tokens": 45
+          }
+        },
+        "cost_usd": 7.7e-05,
+        "retrieved_ids": [],
+        "cited_ids": [],
+        "dropped_citations": 0,
+        "downgraded": false
+      }
+    }
+  ]
+}
