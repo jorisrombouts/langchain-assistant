@@ -22,16 +22,19 @@ Measured rows link to the table in [REPORT.md](REPORT.md) that backs them.
 
 ## Limitations and next steps
 
-| Topic | What the repo does now | What I would do next |
-|---|---|---|
-| Judge | Agrees with human labels 0.67 (bar 0.80); every miss is the judge failing what the human passed, so judged scores are lower bounds | More labels; tune the judge on a separate label set |
-| Evaluation | Offline, 203 questions, single run per setup; run-to-run noise about 0.04 nugget recall; pooled labels make retrieval scores lower bounds | Repeat runs; online evals on sampled traces; feedback into the eval set |
-| Output length | Max 2,048 output tokens; 11 of 153 test answers (7%) are cut off and count as errors | Raise the limit or shorten citation quotes |
-| Scope check | One extra Haiku call per question | Merge with query rewriting, or a small local classifier |
-| Query rewriting | Long questions with pasted code are searched as-is | Rewrite into a short query; keep only if dev retrieval improves |
-| Retrieval | Top 8 straight to the model; no reranker; no metadata filters | Cross-encoder over the top 30-50; filter by repo or language |
-| Chunking | Fixed by the dataset (about 1,000 tokens); labels tie to chunk IDs | Contextual chunk enrichment, only if the eval shows a gain |
-| Observability | JSONL run log and optional Langfuse; failures seen only when someone looks | Structured logging, OpenTelemetry spans, alerts on errors and decline rate |
-| PII | Public corpus; nothing detected or redacted; Langfuse traces hold the question | Redact at ingest; keep questions out of traces by default |
-| Deployment | Runs locally through uv; no container | Multi-stage Dockerfile, non-root |
-| Conversation | Single turn | Clarifying questions; conversation memory |
+The single list of limitations; [REPORT.md](REPORT.md#limitations) links here. The first three
+change how to read the reported numbers.
+
+| Topic | What the repo does now | What it means for the results | What I would do next |
+|---|---|---|---|
+| Judge | The LLM that grades answers agrees with a human on 20 of 30 checks (0.67, bar 0.80); it was stricter every time it disagreed | Nugget recall and citation support are lower bounds | More labels; tune the judge on a separate label set |
+| Single runs | Answers are not deterministic and each setup ran once, on 203 offline questions; pooled relevance labels | About ±0.04 noise on nugget recall at 50 questions; retrieval scores are lower bounds | Repeat runs; online evals on sampled traces; feedback into the eval set |
+| Output length | Replies are capped at 2,048 tokens; a longer reply is cut off and cannot be parsed | 11 of 153 test answers (7%) fail and score 0 | Raise the limit or shorten citation quotes |
+| Scope check | One extra Haiku call per question | Adds 1-3 s latency | Merge with query rewriting, or a small local classifier |
+| Query rewriting | Long questions with pasted code are searched as-is | | Rewrite into a short query; keep only if dev retrieval improves |
+| Retrieval | Top 8 straight to the model; no reranker; no metadata filters | | Cross-encoder over the top 30-50; filter by repo or language |
+| Chunking | Fixed by the dataset (about 1,000 tokens); labels tie to chunk IDs | | Contextual chunk enrichment, only if the eval shows a gain |
+| Observability | JSONL run log and optional Langfuse; failures seen only when someone looks | | Structured logging, OpenTelemetry spans, alerts on errors and decline rate |
+| PII | Public corpus; nothing detected or redacted; Langfuse traces hold the question | | Redact at ingest; keep questions out of traces by default |
+| Deployment | Runs locally through uv; no container | | Multi-stage Dockerfile, non-root |
+| Conversation | Single turn | | Clarifying questions; conversation memory |

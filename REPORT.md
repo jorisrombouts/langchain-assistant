@@ -106,11 +106,9 @@ Dev, hybrid v2. Full answers in [`results/answers_dev_hybrid_v2.json`](results/a
 
 ## Limitations
 
-| Limitation | What it means | Effect on these results |
-|---|---|---|
-| Judge agreement 0.67, below the 0.80 bar | The LLM that grades answers agreed with a human on 20 of 30 checks; it was stricter every time it disagreed | Nugget recall and citation support are lower bounds |
-| One run per setup, non-deterministic answers | Asking the same question twice can give a different answer, and each setup was run once | About ±0.04 noise on nugget recall at 50 questions |
-| Fixed 2,048 output-token limit | The model's reply is capped in length; a longer reply is cut off and cannot be parsed | 11 of 153 test answers (7%) are cut off and score 0 |
+- See [DECISIONS.md, Limitations and next steps](DECISIONS.md#limitations-and-next-steps).
+- The first three rows there (judge, single runs, output length) change how to read the
+  numbers above.
 
 ## Lessons learned
 
