@@ -14,7 +14,7 @@ Measured rows link to the table in [REPORT.md](REPORT.md) that backs them.
 | Prompts | Versioned YAML; v2 answers what the sources support and declines only when nothing helps | v1 declined 54% of answerable questions ([prompt delta](REPORT.md#answers-and-citations)) | Keep v1 |
 | Citations | `[n]` markers with an exact quote, checked in code; invalid ones dropped, none left means decline | Checkable without an LLM | Trust the model's citations |
 | Scope check | First node rejects only clearly off-topic questions; fails open | Keeps topic separate from evidence; 0 wrongly rejected on dev ([declining](REPORT.md#declining-and-judge-agreement)) | Put it in the answer prompt |
-| Judge | OpenAI `gpt-6.2-sol`, binary verdicts, other vendor than the answer model | No model grades its own family | Flagship `gpt-6.2-astra`: 0.77 vs 0.67 agreement at 4x the cost |
+| Judge | OpenAI `gpt-6.2-sol`, binary verdicts, other vendor than the answer model | No model grades its own family | A Claude model as judge |
 | Judge check | 30 human labels, balanced on the judge verdict, threshold fixed before labelling | An unchecked judge gives false confidence | No check |
 | Eval gate | CI: BM25 Recall@8 and Coverage@8 against a stored baseline; local `just eval` gates answer metrics | CI has no keys or vector index | Full gate in CI |
 | Observability | JSONL run log per question (no question text); Langfuse only when its keys are set | Reviewers need no extra account | Langfuse required |
